@@ -411,8 +411,8 @@
             "id": "portfolio-eng-ammar-al-najjar",
             "category": "web-project",
             "title": {
-                "ar": "معرض أعمال – م. عمار النجار",
-                "en": "Portfolio — Eng. Ammar Al‑Najjar"
+                "ar": "موقع معرض أعمالي",
+                "en": "My Portfolio Website"
             },
             "summary": {
                 "ar": "HTML5, CSS3, JavaScript, PWA, Node.js, Vercel",

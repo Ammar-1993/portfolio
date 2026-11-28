@@ -406,6 +406,68 @@
             },
             "preview": "https://example.com/details-app",
             "gallery": []
+        },
+        {
+            "id": "portfolio-eng-ammar-al-najjar",
+            "category": "web-project",
+            "title": {
+                "ar": "معرض أعمال – م. عمار النجار",
+                "en": "Portfolio — Eng. Ammar Al‑Najjar"
+            },
+            "summary": {
+                "ar": "HTML5, CSS3, JavaScript, PWA, Node.js, Vercel.",
+                "en": "HTML5, CSS3, JavaScript, PWA, Node.js, Vercel."
+            },
+            "cover": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xjws4-1.webp",
+            "coverAlt": {
+                "ar": "معرض أعمال – م. عمار النجار - الواجهة الرئيسية",
+                "en": "Portfolio — Eng. Ammar Al‑Najjar - Main Interface"
+            },
+            "preview": "https://ammar1993.vercel.app/",
+            "gallery": [
+                {
+                    "src": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xqonm-2.webp",
+                    "alt": {
+                        "ar": "معرض أعمال – م. عمار النجار - واجهة 1",
+                        "en": "Portfolio — Eng. Ammar Al‑Najjar - Interface 1"
+                    }
+                },
+                {
+                    "src": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xr2ec-3.webp",
+                    "alt": {
+                        "ar": "معرض أعمال – م. عمار النجار - واجهة 2",
+                        "en": "Portfolio — Eng. Ammar Al‑Najjar - Interface 2"
+                    }
+                },
+                {
+                    "src": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xrdjq-4.webp",
+                    "alt": {
+                        "ar": "معرض أعمال – م. عمار النجار - واجهة 3",
+                        "en": "Portfolio — Eng. Ammar Al‑Najjar - Interface 3"
+                    }
+                },
+                {
+                    "src": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xrnof-5.webp",
+                    "alt": {
+                        "ar": "معرض أعمال – م. عمار النجار - واجهة 4",
+                        "en": "Portfolio — Eng. Ammar Al‑Najjar - Interface 4"
+                    }
+                },
+                {
+                    "src": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xrvre-6.webp",
+                    "alt": {
+                        "ar": "معرض أعمال – م. عمار النجار - واجهة 5",
+                        "en": "Portfolio — Eng. Ammar Al‑Najjar - Interface 5"
+                    }
+                },
+                {
+                    "src": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xs3g5-7.webp",
+                    "alt": {
+                        "ar": "معرض أعمال – م. عمار النجار - واجهة 6",
+                        "en": "Portfolio — Eng. Ammar Al‑Najjar - Interface 6"
+                    }
+                }
+            ]
         }
     ]
 }

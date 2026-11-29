@@ -652,6 +652,44 @@ img{max-width:100%;height:auto;display:block}
 .contact-section .submit-btn .btn-1{
   font-family:inherit;min-width:180px;padding:14px 32px;border-radius:12px;font-size:16px;font-weight:700
 }
+.contact-section .submit-btn .btn-1:disabled{
+  opacity:.72;cursor:not-allowed;transform:none
+}
+.contact-section .hp-field{
+  position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none
+}
+.contact-section .input-group.is-invalid{
+  border-color:#dc2626;
+  box-shadow:0 0 0 4px rgba(220,38,38,0.14)
+}
+[data-theme="dark"] .contact-section .input-group.is-invalid{
+  border-color:#f87171;
+  box-shadow:0 0 0 4px rgba(248,113,113,0.18)
+}
+.contact-section .contact-status{
+  flex:0 0 100%;max-width:100%;margin:16px 12px 0;padding:14px 18px;border-radius:12px;
+  font-size:15px;font-weight:600;line-height:1.6;border:1px solid transparent
+}
+.contact-section .contact-status[hidden]{display:none}
+.contact-section .contact-status.is-success{
+  background:color-mix(in oklab,var(--main-color),white 88%);
+  border-color:color-mix(in oklab,var(--main-color),transparent 55%);
+  color:#065f46
+}
+[data-theme="dark"] .contact-section .contact-status.is-success{
+  background:color-mix(in oklab,var(--main-color),black 76%);
+  border-color:color-mix(in oklab,var(--main-color),white 25%);
+  color:#a7f3d0
+}
+.contact-section .contact-status.is-error{
+  background:#fef2f2;border-color:#fecaca;color:#991b1b
+}
+[data-theme="dark"] .contact-section .contact-status.is-error{
+  background:rgba(127,29,29,0.35);border-color:rgba(248,113,113,0.45);color:#fecaca
+}
+.contact-section .contact-status a{
+  color:inherit;font-weight:700;text-decoration:underline;overflow-wrap:anywhere
+}
 @media (max-width:991px){
   .contact-section .contact-form{flex:0 0 calc(100% - 32px);max-width:calc(100% - 32px);padding:28px 22px}
   .contact-section .w-50{flex:0 0 100%;max-width:100%;padding:0 12px !important}
@@ -666,6 +704,7 @@ img{max-width:100%;height:auto;display:block}
   .contact-section .w-50 .input-group:only-child{margin-bottom:0}
   .contact-section .input-group .input-control{height:50px;padding:0 16px;font-size:16px}
   .contact-section .input-group textarea.input-control{height:136px;min-height:128px;padding:13px 16px}
+  .contact-section .contact-status{margin:8px 0 0;padding:12px 14px;font-size:14.5px}
   .contact-section .submit-btn{padding:0;margin-top:16px;text-align:center}
   .contact-section .submit-btn .btn-1{width:100%;min-height:50px;padding:13px 24px;display:inline-flex;align-items:center;justify-content:center}
 }

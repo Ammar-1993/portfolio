@@ -625,3 +625,200 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 })();
+
+// ===== Contact Form (AJAX via /api/contact) =====
+(() => {
+  'use strict';
+
+  const form = document.getElementById('contact-form');
+  const statusEl = document.getElementById('contact-status');
+  if (!form || !statusEl) return;
+
+  const formLoadedAt = Date.now();
+  const isArabic = (document.documentElement.lang || '').toLowerCase().startsWith('ar');
+  const lang = isArabic ? 'ar' : 'en';
+  const endpoint = window.location.hostname === 'ammar-1993.github.io'
+    ? 'https://ammar1993.vercel.app/api/contact'
+    : '/api/contact';
+
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const defaultBtnText = submitBtn ? submitBtn.textContent.trim() : '';
+
+  const fields = {
+    name: form.querySelector('#name'),
+    email: form.querySelector('#email'),
+    subject: form.querySelector('#subject'),
+    message: form.querySelector('#message'),
+    company: form.querySelector('#company'),
+  };
+
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  const UI_TEXT = isArabic
+    ? {
+        sending: 'جاري الإرسال...',
+        invalidName: 'يرجى إدخال الاسم بشكل صحيح (من 2 إلى 100 حرف).',
+        invalidEmail: 'يرجى إدخال بريد إلكتروني صحيح.',
+        invalidSubject: 'يرجى إدخال الموضوع بشكل صحيح (من 2 إلى 150 حرفاً).',
+        invalidMessage: 'يرجى كتابة رسالة لا تقل عن 10 أحرف ولا تتجاوز 3000 حرف.',
+        success: 'تم إرسال رسالتك بنجاح! سأتواصل معك في أقرب وقت.',
+        networkError: 'تعذّر الاتصال بالخادم حالياً. يمكنك مراسلتي مباشرة عبر البريد:',
+      }
+    : {
+        sending: 'Sending...',
+        invalidName: 'Please enter a valid name (2 to 100 characters).',
+        invalidEmail: 'Please enter a valid email address.',
+        invalidSubject: 'Please enter a valid subject (2 to 150 characters).',
+        invalidMessage: 'Please write a message between 10 and 3000 characters.',
+        success: 'Your message has been sent successfully! I will get back to you soon.',
+        networkError: 'Unable to reach the server right now. You can email me directly at:',
+      };
+
+  function clearFieldError(input) {
+    if (!input) return;
+    input.removeAttribute('aria-invalid');
+    const group = input.closest('.input-group');
+    if (group) group.classList.remove('is-invalid');
+  }
+
+  function setFieldError(input) {
+    if (!input) return;
+    input.setAttribute('aria-invalid', 'true');
+    const group = input.closest('.input-group');
+    if (group) group.classList.add('is-invalid');
+  }
+
+  function clearStatus() {
+    statusEl.hidden = true;
+    statusEl.classList.remove('is-success', 'is-error');
+    statusEl.textContent = '';
+  }
+
+  function showStatus(type, message, includeMailFallback = false) {
+    statusEl.classList.remove('is-success', 'is-error');
+    statusEl.classList.add(type === 'success' ? 'is-success' : 'is-error');
+    statusEl.textContent = '';
+
+    const span = document.createElement('span');
+    span.textContent = message;
+    statusEl.appendChild(span);
+
+    if (includeMailFallback) {
+      statusEl.appendChild(document.createTextNode(' '));
+      const link = document.createElement('a');
+      link.href = 'mailto:ammaralnggar@gmail.com';
+      link.textContent = 'ammaralnggar@gmail.com';
+      statusEl.appendChild(link);
+    }
+
+    statusEl.hidden = false;
+  }
+
+  Object.values(fields).forEach((el) => {
+    if (!el || el === fields.company) return;
+    el.addEventListener('input', () => {
+      clearFieldError(el);
+      if (!statusEl.hidden && statusEl.classList.contains('is-error')) {
+        clearStatus();
+      }
+    });
+  });
+
+  function validateClient() {
+    const name = fields.name ? fields.name.value.trim() : '';
+    const email = fields.email ? fields.email.value.trim() : '';
+    const subject = fields.subject ? fields.subject.value.trim() : '';
+    const message = fields.message ? fields.message.value.trim() : '';
+
+    Object.values(fields).forEach((el) => {
+      if (el !== fields.company) clearFieldError(el);
+    });
+
+    if (name.length < 2 || name.length > 100) {
+      setFieldError(fields.name);
+      return { ok: false, input: fields.name, error: UI_TEXT.invalidName };
+    }
+    if (!email || email.length > 254 || !EMAIL_RE.test(email)) {
+      setFieldError(fields.email);
+      return { ok: false, input: fields.email, error: UI_TEXT.invalidEmail };
+    }
+    if (subject.length < 2 || subject.length > 150) {
+      setFieldError(fields.subject);
+      return { ok: false, input: fields.subject, error: UI_TEXT.invalidSubject };
+    }
+    if (message.length < 10 || message.length > 3000) {
+      setFieldError(fields.message);
+      return { ok: false, input: fields.message, error: UI_TEXT.invalidMessage };
+    }
+
+    return {
+      ok: true,
+      payload: {
+        name,
+        email,
+        subject,
+        message,
+        company: fields.company ? fields.company.value : '',
+        lang,
+        elapsedMs: Date.now() - formLoadedAt,
+      },
+    };
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (form.getAttribute('aria-busy') === 'true') return;
+
+    const check = validateClient();
+    if (!check.ok) {
+      showStatus('error', check.error, false);
+      if (check.input) check.input.focus();
+      return;
+    }
+
+    clearStatus();
+    form.setAttribute('aria-busy', 'true');
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = UI_TEXT.sending;
+    }
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(check.payload),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        if (data && data.field && fields[data.field]) {
+          setFieldError(fields[data.field]);
+          fields[data.field].focus();
+        }
+        showStatus(
+          'error',
+          (data && data.error) || UI_TEXT.networkError,
+          !(data && data.error)
+        );
+        return;
+      }
+
+      form.reset();
+      showStatus('success', (data && data.message) || UI_TEXT.success, false);
+    } catch (_) {
+      showStatus('error', UI_TEXT.networkError, true);
+    } finally {
+      form.removeAttribute('aria-busy');
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = defaultBtnText;
+      }
+    }
+  });
+})();
+

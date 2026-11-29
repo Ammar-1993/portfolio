@@ -1086,34 +1086,39 @@
 
         <div class="row">
           <div class="contact-form">
-            <form action="#" method="post" novalidate>
+            <form id="contact-form" action="https://ammar1993.vercel.app/api/contact" method="post" novalidate>
+              <div class="hp-field" aria-hidden="true">
+                <label for="company">Company</label>
+                <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
+              </div>
               <div class="row">
                 <div class="w-50">
                   <div class="input-group">
                     <label for="name" class="sr-only">Name</label>
                     <input id="name" name="name" type="text" placeholder="Name" class="input-control"
-                      autocomplete="name">
+                      autocomplete="name" required maxlength="100">
                   </div>
                   <div class="input-group">
                     <label for="email" class="sr-only">Email</label>
                     <input id="email" name="email" type="email" placeholder="Email" class="input-control"
-                      autocomplete="email">
+                      autocomplete="email" required maxlength="254">
                   </div>
                   <div class="input-group">
                     <label for="subject" class="sr-only">Subject</label>
                     <input id="subject" name="subject" type="text" placeholder="Subject" class="input-control"
-                      autocomplete="on">
+                      autocomplete="on" required maxlength="150">
                   </div>
                 </div>
                 <div class="w-50">
                   <div class="input-group">
                     <label for="message" class="sr-only">Message</label>
                     <textarea id="message" name="message" class="input-control" placeholder="Message"
-                      rows="10"></textarea>
+                      rows="10" required maxlength="3000"></textarea>
                   </div>
                 </div>
               </div>
               <div class="row">
+                <div id="contact-status" class="contact-status" role="status" aria-live="polite" hidden></div>
                 <div class="submit-btn">
                   <button type="submit" class="btn-1">Send Message</button>
                 </div>

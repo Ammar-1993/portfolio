@@ -1084,34 +1084,39 @@
 
         <div class="row">
           <div class="contact-form">
-            <form action="#" method="post" novalidate>
+            <form id="contact-form" action="https://ammar1993.vercel.app/api/contact" method="post" novalidate>
+              <div class="hp-field" aria-hidden="true">
+                <label for="company">الشركة</label>
+                <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
+              </div>
               <div class="row">
                 <div class="w-50">
                   <div class="input-group">
-                    <label for="name" class="sr-only">الإسم</label>
-                    <input id="name" name="name" type="text" placeholder="الإسم" class="input-control"
-                      autocomplete="name">
+                    <label for="name" class="sr-only">الاسم</label>
+                    <input id="name" name="name" type="text" placeholder="الاسم" class="input-control"
+                      autocomplete="name" required maxlength="100">
                   </div>
                   <div class="input-group">
                     <label for="email" class="sr-only">البريد الإلكتروني</label>
                     <input id="email" name="email" type="email" placeholder="البريد الإلكتروني" class="input-control"
-                      autocomplete="email">
+                      autocomplete="email" required maxlength="254">
                   </div>
                   <div class="input-group">
                     <label for="subject" class="sr-only">الموضوع</label>
                     <input id="subject" name="subject" type="text" placeholder="الموضوع" class="input-control"
-                      autocomplete="on">
+                      autocomplete="on" required maxlength="150">
                   </div>
                 </div>
                 <div class="w-50">
                   <div class="input-group">
                     <label for="message" class="sr-only">الرسالة</label>
                     <textarea id="message" name="message" class="input-control" placeholder="الرسالة"
-                      rows="10"></textarea>
+                      rows="10" required maxlength="3000"></textarea>
                   </div>
                 </div>
               </div>
               <div class="row">
+                <div id="contact-status" class="contact-status" role="status" aria-live="polite" hidden></div>
                 <div class="submit-btn">
                   <button type="submit" class="btn-1">أرسل رسالتك</button>
                 </div>

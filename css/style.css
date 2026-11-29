@@ -1807,29 +1807,279 @@ body {
   fill: currentColor !important;
 }
 
-/* Hero CTA and Social Icons Layout Refactor */
+/* =====================================================
+   Hero Section Redesign (Architectural Engineering Brief)
+   - Grounded in subject matter per skills/skills.md
+   - Dual-mode (Light Drafting Paper / Dark Obsidian Slate)
+   - Straight Tabular Spec Ledger (replaces rotated -20deg stats)
+   ===================================================== */
+.home-section {
+  position: relative;
+  padding-top: calc(112px + env(safe-area-inset-top)) !important;
+  padding-bottom: clamp(56px, 6.5vw, 88px) !important;
+  background-color: var(--bg-soft);
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: hidden;
+  z-index: var(--z-normal);
+}
+
+:root[data-theme="dark"] .home-section {
+  background-color: var(--bg-soft);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .home-section {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  }
+}
+
+.header-hero-shape {
+  display: none !important;
+}
+
+.home-section .hero-grid {
+  display: grid !important;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(28px, 4vw, 52px);
+  align-items: center;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: 100% !important;
+}
+
+.home-section .home-text {
+  flex: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  text-align: start !important;
+}
+
+.home-section .hero-role-badge {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  margin-top: 0 !important;
+  margin-bottom: 16px;
+  font-size: 0.86rem !important;
+  line-height: 1.3 !important;
+  font-weight: 700;
+  color: var(--text-brand) !important;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  opacity: 1 !important;
+}
+
+:root[data-theme="dark"] .home-section .hero-role-badge {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.home-section .hero-role-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--main-color);
+  flex-shrink: 0;
+}
+
+.home-section .home-text h1 {
+  font-size: clamp(2rem, 3.5vw, 3.1rem) !important;
+  line-height: 1.18 !important;
+  font-weight: 800;
+  margin-top: 0 !important;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+[dir="ltr"] .home-section .home-text h1 {
+  font-size: clamp(1.9rem, 3.2vw, 2.85rem) !important;
+  white-space: normal !important;
+}
+
+.home-section .home-text h2 {
+  font-size: clamp(1.15rem, 1.55vw, 1.4rem) !important;
+  line-height: 1.38 !important;
+  font-weight: 700;
+  margin-top: 8px !important;
+  color: var(--text-brand);
+}
+
+.home-section .home-text p {
+  font-size: clamp(1rem, 1.12vw, 1.08rem);
+  color: var(--muted);
+  margin-top: 14px !important;
+  max-width: 62ch;
+  line-height: 1.78;
+}
+
+.home-section .home-text p.lead {
+  color: var(--ink);
+  font-weight: 600;
+  margin-top: 18px !important;
+}
+
+/* Social Platform Links & Action Bar in Hero */
 .home-social-links {
   display: grid !important;
   grid-template-columns: repeat(5, max-content) !important;
-  gap: 16px 10px !important;
+  gap: 14px 10px !important;
+  margin-top: 26px !important;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  justify-content: flex-start !important;
 }
+
 .hero-wa-btn {
   grid-column: span 4 !important;
-  display: flex !important;
+  display: inline-flex !important;
+  align-items: center !important;
   justify-content: center !important;
   width: 100% !important;
+  margin-top: 0 !important;
+  min-height: 48px;
+  border-radius: 8px !important;
+  font-weight: 700 !important;
 }
+
 .hero-install-btn {
   grid-column: span 1 !important;
-  background: none !important;
-  border: none !important;
+  background: var(--surface) !important;
+  border: 1.5px solid var(--border) !important;
   padding: 0 !important;
 }
 
+/* Hero Visual Frame & Tabular Spec Ledger (Light & Dark Mode) */
+.home-section .home-image-container {
+  flex: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme="dark"] .home-section .home-image-container {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: 0 16px 38px -8px rgba(0, 0, 0, 0.5);
+}
+
+.home-section .home-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 24px 24px 0 !important;
+  margin-top: 0 !important;
+  background:
+    radial-gradient(circle at 50% 35%, color-mix(in oklab, var(--main-color), transparent 88%), transparent 70%),
+    var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+:root[data-theme="dark"] .home-section .home-image {
+  background:
+    radial-gradient(circle at 50% 35%, color-mix(in oklab, var(--main-color), transparent 84%), transparent 70%),
+    var(--bg-soft);
+}
+
+.home-section .home-image .img-box img {
+  max-width: min(340px, 100%);
+  height: auto;
+  margin-inline: auto;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+/* Straight Horizontal Spec Bar (Replaces -20deg rotated stats) */
+.home-section .home-stats {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  background: var(--surface);
+}
+
+.home-section .home-stats .stat-item {
+  flex: none !important;
+  max-width: 100% !important;
+  padding: 16px 8px !important;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-inline-end: 1px solid var(--border);
+}
+
+.home-section .home-stats .stat-item:last-child {
+  border-inline-end: none;
+}
+
+.home-section .home-stats .stat-item h3 {
+  font-size: clamp(1.2rem, 1.75vw, 1.5rem) !important;
+  font-weight: 800;
+  color: var(--text-brand);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+}
+
+.home-section .home-stats .stat-item p {
+  font-size: clamp(0.76rem, 0.95vw, 0.86rem) !important;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 4px 0 0 !important;
+  line-height: 1.35 !important;
+  transform: none !important;
+  white-space: normal !important;
+}
+
 @media (max-width: 991px) {
+  .home-section {
+    padding-top: calc(96px + env(safe-area-inset-top)) !important;
+  }
+  .home-section .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .home-section .home-text {
+    text-align: center !important;
+  }
+  .home-section .home-text p {
+    margin-inline: auto;
+  }
   .home-social-links {
     justify-content: center !important;
     margin-inline: auto !important;
+  }
+  .home-section .home-image-container {
+    max-width: 540px !important;
+    margin-inline: auto;
   }
 }
 
@@ -1838,22 +2088,22 @@ body {
     display: flex !important;
     flex-wrap: wrap !important;
     justify-content: center !important;
-    gap: 16px !important;
-    margin-top: 24px !important;
+    gap: 12px !important;
+    margin-top: 22px !important;
   }
-  
+
   .hero-wa-btn {
     order: 1 !important;
-    flex: 1 1 calc(100% - 70px) !important;
+    flex: 1 1 calc(100% - 66px) !important;
     min-width: 0 !important;
-    margin-bottom: 12px !important;
+    margin-bottom: 4px !important;
   }
-  
+
   .hero-install-btn {
     order: 2 !important;
-    flex: 0 0 54px !important;
-    width: 54px !important;
-    height: 54px !important;
+    flex: 0 0 48px !important;
+    width: 48px !important;
+    height: 48px !important;
     display: flex !important;
     justify-content: center !important;
     align-items: center !important;
@@ -1862,7 +2112,7 @@ body {
     border: 1.5px solid var(--main-color) !important;
     color: var(--main-color) !important;
     background: transparent !important;
-    margin-bottom: 12px !important;
+    margin-bottom: 4px !important;
   }
   .hero-install-btn:hover {
     background: var(--main-color) !important;
@@ -1873,10 +2123,26 @@ body {
     color: #fff !important;
     transform: scale(1.1) !important;
   }
-  
+
   .social-icon-link:not(.hero-install-btn) {
     order: 3 !important;
     margin: 0 !important;
+  }
+
+  .home-section .home-image {
+    padding: 18px 16px 0 !important;
+  }
+  .home-section .home-image .img-box img {
+    max-width: min(260px, 82vw);
+  }
+  .home-section .home-stats .stat-item {
+    padding: 12px 4px !important;
+  }
+  .home-section .home-stats .stat-item h3 {
+    font-size: 1.1rem !important;
+  }
+  .home-section .home-stats .stat-item p {
+    font-size: 0.75rem !important;
   }
 }
 

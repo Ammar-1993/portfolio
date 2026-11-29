@@ -1093,27 +1093,39 @@
               </div>
               <div class="row">
                 <div class="w-50">
-                  <div class="input-group">
-                    <label for="name" class="sr-only">Name</label>
-                    <input id="name" name="name" type="text" placeholder="Name" class="input-control"
-                      autocomplete="name" required maxlength="100">
+                  <div class="form-field">
+                    <div class="input-group">
+                      <label for="name" class="sr-only">Name</label>
+                      <input id="name" name="name" type="text" placeholder="Name" class="input-control"
+                        autocomplete="name" required maxlength="100" aria-describedby="name-error">
+                    </div>
+                    <p id="name-error" class="field-error" aria-live="polite" hidden></p>
                   </div>
-                  <div class="input-group">
-                    <label for="email" class="sr-only">Email</label>
-                    <input id="email" name="email" type="email" placeholder="Email" class="input-control"
-                      autocomplete="email" required maxlength="254">
+                  <div class="form-field">
+                    <div class="input-group">
+                      <label for="email" class="sr-only">Email</label>
+                      <input id="email" name="email" type="email" placeholder="Email" class="input-control"
+                        autocomplete="email" required maxlength="254" aria-describedby="email-error">
+                    </div>
+                    <p id="email-error" class="field-error" aria-live="polite" hidden></p>
                   </div>
-                  <div class="input-group">
-                    <label for="subject" class="sr-only">Subject</label>
-                    <input id="subject" name="subject" type="text" placeholder="Subject" class="input-control"
-                      autocomplete="on" required maxlength="150">
+                  <div class="form-field">
+                    <div class="input-group">
+                      <label for="subject" class="sr-only">Subject</label>
+                      <input id="subject" name="subject" type="text" placeholder="Subject" class="input-control"
+                        autocomplete="on" required maxlength="150" aria-describedby="subject-error">
+                    </div>
+                    <p id="subject-error" class="field-error" aria-live="polite" hidden></p>
                   </div>
                 </div>
                 <div class="w-50">
-                  <div class="input-group">
-                    <label for="message" class="sr-only">Message</label>
-                    <textarea id="message" name="message" class="input-control" placeholder="Message"
-                      rows="10" required maxlength="3000"></textarea>
+                  <div class="form-field">
+                    <div class="input-group">
+                      <label for="message" class="sr-only">Message</label>
+                      <textarea id="message" name="message" class="input-control" placeholder="Message"
+                        rows="10" required maxlength="3000" aria-describedby="message-error"></textarea>
+                    </div>
+                    <p id="message-error" class="field-error" aria-live="polite" hidden></p>
                   </div>
                 </div>
               </div>

@@ -652,40 +652,70 @@ document.addEventListener('DOMContentLoaded', () => {
     company: form.querySelector('#company'),
   };
 
+  const errorEls = {
+    name: form.querySelector('#name-error'),
+    email: form.querySelector('#email-error'),
+    subject: form.querySelector('#subject-error'),
+    message: form.querySelector('#message-error'),
+  };
+
+  const VALIDATED_KEYS = ['name', 'email', 'subject', 'message'];
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   const UI_TEXT = isArabic
     ? {
         sending: 'جاري الإرسال...',
-        invalidName: 'يرجى إدخال الاسم بشكل صحيح (من 2 إلى 100 حرف).',
+        emptyName: 'يرجى إدخال الاسم.',
+        lengthName: 'يجب أن يكون الاسم بين حرفين و100 حرف.',
+        emptyEmail: 'يرجى إدخال البريد الإلكتروني.',
         invalidEmail: 'يرجى إدخال بريد إلكتروني صحيح.',
-        invalidSubject: 'يرجى إدخال الموضوع بشكل صحيح (من 2 إلى 150 حرفاً).',
-        invalidMessage: 'يرجى كتابة رسالة لا تقل عن 10 أحرف ولا تتجاوز 3000 حرف.',
+        emptySubject: 'يرجى إدخال الموضوع.',
+        lengthSubject: 'يجب أن يكون الموضوع بين حرفين و150 حرفاً.',
+        emptyMessage: 'يرجى كتابة الرسالة.',
+        lengthMessage: 'يجب أن تكون الرسالة بين 10 و3000 حرف.',
         success: 'تم إرسال رسالتك بنجاح! سأتواصل معك في أقرب وقت.',
         networkError: 'تعذّر الاتصال بالخادم حالياً. يمكنك مراسلتي مباشرة عبر البريد:',
       }
     : {
         sending: 'Sending...',
-        invalidName: 'Please enter a valid name (2 to 100 characters).',
+        emptyName: 'Please enter your name.',
+        lengthName: 'Name must be between 2 and 100 characters.',
+        emptyEmail: 'Please enter your email address.',
         invalidEmail: 'Please enter a valid email address.',
-        invalidSubject: 'Please enter a valid subject (2 to 150 characters).',
-        invalidMessage: 'Please write a message between 10 and 3000 characters.',
+        emptySubject: 'Please enter a subject.',
+        lengthSubject: 'Subject must be between 2 and 150 characters.',
+        emptyMessage: 'Please enter your message.',
+        lengthMessage: 'Message must be between 10 and 3000 characters.',
         success: 'Your message has been sent successfully! I will get back to you soon.',
         networkError: 'Unable to reach the server right now. You can email me directly at:',
       };
 
-  function clearFieldError(input) {
-    if (!input) return;
-    input.removeAttribute('aria-invalid');
-    const group = input.closest('.input-group');
-    if (group) group.classList.remove('is-invalid');
+  function clearFieldError(key) {
+    const input = fields[key];
+    const errEl = errorEls[key];
+    if (input) {
+      input.removeAttribute('aria-invalid');
+      const group = input.closest('.input-group');
+      if (group) group.classList.remove('is-invalid');
+    }
+    if (errEl) {
+      errEl.textContent = '';
+      errEl.hidden = true;
+    }
   }
 
-  function setFieldError(input) {
-    if (!input) return;
-    input.setAttribute('aria-invalid', 'true');
-    const group = input.closest('.input-group');
-    if (group) group.classList.add('is-invalid');
+  function setFieldError(key, message) {
+    const input = fields[key];
+    const errEl = errorEls[key];
+    if (input) {
+      input.setAttribute('aria-invalid', 'true');
+      const group = input.closest('.input-group');
+      if (group) group.classList.add('is-invalid');
+    }
+    if (errEl && message) {
+      errEl.textContent = message;
+      errEl.hidden = false;
+    }
   }
 
   function clearStatus() {
@@ -714,10 +744,42 @@ document.addEventListener('DOMContentLoaded', () => {
     statusEl.hidden = false;
   }
 
-  Object.values(fields).forEach((el) => {
-    if (!el || el === fields.company) return;
+  function validateSingleField(key) {
+    const input = fields[key];
+    const val = input ? input.value.trim() : '';
+
+    if (key === 'name') {
+      if (!val) return UI_TEXT.emptyName;
+      if (val.length < 2 || val.length > 100) return UI_TEXT.lengthName;
+      return '';
+    }
+    if (key === 'email') {
+      if (!val) return UI_TEXT.emptyEmail;
+      if (val.length > 254 || !EMAIL_RE.test(val)) return UI_TEXT.invalidEmail;
+      return '';
+    }
+    if (key === 'subject') {
+      if (!val) return UI_TEXT.emptySubject;
+      if (val.length < 2 || val.length > 150) return UI_TEXT.lengthSubject;
+      return '';
+    }
+    if (key === 'message') {
+      if (!val) return UI_TEXT.emptyMessage;
+      if (val.length < 10 || val.length > 3000) return UI_TEXT.lengthMessage;
+      return '';
+    }
+    return '';
+  }
+
+  VALIDATED_KEYS.forEach((key) => {
+    const el = fields[key];
+    if (!el) return;
     el.addEventListener('input', () => {
-      clearFieldError(el);
+      if (el.getAttribute('aria-invalid') === 'true') {
+        const err = validateSingleField(key);
+        if (err) setFieldError(key, err);
+        else clearFieldError(key);
+      }
       if (!statusEl.hidden && statusEl.classList.contains('is-error')) {
         clearStatus();
       }
@@ -725,39 +787,33 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   function validateClient() {
-    const name = fields.name ? fields.name.value.trim() : '';
-    const email = fields.email ? fields.email.value.trim() : '';
-    const subject = fields.subject ? fields.subject.value.trim() : '';
-    const message = fields.message ? fields.message.value.trim() : '';
+    let firstInvalidInput = null;
+    let hasErrors = false;
 
-    Object.values(fields).forEach((el) => {
-      if (el !== fields.company) clearFieldError(el);
+    VALIDATED_KEYS.forEach((key) => {
+      const err = validateSingleField(key);
+      if (err) {
+        setFieldError(key, err);
+        hasErrors = true;
+        if (!firstInvalidInput && fields[key]) {
+          firstInvalidInput = fields[key];
+        }
+      } else {
+        clearFieldError(key);
+      }
     });
 
-    if (name.length < 2 || name.length > 100) {
-      setFieldError(fields.name);
-      return { ok: false, input: fields.name, error: UI_TEXT.invalidName };
-    }
-    if (!email || email.length > 254 || !EMAIL_RE.test(email)) {
-      setFieldError(fields.email);
-      return { ok: false, input: fields.email, error: UI_TEXT.invalidEmail };
-    }
-    if (subject.length < 2 || subject.length > 150) {
-      setFieldError(fields.subject);
-      return { ok: false, input: fields.subject, error: UI_TEXT.invalidSubject };
-    }
-    if (message.length < 10 || message.length > 3000) {
-      setFieldError(fields.message);
-      return { ok: false, input: fields.message, error: UI_TEXT.invalidMessage };
+    if (hasErrors) {
+      return { ok: false, firstInvalidInput };
     }
 
     return {
       ok: true,
       payload: {
-        name,
-        email,
-        subject,
-        message,
+        name: fields.name ? fields.name.value.trim() : '',
+        email: fields.email ? fields.email.value.trim() : '',
+        subject: fields.subject ? fields.subject.value.trim() : '',
+        message: fields.message ? fields.message.value.trim() : '',
         company: fields.company ? fields.company.value : '',
         lang,
         elapsedMs: Date.now() - formLoadedAt,
@@ -769,14 +825,13 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     if (form.getAttribute('aria-busy') === 'true') return;
 
+    clearStatus();
     const check = validateClient();
     if (!check.ok) {
-      showStatus('error', check.error, false);
-      if (check.input) check.input.focus();
+      if (check.firstInvalidInput) check.firstInvalidInput.focus();
       return;
     }
 
-    clearStatus();
     form.setAttribute('aria-busy', 'true');
     if (submitBtn) {
       submitBtn.disabled = true;
@@ -796,18 +851,20 @@ document.addEventListener('DOMContentLoaded', () => {
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        if (data && data.field && fields[data.field]) {
-          setFieldError(fields[data.field]);
+        if (data && data.field && fields[data.field] && errorEls[data.field]) {
+          setFieldError(data.field, data.error || validateSingleField(data.field));
           fields[data.field].focus();
+        } else {
+          showStatus(
+            'error',
+            (data && data.error) || UI_TEXT.networkError,
+            !(data && data.error)
+          );
         }
-        showStatus(
-          'error',
-          (data && data.error) || UI_TEXT.networkError,
-          !(data && data.error)
-        );
         return;
       }
 
+      VALIDATED_KEYS.forEach((key) => clearFieldError(key));
       form.reset();
       showStatus('success', (data && data.message) || UI_TEXT.success, false);
     } catch (_) {

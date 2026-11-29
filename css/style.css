@@ -2448,13 +2448,21 @@ body {
 }
 
 .about-section .about-header {
-  margin-bottom: 20px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--border);
+  padding-inline: 0 !important;
+  margin-bottom: 22px !important;
+  text-align: start !important;
+}
+
+.about-section .about-header .sub-title {
+  font-size: 0.95rem !important;
+  font-weight: 700;
+  color: var(--text-brand);
+  display: inline-block;
+  margin-bottom: 6px;
 }
 
 .about-section .about-header .main-title {
-  font-size: clamp(1.65rem, 2.5vw, 2.2rem) !important;
+  font-size: clamp(1.75rem, 2.6vw, 2.3rem) !important;
   font-weight: 800;
   color: var(--ink);
   line-height: 1.25;
@@ -2462,18 +2470,28 @@ body {
   margin: 0 !important;
 }
 
-.about-section .about-content p {
-  text-align: start !important;
-  font-size: clamp(1rem, 1.1vw, 1.06rem) !important;
-  line-height: 1.8 !important;
-  color: var(--muted);
-  max-width: 64ch !important;
-  margin: 0 0 14px !important;
+.about-section .about-header .line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
 }
 
-.about-section .about-content p.about-lead {
-  color: var(--ink);
-  font-weight: 600;
+.about-section .about-header .line li {
+  display: inline-block;
+  margin: 0;
+}
+
+.about-section .about-content p.about-bio {
+  text-align: start !important;
+  font-size: clamp(1.02rem, 1.14vw, 1.1rem) !important;
+  line-height: 1.9 !important;
+  color: var(--ink) !important;
+  font-weight: 500;
+  max-width: 62ch !important;
+  margin: 0 !important;
+  padding-inline-start: 16px;
+  border-inline-start: 3px solid var(--main-color);
 }
 
 /* Core Engineering Pillars Ledger (<dl>) */
@@ -2717,6 +2735,15 @@ body {
   .about-section .about-grid {
     grid-template-columns: 1fr;
     gap: 36px;
+  }
+  .about-section .about-header {
+    text-align: center !important;
+  }
+  .about-section .about-header .line {
+    justify-content: center;
+  }
+  .about-section .about-content p.about-bio {
+    margin-inline: auto !important;
   }
   .about-section .about-image .sdlc-container {
     width: min(430px, 100%);

@@ -274,91 +274,88 @@
     <!--===== About Section Start =====-->
     <section class="about-section section-padding" id="about">
       <div class="container">
-        <div class="row align-items-center justify-content-center">
-          <div class="about-image">
-            <div class="img-box">
-              <!-- Arabic SDLC Diagram (CSS-based) -->
-              <div class="sdlc-container" role="group" aria-label="دورة حياة تطوير البرمجيات">
-                <div class="sdlc-ring"></div>
-                <div class="sdlc-center">دورة حياة<br>البرمجيات</div>
-
-                <!-- 1. Analysis -->
-                <div class="sdlc-item">
-                  <span class="sdlc-node" aria-hidden="true">
-                    <svg class="ico" aria-hidden="true">
-                      <use href="images/icons.svg#search" />
-                    </svg>
-                  </span>
-                  <span class="sdlc-label">التحليل</span>
-                </div>
-                <!-- 2. Design -->
-                <div class="sdlc-item">
-                  <span class="sdlc-node" aria-hidden="true">
-                    <svg class="ico" aria-hidden="true">
-                      <use href="images/icons.svg#file-text" />
-                    </svg>
-                  </span>
-                  <span class="sdlc-label">التصميم</span>
-                </div>
-                <!-- 3. Development -->
-                <div class="sdlc-item">
-                  <span class="sdlc-node" aria-hidden="true">
-                    <svg class="ico" aria-hidden="true">
-                      <use href="images/icons.svg#laptop-code" />
-                    </svg>
-                  </span>
-                  <span class="sdlc-label">التطوير</span>
-                </div>
-                <!-- 4. Testing -->
-                <div class="sdlc-item">
-                  <span class="sdlc-node" aria-hidden="true">
-                    <svg class="ico" aria-hidden="true">
-                      <use href="images/icons.svg#check" />
-                    </svg>
-                  </span>
-                  <span class="sdlc-label">الاختبار</span>
-                </div>
-                <!-- 5. Deployment -->
-                <div class="sdlc-item">
-                  <span class="sdlc-node" aria-hidden="true">
-                    <svg class="ico" aria-hidden="true">
-                      <use href="images/icons.svg#mobile" />
-                    </svg>
-                  </span>
-                  <span class="sdlc-label">النشر</span>
-                </div>
-                <!-- 6. Maintenance -->
-                <div class="sdlc-item">
-                  <span class="sdlc-node" aria-hidden="true">
-                    <svg class="ico" aria-hidden="true">
-                      <use href="images/icons.svg#briefcase" />
-                    </svg>
-                  </span>
-                  <span class="sdlc-label">الصيانة</span>
-                </div>
-              </div>
-              <div class="about-shape" aria-hidden="true"></div>
-            </div>
-          </div>
+        <div class="row align-items-center about-grid">
           <div class="about-content">
-            <div class="section-title">
-              <span class="sub-title">نبذة عني</span>
-              <h2 class="main-title">من أنا؟</h2>
-              <ul class="line" aria-hidden="true">
-                <li></li>
-                <li></li>
-                <li></li>
-              </ul>
+            <div class="about-header">
+              <h2 class="main-title">منهجية العمل الهندسي</h2>
             </div>
 
-            <p>
+            <p class="about-lead">
               أنا مهندس برمجيات (Full-Stack) أمتلك خبرة تتجاوز 5 سنوات في هندسة وبناء الأنظمة المعقدة.
               أركز على بناء وتطوير منصات ويب متكاملة (Microservices)، ودمج تقنيات الذكاء الاصطناعي لحل المشكلات التقنية
               الصعبة.
-              هدفي هو كتابة كود نظيف، آمن، وقابل للتوسع لضمان استمرارية وكفاءة الأعمال التقنية للشركات.
+            </p>
+            <p>
+              هدفي هو كتابة كود نظيف، آمن، وقابل للتوسع لضمان استمرارية وكفاءة الأعمال التقنية للشركات، وفق دورة هندسية منضبطة من التحليل المعماري وحتى التشغيل المستمر.
             </p>
 
+            <dl class="about-pillars">
+              <div class="pillar-item">
+                <dt>البنية المعمارية</dt>
+                <dd>أنظمة موزعة قابلة للتوسع (Microservices &amp; RESTful APIs)</dd>
+              </div>
+              <div class="pillar-item">
+                <dt>الأمان والاعتمادية</dt>
+                <dd>حماية البيانات، مصادقة محكمة، واستقرار عالٍ في الإنتاج</dd>
+              </div>
+              <div class="pillar-item">
+                <dt>الذكاء الاصطناعي</dt>
+                <dd>دمج نماذج الذكاء الاصطناعي وأتمتة العمليات التشغيلية</dd>
+              </div>
+            </dl>
+          </div>
 
+          <div class="about-image">
+            <div class="sdlc-blueprint" role="group" aria-label="دورة حياة تطوير البرمجيات">
+              <div class="sdlc-blueprint__head">
+                <span class="sdlc-blueprint__title">دورة حياة تطوير البرمجيات (SDLC)</span>
+                <span class="sdlc-blueprint__meta">6 مراحل متسلسلة</span>
+              </div>
+              <ol class="sdlc-steps">
+                <li class="sdlc-step">
+                  <span class="sdlc-step__num" aria-hidden="true">01</span>
+                  <span class="sdlc-step__icon" aria-hidden="true">
+                    <svg class="ico"><use href="images/icons.svg#search" /></svg>
+                  </span>
+                  <span class="sdlc-step__label">التحليل</span>
+                </li>
+                <li class="sdlc-step">
+                  <span class="sdlc-step__num" aria-hidden="true">02</span>
+                  <span class="sdlc-step__icon" aria-hidden="true">
+                    <svg class="ico"><use href="images/icons.svg#file-text" /></svg>
+                  </span>
+                  <span class="sdlc-step__label">التصميم</span>
+                </li>
+                <li class="sdlc-step">
+                  <span class="sdlc-step__num" aria-hidden="true">03</span>
+                  <span class="sdlc-step__icon" aria-hidden="true">
+                    <svg class="ico"><use href="images/icons.svg#laptop-code" /></svg>
+                  </span>
+                  <span class="sdlc-step__label">التطوير</span>
+                </li>
+                <li class="sdlc-step">
+                  <span class="sdlc-step__num" aria-hidden="true">04</span>
+                  <span class="sdlc-step__icon" aria-hidden="true">
+                    <svg class="ico"><use href="images/icons.svg#check" /></svg>
+                  </span>
+                  <span class="sdlc-step__label">الاختبار</span>
+                </li>
+                <li class="sdlc-step">
+                  <span class="sdlc-step__num" aria-hidden="true">05</span>
+                  <span class="sdlc-step__icon" aria-hidden="true">
+                    <svg class="ico"><use href="images/icons.svg#cloud" /></svg>
+                  </span>
+                  <span class="sdlc-step__label">النشر</span>
+                </li>
+                <li class="sdlc-step">
+                  <span class="sdlc-step__num" aria-hidden="true">06</span>
+                  <span class="sdlc-step__icon" aria-hidden="true">
+                    <svg class="ico"><use href="images/icons.svg#settings" /></svg>
+                  </span>
+                  <span class="sdlc-step__label">الصيانة</span>
+                </li>
+              </ol>
+            </div>
           </div>
         </div>
       </div>

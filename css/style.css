@@ -2414,4 +2414,241 @@ body {
   }
 }
 
+/* =====================================================
+   About Me Section Redesign (Engineering Methodology & SDLC Matrix)
+   - Grounded in subject matter per skills/skills.md
+   - Intentional numbered sequence (01–06) ONLY on true SDLC steps
+   - Eliminates justified-text river gaps, 3-dot lines, and spinning rings
+   - Dual-mode (Light Drafting Paper / Dark Obsidian Slate)
+   ===================================================== */
+.about-section {
+  background: var(--bg) !important;
+  border-bottom: 1px solid var(--border);
+  padding-block: clamp(64px, 7vw, 96px) !important;
+}
+
+.about-section .about-grid {
+  display: grid !important;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(32px, 4.5vw, 56px);
+  align-items: start !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: 100% !important;
+}
+
+.about-section .about-content,
+.about-section .about-image {
+  flex: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  order: unset !important;
+  text-align: start !important;
+}
+
+.about-section .about-header {
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.about-section .about-header .main-title {
+  font-size: clamp(1.65rem, 2.5vw, 2.2rem) !important;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin: 0 !important;
+}
+
+.about-section .about-content p {
+  text-align: start !important;
+  font-size: clamp(1rem, 1.1vw, 1.06rem) !important;
+  line-height: 1.8 !important;
+  color: var(--muted);
+  max-width: 64ch !important;
+  margin: 0 0 14px !important;
+}
+
+.about-section .about-content p.about-lead {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Core Engineering Pillars Ledger (<dl>) */
+.about-pillars {
+  margin-top: 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.about-pillars .pillar-item {
+  display: grid;
+  grid-template-columns: minmax(145px, 34%) 1fr;
+  gap: 8px 18px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: baseline;
+}
+
+.about-pillars dt {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-brand);
+}
+
+.about-pillars dd {
+  font-size: 0.94rem;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* SDLC Architectural Blueprint Card (True 01–06 Sequence) */
+.sdlc-blueprint {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.07);
+}
+
+:root[data-theme="dark"] .sdlc-blueprint {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.45);
+}
+
+.sdlc-blueprint__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+}
+
+.sdlc-blueprint__title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.sdlc-blueprint__meta {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-brand);
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.sdlc-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.sdlc-step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+  border-inline-end: 1px solid var(--border);
+  background: var(--surface);
+  transition: background-color 0.16s ease;
+  position: relative;
+}
+
+/* Remove inline-end border on even items (2-column matrix) */
+.sdlc-step:nth-child(2n) {
+  border-inline-end: none;
+}
+
+/* Remove bottom border on last row */
+.sdlc-step:nth-last-child(-n + 2) {
+  border-bottom: none;
+}
+
+.sdlc-step:hover {
+  background: var(--bg-soft);
+}
+
+.sdlc-step__num {
+  position: absolute;
+  top: 14px;
+  inset-inline-end: 16px;
+  font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+.sdlc-step:hover .sdlc-step__num {
+  color: var(--text-brand);
+  opacity: 1;
+}
+
+.sdlc-step__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text-brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.sdlc-step:hover .sdlc-step__icon {
+  border-color: var(--text-brand);
+  background: var(--surface);
+}
+
+.sdlc-step__icon .ico {
+  width: 20px;
+  height: 20px;
+}
+
+.sdlc-step__label {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+@media (max-width: 991px) {
+  .about-section .about-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-pillars .pillar-item {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .sdlc-blueprint__head {
+    flex-wrap: wrap;
+    padding: 12px 14px;
+  }
+  .sdlc-step {
+    padding: 15px 14px;
+  }
+}
+
 

@@ -56,15 +56,15 @@ A modern, ultra-fast bilingual (**Arabic RTL** & **English LTR**) personal portf
 
 ## Tech Stack
 
-| Layer | Technologies & Implementation |
-| :--- | :--- |
-| **Frontend** | Semantic HTML5, Modern CSS3 (`css/style.css`, minified `css/style.min.css`), Vanilla ES6+ (`js/main.js`, `js/portfolio-render.js`), Inline SVG Sprites |
-| **Admin Console** | Standalone RTL UI (`admin.html`, `css/admin.css`, `js/admin.js`), Client-Side `<canvas>` WebP Compression, Drag & Drop Gallery, Live AR/EN Card Preview |
-| **Serverless APIs** | Zero-Dependency Node.js 20+ Vercel Functions (`api/contact.js`, `api/auth.js`, `api/projects.js`, `api/upload-image.js`) using native `fetch` & `crypto` |
-| **Shared Build & CI** | CommonJS HTML Injector & Validator (`lib/portfolio-builder.js`, `build.js`), GitHub Actions Build Sync Gate (`.github/workflows/verify-build.yml`) |
-| **Media & Assets** | Self-hosted `Cairo` WOFF2 + Google `Poppins`, WebP imagery, Python `Pillow` batch scripts (`scripts/`) |
-| **PWA & Security** | Service Worker (`sw.js`), Web App Manifest (`manifest.json`), Security Headers (`vercel.json`), Vercel Edge Firewall, `robots.txt` & `sitemap.xml` |
-| **Hosting** | **Primary:** Vercel (Global Edge CDN + Serverless Functions) · **Static Mirror:** GitHub Pages |
+| Layer                 | Technologies & Implementation                                                                                                                            |
+| :-------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Frontend**          | Semantic HTML5, Modern CSS3 (`css/style.css`, minified `css/style.min.css`), Vanilla ES6+ (`js/main.js`, `js/portfolio-render.js`), Inline SVG Sprites   |
+| **Admin Console**     | Standalone RTL UI (`admin.html`, `css/admin.css`, `js/admin.js`), Client-Side `<canvas>` WebP Compression, Drag & Drop Gallery, Live AR/EN Card Preview  |
+| **Serverless APIs**   | Zero-Dependency Node.js 20+ Vercel Functions (`api/contact.js`, `api/auth.js`, `api/projects.js`, `api/upload-image.js`) using native `fetch` & `crypto` |
+| **Shared Build & CI** | CommonJS HTML Injector & Validator (`lib/portfolio-builder.js`, `build.js`), GitHub Actions Build Sync Gate (`.github/workflows/verify-build.yml`)       |
+| **Media & Assets**    | Self-hosted `Cairo` WOFF2 + Google `Poppins`, WebP imagery, Python `Pillow` batch scripts (`scripts/`)                                                   |
+| **PWA & Security**    | Service Worker (`sw.js`), Web App Manifest (`manifest.json`), Security Headers (`vercel.json`), Vercel Edge Firewall, `robots.txt` & `sitemap.xml`       |
+| **Hosting**           | **Primary:** Vercel (Global Edge CDN + Serverless Functions) · **Static Mirror:** GitHub Pages                                                           |
 
 ---
 
@@ -195,11 +195,13 @@ portfolio/
 ## Quick Start (Local Development)
 
 ### Prerequisites
+
 - **[Node.js](https://nodejs.org/) v20+ LTS** (used by `build.js`, `lib/portfolio-builder.js`, and Vercel Serverless Functions)
 - Modern web browser (Chrome, Edge, Firefox, or Safari)
-- *(Optional)* **Python 3** with `Pillow` for running batch media scripts in `scripts/`
+- _(Optional)_ **Python 3** with `Pillow` for running batch media scripts in `scripts/`
 
 ### Run Locally
+
 ```bash
 git clone https://github.com/Ammar-1993/portfolio.git
 cd portfolio
@@ -207,6 +209,7 @@ cd portfolio
 # Serve over HTTP (recommended for Service Worker & PWA features)
 npx serve .
 ```
+
 - **Arabic:** `http://localhost:3000/index.html`
 - **English:** `http://localhost:3000/index-en.html`
 
@@ -227,6 +230,7 @@ node build.js
 - Remember to keep [`css/style.min.css`](css/style.min.css) updated whenever [`css/style.css`](css/style.css) changes, and bump `VERSION` in [`sw.js`](sw.js) when shipping frontend asset updates.
 
 ### Image Optimization Scripts (Optional)
+
 ```bash
 # Bulk convert screenshots to WebP
 python scripts/convert-to-webp.py [optional_directory_path]
@@ -241,17 +245,17 @@ python scripts/downscale-portfolio.py
 
 Static pages deploy out of the box on both Vercel and GitHub Pages. To enable the Serverless Contact API and Headless Admin Console on Vercel, configure the following environment variables in **Vercel Project Settings**:
 
-| Variable | Feature | Required | Description |
-| :--- | :--- | :---: | :--- |
-| `RESEND_API_KEY` | Contact API | Yes | Resend API key with `Sending access` for [`api/contact.js`](api/contact.js) |
-| `CONTACT_TO_EMAIL` | Contact API | Optional | Recipient inbox address (defaults to `ammaralnggar@gmail.com`) |
-| `CONTACT_FROM_EMAIL` | Contact API | Optional | Sender identity (defaults to `Portfolio Contact <onboarding@resend.dev>`) |
-| `ADMIN_PASSWORD_HASH` | Admin CMS | Yes | Salted `scrypt` password hash verified by [`api/_lib/auth.js`](api/_lib/auth.js) |
-| `SESSION_SECRET` | Admin CMS | Yes | Random hex secret used to sign `HMAC-SHA256` session cookies |
-| `GITHUB_TOKEN` | Admin CMS | Yes | Fine-Grained GitHub PAT (`Contents: Read and write`) scoped to this repository |
-| `GITHUB_OWNER` | Admin CMS | Yes | Repository owner (`Ammar-1993`) |
-| `GITHUB_REPO` | Admin CMS | Yes | Repository name (`portfolio`) |
-| `GITHUB_BRANCH` | Admin CMS | Yes | Target branch for atomic admin commits (`main` in Production) |
+| Variable              | Feature     | Required | Description                                                                      |
+| :-------------------- | :---------- | :------: | :------------------------------------------------------------------------------- |
+| `RESEND_API_KEY`      | Contact API |   Yes    | Resend API key with `Sending access` for [`api/contact.js`](api/contact.js)      |
+| `CONTACT_TO_EMAIL`    | Contact API | Optional | Recipient inbox address (defaults to `ammaralnggar@gmail.com`)                   |
+| `CONTACT_FROM_EMAIL`  | Contact API | Optional | Sender identity (defaults to `Portfolio Contact <onboarding@resend.dev>`)        |
+| `ADMIN_PASSWORD_HASH` | Admin CMS   |   Yes    | Salted `scrypt` password hash verified by [`api/_lib/auth.js`](api/_lib/auth.js) |
+| `SESSION_SECRET`      | Admin CMS   |   Yes    | Random hex secret used to sign `HMAC-SHA256` session cookies                     |
+| `GITHUB_TOKEN`        | Admin CMS   |   Yes    | Fine-Grained GitHub PAT (`Contents: Read and write`) scoped to this repository   |
+| `GITHUB_OWNER`        | Admin CMS   |   Yes    | Repository owner (`Ammar-1993`)                                                  |
+| `GITHUB_REPO`         | Admin CMS   |   Yes    | Repository name (`portfolio`)                                                    |
+| `GITHUB_BRANCH`       | Admin CMS   |   Yes    | Target branch for atomic admin commits (`main` in Production)                    |
 
 ---
 
@@ -267,12 +271,12 @@ Static pages deploy out of the box on both Vercel and GitHub Pages. To enable th
 
 Verified on live production (**Nov 28, 2026**) via **Google PageSpeed Insights** after shipping the responsive overhaul and admin platform:
 
-| URL | Device | Performance | Accessibility | Best Practices | SEO | Agentic Browsing |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `https://ammar1993.vercel.app/` | **Desktop** | **100** | **100** | **100** | **100** | **2/2** |
-| `https://ammar1993.vercel.app/` | **Mobile** | **96** | **100** | **100** | **100** | **2/2** |
-| `https://ammar1993.vercel.app/index-en.html` | **Desktop** | **100** | **100** | **100** | **100** | **2/2** |
-| `https://ammar1993.vercel.app/index-en.html` | **Mobile** | **97** | **100** | **100** | **100** | **2/2** |
+| URL                                          |   Device    | Performance | Accessibility | Best Practices |   SEO   | Agentic Browsing |
+| :------------------------------------------- | :---------: | :---------: | :-----------: | :------------: | :-----: | :--------------: |
+| `https://ammar1993.vercel.app/`              | **Desktop** |   **100**   |    **100**    |    **100**     | **100** |     **2/2**      |
+| `https://ammar1993.vercel.app/`              | **Mobile**  |   **96**    |    **100**    |    **100**     | **100** |     **2/2**      |
+| `https://ammar1993.vercel.app/index-en.html` | **Desktop** |   **100**   |    **100**    |    **100**     | **100** |     **2/2**      |
+| `https://ammar1993.vercel.app/index-en.html` | **Mobile**  |   **97**    |    **100**    |    **100**     | **100** |     **2/2**      |
 
 ![Lighthouse Audit Report](docx/screenshots/lighthouse_test.webp)
 
@@ -288,17 +292,18 @@ Verified on live production (**Nov 28, 2026**) via **Google PageSpeed Insights**
 
 ## Screenshots
 
-| Arabic Light Theme (Home) | Arabic Dark Theme (Home) |
-| :---: | :---: |
-| ![Home — Light Arabic](docx/screenshots/portfolio_home.webp) | ![Home — Dark Arabic](docx/screenshots/portfolio_home_dark.webp) |
-| **English Dark Theme (LTR)** | **About & SDLC Profile** |
-| ![Home — Dark English](docx/screenshots/portfolio_home_dark_english.webp) | ![About Section](docx/screenshots/portfolio_about.webp) |
-| **Services Overview** | **Technologies & Stack** |
-| ![Services Overview](docx/screenshots/portfolio_services.webp) | ![Technologies & Skills](docx/screenshots/portfolio_technologies.webp) |
-| **Portfolio Gallery & Lightbox** | **Certificates & Achievements** |
-| ![Portfolio Gallery](docx/screenshots/portfolio_gallary.webp) | ![Certificates Section](docx/screenshots/portfolio_certificates.webp) |
+|                         Arabic Light Theme (Home)                         |                        Arabic Dark Theme (Home)                        |
+| :-----------------------------------------------------------------------: | :--------------------------------------------------------------------: |
+|       ![Home — Light Arabic](docx/screenshots/portfolio_home.webp)        |    ![Home — Dark Arabic](docx/screenshots/portfolio_home_dark.webp)    |
+|                       **English Dark Theme (LTR)**                        |                        **About & SDLC Profile**                        |
+| ![Home — Dark English](docx/screenshots/portfolio_home_dark_english.webp) |        ![About Section](docx/screenshots/portfolio_about.webp)         |
+|                           **Services Overview**                           |                        **Technologies & Stack**                        |
+|      ![Services Overview](docx/screenshots/portfolio_services.webp)       | ![Technologies & Skills](docx/screenshots/portfolio_technologies.webp) |
+|                     **Portfolio Gallery & Lightbox**                      |                    **Certificates & Achievements**                     |
+|       ![Portfolio Gallery](docx/screenshots/portfolio_gallary.webp)       | ![Certificates Section](docx/screenshots/portfolio_certificates.webp)  |
 
 ### Contact Section & Direct Channels
+
 ![Contact Panel — Reach & Form](docx/screenshots/portfolio_contact.webp)
 
 ---
@@ -318,7 +323,7 @@ This project is open source and licensed under the [**MIT License**](LICENSE) (`
 [![Email](https://img.shields.io/badge/Email-ammaralnggar%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ammaralnggar@gmail.com)
 [![WhatsApp](https://img.shields.io/badge/WhatsApp-Chat_Now-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/967714294340)
 [![GitHub](https://img.shields.io/badge/GitHub-Ammar--1993-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Ammar-1993)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ammar-al-najjar-0b7b941b6/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ammar-al-naggar/)
 [![Portfolio](https://img.shields.io/badge/Visit-Portfolio-00a78e?style=for-the-badge&logo=google-chrome&logoColor=white)](https://ammar1993.vercel.app/)
 
 <br>

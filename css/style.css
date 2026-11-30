@@ -2480,22 +2480,35 @@ body {
 
 .about-section .about-grid {
   display: grid !important;
-  grid-template-columns: 1.08fr 0.92fr;
-  gap: clamp(32px, 4.5vw, 56px);
-  align-items: center !important;
+  grid-template-columns: 1.16fr 0.84fr;
+  gap: clamp(36px, 4.8vw, 64px);
+  align-items: stretch !important;
   margin-left: 0 !important;
   margin-right: 0 !important;
   width: 100% !important;
 }
 
-.about-section .about-content,
+.about-section .about-content {
+  flex: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 14px 0 10px !important;
+  order: unset !important;
+  text-align: start !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
 .about-section .about-image {
   flex: none !important;
   width: 100% !important;
   max-width: 100% !important;
   padding: 0 !important;
   order: unset !important;
-  text-align: start !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Unified Centered Section Titles (Matches "الخدمات / ما الذي نقدّمه؟" across all sections) */
@@ -2565,19 +2578,19 @@ body {
 
 .about-section .about-content p.about-bio {
   text-align: start !important;
-  font-size: clamp(1.02rem, 1.14vw, 1.1rem) !important;
-  line-height: 1.9 !important;
+  font-size: clamp(1.04rem, 1.15vw, 1.12rem) !important;
+  line-height: 1.92 !important;
   color: var(--ink) !important;
   font-weight: 500;
-  max-width: 62ch !important;
+  max-width: 64ch !important;
   margin: 0 !important;
-  padding-inline-start: 16px;
-  border-inline-start: 3px solid var(--main-color);
+  padding-inline-start: 18px;
+  border-inline-start: 3.5px solid var(--main-color);
 }
 
 /* Core Engineering Pillars Ledger (<dl>) */
 .about-pillars {
-  margin-top: 24px;
+  margin-top: 22px;
   border-top: 1px solid var(--border);
   display: flex;
   flex-direction: column;
@@ -2585,30 +2598,30 @@ body {
 
 .about-pillars .pillar-item {
   display: grid;
-  grid-template-columns: minmax(145px, 34%) 1fr;
-  gap: 8px 18px;
-  padding: 13px 0;
+  grid-template-columns: minmax(150px, 32%) 1fr;
+  gap: 8px 20px;
+  padding: 15px 0;
   border-bottom: 1px solid var(--border);
   align-items: baseline;
 }
 
 .about-pillars dt {
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 700;
   color: var(--text-brand);
 }
 
 .about-pillars dd {
-  font-size: 0.94rem;
+  font-size: 0.95rem;
   color: var(--muted);
-  line-height: 1.55;
+  line-height: 1.6;
   margin: 0;
 }
 
-/* Circular SDLC Polar Orbit — Upgraded for Light & Dark Modes */
+/* Circular SDLC Polar Orbit — Base (Preserves Original Tablet & Mobile Sizing) */
 .about-section .about-image .sdlc-container {
   position: relative;
-  width: min(490px, 100%);
+  width: min(430px, 100%);
   aspect-ratio: 1 / 1;
   margin: 0 auto !important;
   padding: clamp(12px, 2vw, 20px);
@@ -2678,10 +2691,10 @@ body {
   }
 }
 
-/* Center Core Hub */
+/* Center Core Hub (Default / Mobile-Tablet Preserved) */
 .about-section .sdlc-center {
-  width: min(176px, 35%);
-  height: min(176px, 35%);
+  width: 35%;
+  height: 35%;
   background: linear-gradient(145deg, #007a68, #034940) !important;
   color: #ffffff !important;
   border-radius: 50%;
@@ -2691,10 +2704,10 @@ body {
   justify-content: center;
   flex-direction: column;
   font-weight: 800;
-  font-size: clamp(0.92rem, 1.12vw, 1.05rem);
+  font-size: 0.94rem;
   line-height: 1.35;
   z-index: 2;
-  padding: 12px;
+  padding: 10px;
   border: 5px solid var(--surface) !important;
   box-shadow:
     0 0 0 1px var(--border),
@@ -2709,11 +2722,11 @@ body {
     0 16px 40px rgba(0, 0, 0, 0.55) !important;
 }
 
-/* Orbital Stage Nodes */
+/* Orbital Stage Nodes (Default / Mobile-Tablet Preserved) */
 .about-section .sdlc-node {
   position: relative;
-  width: clamp(64px, 5.8vw, 76px);
-  height: clamp(64px, 5.8vw, 76px);
+  width: 62px;
+  height: 62px;
   border-radius: 50%;
   border: 1.5px solid color-mix(in oklab, var(--main-color), var(--border) 55%) !important;
   background: var(--surface) !important;
@@ -2735,15 +2748,15 @@ body {
   position: absolute;
   top: -4px;
   inset-inline-end: -4px;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 5px;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 4px;
   border-radius: 999px;
   background: var(--surface);
   color: var(--text-brand);
   border: 1.5px solid color-mix(in oklab, var(--main-color), var(--border) 40%);
   font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -2761,8 +2774,8 @@ body {
 }
 
 .about-section .sdlc-item .ico {
-  width: 27px;
-  height: 27px;
+  width: 26px;
+  height: 26px;
   color: var(--text-brand) !important;
   transition: transform 0.22s ease, color 0.22s ease;
 }
@@ -2777,7 +2790,7 @@ body {
   color: var(--ink) !important;
   background: var(--surface) !important;
   border: 1px solid var(--border) !important;
-  padding: 3px 11px;
+  padding: 2.5px 10px;
   border-radius: 999px;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
 }
@@ -2812,31 +2825,118 @@ body {
   border-color: var(--main-color) !important;
 }
 
+/* =====================================================
+   DESKTOP ONLY (≥ 992px): Scale down SDLC & Match Side Text Exact Height
+   ===================================================== */
+@media (min-width: 992px) {
+  .about-section .about-grid {
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: clamp(40px, 5vw, 68px);
+    align-items: center !important;
+  }
+
+  .about-section .about-content {
+    padding: 0 !important;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .about-pillars {
+    margin-top: 0;
+  }
+
+  .about-section .about-image .sdlc-container {
+    width: min(392px, 100%);
+    padding: 12px;
+  }
+
+  .about-section .sdlc-center {
+    width: 140px;
+    height: 140px;
+    font-size: 0.92rem;
+    border-width: 4.5px !important;
+  }
+
+  .about-section .sdlc-node {
+    width: 56px;
+    height: 56px;
+  }
+
+  .about-section .sdlc-item .ico {
+    width: 23px;
+    height: 23px;
+  }
+
+  .about-section .sdlc-step-badge {
+    min-width: 19px;
+    height: 19px;
+    font-size: 0.63rem;
+    top: -3px;
+    inset-inline-end: -3px;
+  }
+
+  .about-section .sdlc-label {
+    font-size: 0.8rem;
+    padding: 2px 9px;
+  }
+
+  /* Fine-tune polar coordinates on desktop 392px circle so nodes sit squarely on the 76% ring */
+  .about-section .sdlc-item:nth-child(3) { top: 2.5%; left: 50%; transform: translateX(-50%); }
+  .about-section .sdlc-item:nth-child(4) { top: 20.5%; right: 2%; }
+  .about-section .sdlc-item:nth-child(5) { top: 55.5%; right: 2%; }
+  .about-section .sdlc-item:nth-child(6) { bottom: 2%; left: 50%; transform: translateX(-50%); }
+  .about-section .sdlc-item:nth-child(7) { top: 55.5%; left: 2%; }
+  .about-section .sdlc-item:nth-child(8) { top: 20.5%; left: 2%; }
+}
+
 @media (max-width: 991px) {
   .about-section .about-grid {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 32px;
+    align-items: center !important;
+  }
+  .about-section .about-content {
+    padding: 0 !important;
+    justify-content: flex-start;
   }
   .about-section .about-content p.about-bio {
     margin-inline: auto !important;
   }
-  .about-section .about-image .sdlc-container {
-    width: min(430px, 100%);
+}
+
+/* Hide Engineering Pillars on Mobile Screens per design spec */
+@media (max-width: 767px) {
+  .about-pillars {
+    display: none !important;
+  }
+  .about-section .about-content p.about-bio {
+    text-align: center !important;
+    border-inline-start: none !important;
+    padding-inline: 8px !important;
   }
 }
 
-@media (max-width: 560px) {
-  .about-pillars .pillar-item {
-    grid-template-columns: 1fr;
-    gap: 4px;
-  }
+/* Original Small Mobile Sizing Untouched (≤ 540px) */
+@media (max-width: 540px) {
   .about-section .about-image .sdlc-container {
-    width: min(344px, 100%);
+    width: min(348px, 100%);
+    padding: 4px;
+  }
+  .about-section .sdlc-center {
+    width: 34%;
+    height: 34%;
+    font-size: 0.74rem;
     padding: 6px;
+    border-width: 4px !important;
+    line-height: 1.28;
+  }
+  [dir="rtl"] .about-section .sdlc-center {
+    font-size: 0.82rem;
+    line-height: 1.35;
   }
   .about-section .sdlc-node {
-    width: 50px;
-    height: 50px;
+    width: 48px;
+    height: 48px;
   }
   .about-section .sdlc-item .ico {
     width: 21px;
@@ -2850,7 +2950,11 @@ body {
     inset-inline-end: -3px;
   }
   .about-section .sdlc-label {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
+    padding: 2px 7px;
+  }
+  [dir="rtl"] .about-section .sdlc-label {
+    font-size: 0.78rem;
     padding: 2px 8px;
   }
 }

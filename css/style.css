@@ -2498,39 +2498,69 @@ body {
   text-align: start !important;
 }
 
-.about-section .about-header {
-  padding-inline: 0 !important;
-  margin-bottom: 22px !important;
-  text-align: start !important;
+/* Unified Centered Section Titles (Matches "الخدمات / ما الذي نقدّمه؟" across all sections) */
+.section-title {
+  flex: 0 0 100% !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-inline: 16px !important;
+  margin-bottom: clamp(32px, 4vw, 46px) !important;
+  text-align: center !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.about-section .about-header .sub-title {
-  font-size: 0.95rem !important;
-  font-weight: 700;
-  color: var(--text-brand);
-  display: inline-block;
-  margin-bottom: 6px;
-}
-
-.about-section .about-header .main-title {
-  font-size: clamp(1.75rem, 2.6vw, 2.3rem) !important;
-  font-weight: 800;
-  color: var(--ink);
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+.section-title .sub-title {
+  font-size: var(--text-lg) !important;
+  font-weight: 700 !important;
+  color: var(--text-brand) !important;
+  line-height: 1.4 !important;
+  display: block !important;
   margin: 0 !important;
 }
 
-.about-section .about-header .line {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 10px;
+.section-title .main-title {
+  font-size: var(--text-3xl) !important;
+  font-weight: 800 !important;
+  color: var(--ink) !important;
+  line-height: 1.3 !important;
+  margin: 6px 0 0 !important;
+  letter-spacing: -0.01em;
 }
 
-.about-section .about-header .line li {
-  display: inline-block;
-  margin: 0;
+.section-title .line {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  margin: 14px auto 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+.section-title .line li {
+  display: block !important;
+  height: 3.5px !important;
+  border-radius: 999px !important;
+  background: var(--main-color) !important;
+  margin: 0 !important;
+}
+
+.section-title .line li:first-of-type {
+  width: 64px !important;
+}
+
+.section-title .line li:nth-of-type(2) {
+  width: 10px !important;
+}
+
+.section-title .line li:nth-of-type(3) {
+  width: 7px !important;
+}
+
+.cert-subsection .section-title {
+  margin-bottom: 0 !important;
 }
 
 .about-section .about-content p.about-bio {
@@ -2786,12 +2816,6 @@ body {
   .about-section .about-grid {
     grid-template-columns: 1fr;
     gap: 36px;
-  }
-  .about-section .about-header {
-    text-align: center !important;
-  }
-  .about-section .about-header .line {
-    justify-content: center;
   }
   .about-section .about-content p.about-bio {
     margin-inline: auto !important;

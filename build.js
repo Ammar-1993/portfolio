@@ -1,7 +1,66 @@
+'use strict';
+
 const fs = require('fs');
 const path = require('path');
-const { injectPortfolioGrid } = require('./lib/portfolio-builder');
+const { execFileSync } = require('child_process');
+const { injectPortfolioGrid, bumpSwVersion } = require('./lib/portfolio-builder');
 
+const PUBLIC_ASSET_PATTERNS = [
+  /^index\.html$/,
+  /^index-en\.html$/,
+  /^offline\.html$/,
+  /^manifest\.json$/,
+  /^favicon\.ico$/,
+  /^data\/portfolio\.json$/,
+  /^css\/(?!admin\.css$).+/,
+  /^js\/(?!admin\.js$).+/,
+  /^assets\/.+/,
+  /^images\/.+/,
+  /^docs\/.+/,
+];
+
+function isPublicSiteAsset(filePath) {
+  const normalized = filePath.replace(/\\/g, '/').trim();
+  return PUBLIC_ASSET_PATTERNS.some((re) => re.test(normalized));
+}
+
+function getModifiedGitFiles() {
+  try {
+    const out = execFileSync('git', ['status', '--porcelain', '-uall'], {
+      cwd: __dirname,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+    return out
+      .split(/\r?\n/)
+      .filter(Boolean)
+      .map((line) => {
+        const raw = line.slice(3).trim();
+        const arrowIdx = raw.indexOf(' -> ');
+        return arrowIdx !== -1 ? raw.slice(arrowIdx + 4).trim() : raw;
+      });
+  } catch (_) {
+    return [];
+  }
+}
+
+function isSwAlreadyBumpedRelativeToHead() {
+  try {
+    const headSw = execFileSync('git', ['show', 'HEAD:sw.js'], {
+      cwd: __dirname,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+    const currentSw = fs.readFileSync(path.join(__dirname, 'sw.js'), 'utf8');
+    const headVer = (headSw.match(/const VERSION = "(v\d+\.\d+\.\d+)";/) || [])[1];
+    const currVer = (currentSw.match(/const VERSION = "(v\d+\.\d+\.\d+)";/) || [])[1];
+    return Boolean(headVer && currVer && headVer !== currVer);
+  } catch (_) {
+    return false;
+  }
+}
+
+// 1. Sync index.html & index-en.html with data/portfolio.json
 const portfolioDataStr = fs.readFileSync(path.join(__dirname, 'data/portfolio.json'), 'utf8');
 const portfolioData = JSON.parse(portfolioDataStr);
 
@@ -10,9 +69,34 @@ function processHtml(filePath, lang) {
   const html = fs.readFileSync(fullPath, 'utf8');
   const updatedHtml = injectPortfolioGrid(html, portfolioData.projects, lang);
 
-  fs.writeFileSync(fullPath, updatedHtml, 'utf8');
-  console.log(`Updated ${filePath}`);
+  if (updatedHtml !== html) {
+    fs.writeFileSync(fullPath, updatedHtml, 'utf8');
+    console.log(`Updated ${filePath}`);
+  } else {
+    console.log(`Synced ${filePath} (no grid changes)`);
+  }
 }
 
 processHtml('index.html', 'ar');
 processHtml('index-en.html', 'en');
+
+// 2. Smart Service Worker VERSION bump (local builds only; skipped in CI or non-public edits)
+if (!process.env.CI) {
+  const changedFiles = getModifiedGitFiles().filter((f) => f !== 'sw.js');
+  const hasPublicChanges = changedFiles.some(isPublicSiteAsset);
+
+  if (hasPublicChanges) {
+    if (isSwAlreadyBumpedRelativeToHead()) {
+      const currentSw = fs.readFileSync(path.join(__dirname, 'sw.js'), 'utf8');
+      const currVer = (currentSw.match(/const VERSION = "(v\d+\.\d+\.\d+)";/) || [])[1];
+      console.log(`sw.js VERSION already bumped (${currVer}) for current working changes`);
+    } else {
+      const swPath = path.join(__dirname, 'sw.js');
+      const swContent = fs.readFileSync(swPath, 'utf8');
+      const updatedSw = bumpSwVersion(swContent);
+      fs.writeFileSync(swPath, updatedSw, 'utf8');
+      const newVer = (updatedSw.match(/const VERSION = "(v\d+\.\d+\.\d+)";/) || [])[1];
+      console.log(`Auto-bumped sw.js VERSION -> ${newVer}`);
+    }
+  }
+}

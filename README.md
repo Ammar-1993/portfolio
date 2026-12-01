@@ -323,7 +323,7 @@ This project is open source and licensed under the [**MIT License**](LICENSE) (`
 [![Email](https://img.shields.io/badge/Email-ammaralnggar%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ammaralnggar@gmail.com)
 [![WhatsApp](https://img.shields.io/badge/WhatsApp-Chat_Now-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/967714294340)
 [![GitHub](https://img.shields.io/badge/GitHub-Ammar--1993-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Ammar-1993)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ammar-al-naggar/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ammar1993/)
 [![Portfolio](https://img.shields.io/badge/Visit-Portfolio-00a78e?style=for-the-badge&logo=google-chrome&logoColor=white)](https://ammar1993.vercel.app/)
 
 <br>

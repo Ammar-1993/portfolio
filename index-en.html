@@ -71,15 +71,124 @@
   </script>
 
   <!-- Portfolio Projects Structured Data (JSON-LD) -->
-  <script type="application/ld+json">
+  <script id="portfolio-jsonld" type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "CreativeWork",
-        "name": "Task Management System",
-        "description": "A web application for managing and organizing tasks with an easy-to-use dashboard.",
-        "image": "https://ammar1993.vercel.app/images/portfolio/portfolio-1.webp",
+        "@id": "https://ammar1993.vercel.app/index-en.html#project-smart-compliance-platform",
+        "name": "Smart Compliance Platform",
+        "description": "Engineered a centralized web compliance platform that automates policy data ingestion, gap analysis, interactive compliance dashboards, and actionable remediation reports.",
+        "inLanguage": "en",
+        "genre": "Web Application",
+        "image": "https://ammar1993.vercel.app/images/portfolio/safe-comply-dashboard-1.webp",
+        "keywords": "Laravel, PHP, MySQL, Bootstrap, Chart.js",
+        "author": {
+          "@type": "Person",
+          "name": "Eng. Ammar Al-Najjar"
+        },
+        "url": "https://github.com/Ammar-1993/Safe-Comply-System"
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://ammar1993.vercel.app/index-en.html#project-job-app",
+        "name": "Job Vacancies System",
+        "description": "Built an end-to-end job vacancies platform combining structured job listings and resume uploads with an automated AI feedback pipeline for candidates.",
+        "inLanguage": "en",
+        "genre": "Web Application",
+        "image": "https://ammar1993.vercel.app/images/portfolio/job-app-1.webp",
+        "keywords": "Laravel, React, MySQL, AI Resume Analysis, REST API",
+        "author": {
+          "@type": "Person",
+          "name": "Eng. Ammar Al-Najjar"
+        },
+        "url": "https://hireme-platform.online/"
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://ammar1993.vercel.app/index-en.html#project-safe-comply",
+        "name": "Safe Comply System",
+        "description": "Architected Safe Comply with modular policy engines, structured compliance data uploads, audit reporting, and clear access controls.",
+        "inLanguage": "en",
+        "genre": "Web Application",
+        "image": "https://ammar1993.vercel.app/images/portfolio/safe-comply-dashboard.webp",
+        "keywords": "PHP, Laravel, MySQL, Security Auditing, RBAC",
+        "author": {
+          "@type": "Person",
+          "name": "Eng. Ammar Al-Najjar"
+        },
+        "url": "https://github.com/Ammar-1993/Safe-Comply-System"
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://ammar1993.vercel.app/index-en.html#project-taj-educational-platform",
+        "name": "Taj Educational Platform",
+        "description": "Full-stack educational platform with Next.js 14, Laravel 12 & Agora live streaming",
+        "inLanguage": "en",
+        "genre": "Web Application",
+        "image": "https://ammar1993.vercel.app/images/portfolio/taj-educational-platform-mxdm8s7b-1.webp",
+        "keywords": "Next.js 14, Laravel 12, Agora RTC, MySQL, Redis",
+        "author": {
+          "@type": "Person",
+          "name": "Eng. Ammar Al-Najjar"
+        },
+        "url": "https://api.taj-edu.online"
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://ammar1993.vercel.app/index-en.html#project-online-bookstore-system",
+        "name": "Online Bookstore System",
+        "description": "Full e-commerce system with TALL Stack, Stripe payment gateway & PDF reports",
+        "inLanguage": "en",
+        "genre": "Web Application",
+        "image": "https://ammar1993.vercel.app/images/portfolio/bookstore-cover.webp",
+        "keywords": "Laravel, Livewire, Tailwind CSS, Alpine.js, Stripe, MySQL",
+        "author": {
+          "@type": "Person",
+          "name": "Eng. Ammar Al-Najjar"
+        },
+        "url": "https://github.com/Ammar-1993/online-bookstore-system"
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://ammar1993.vercel.app/index-en.html#project-facecrypt-face-id",
+        "name": "FaceCrypt — Passwordless Face-ID",
+        "description": "Biometric passwordless authentication system built with Python & Flask",
+        "inLanguage": "en",
+        "genre": "Web Application",
+        "image": "https://ammar1993.vercel.app/images/portfolio/facecrypt-cover.webp",
+        "keywords": "Python, Flask, Computer Vision, Docker, Google Cloud Run",
+        "author": {
+          "@type": "Person",
+          "name": "Eng. Ammar Al-Najjar"
+        },
+        "url": "https://face-crypt-cloud-184918603595.us-central1.run.app"
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://ammar1993.vercel.app/index-en.html#project-wavss-vulnerability-scanner",
+        "name": "WAVSS — Vulnerability Scanner",
+        "description": "Web vulnerability scanner detecting XSS, SQL Injection & more — raw PHP",
+        "inLanguage": "en",
+        "genre": "Web Application",
+        "image": "https://ammar1993.vercel.app/images/portfolio/wavss-cover.webp",
+        "keywords": "PHP, OWASP Security, HTTP Crawling, XSS / SQLi Detection",
+        "author": {
+          "@type": "Person",
+          "name": "Eng. Ammar Al-Najjar"
+        },
+        "url": "https://github.com/Ammar-1993/wavss"
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://ammar1993.vercel.app/index-en.html#project-electronic-marketplace-app",
+        "name": "Electronic Marketplace App",
+        "description": "Designed a unified mobile application integrating a product store, promotional offers, membership management, content feed, and messaging hub.",
+        "inLanguage": "en",
+        "genre": "Mobile Application",
+        "image": "https://ammar1993.vercel.app/images/portfolio/mobile1.webp",
+        "keywords": "Flutter, Dart, REST API, Mobile UI/UX",
         "author": {
           "@type": "Person",
           "name": "Eng. Ammar Al-Najjar"
@@ -88,9 +197,13 @@
       },
       {
         "@type": "CreativeWork",
-        "name": "Educational Platform",
-        "description": "An interactive educational website for displaying courses and quizzes.",
-        "image": "https://ammar1993.vercel.app/images/portfolio/portfolio-2.webp",
+        "@id": "https://ammar1993.vercel.app/index-en.html#project-details-app",
+        "name": "Details App",
+        "description": "Mobile App — Details Screen",
+        "inLanguage": "en",
+        "genre": "Mobile Application",
+        "image": "https://ammar1993.vercel.app/images/portfolio/mobile9.webp",
+        "keywords": "Mobile UI/UX, Cross-Platform",
         "author": {
           "@type": "Person",
           "name": "Eng. Ammar Al-Najjar"
@@ -99,14 +212,19 @@
       },
       {
         "@type": "CreativeWork",
-        "name": "E-Commerce Store",
-        "description": "An online store for selling products with advanced product pages.",
-        "image": "https://ammar1993.vercel.app/images/portfolio/portfolio-3.webp",
+        "@id": "https://ammar1993.vercel.app/index-en.html#project-portfolio-eng-ammar-al-najjar",
+        "name": "My Portfolio Website",
+        "description": "Ultra-fast bilingual portfolio with a Git-backed headless CMS and zero-dependency Vercel Serverless APIs",
+        "inLanguage": "en",
+        "genre": "Web Application",
+        "image": "https://ammar1993.vercel.app/images/portfolio/portfolio-eng-ammar-al-najjar-mx0xjws4-1.webp",
+        "keywords": "HTML5, CSS3, JavaScript, Node.js 20, Vercel Serverless, PWA",
         "author": {
           "@type": "Person",
           "name": "Eng. Ammar Al-Najjar"
         },
-        "url": "https://ammar1993.vercel.app/index-en.html#portfolio"
+        "url": "https://ammar1993.vercel.app/",
+        "sameAs": "https://github.com/Ammar-1993/portfolio"
       }
     ]
   }

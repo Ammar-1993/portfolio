@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const { injectPortfolioGrid, bumpSwVersion } = require('./lib/portfolio-builder');
+const { injectPortfolioGrid, injectPortfolioJsonLd, bumpSwVersion } = require('./lib/portfolio-builder');
 
 const PUBLIC_ASSET_PATTERNS = [
   /^index\.html$/,
@@ -67,7 +67,11 @@ const portfolioData = JSON.parse(portfolioDataStr);
 function processHtml(filePath, lang) {
   const fullPath = path.join(__dirname, filePath);
   const html = fs.readFileSync(fullPath, 'utf8');
-  const updatedHtml = injectPortfolioGrid(html, portfolioData.projects, lang);
+  const updatedHtml = injectPortfolioJsonLd(
+    injectPortfolioGrid(html, portfolioData.projects, lang),
+    portfolioData.projects,
+    lang
+  );
 
   if (updatedHtml !== html) {
     fs.writeFileSync(fullPath, updatedHtml, 'utf8');

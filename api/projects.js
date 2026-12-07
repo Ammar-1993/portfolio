@@ -4,6 +4,7 @@ const {
   isSafePortfolioImagePath,
   validateProject,
   injectPortfolioGrid,
+  injectPortfolioJsonLd,
   serializePortfolioJson,
   bumpSwVersion,
   updateSitemapLastmod,
@@ -233,8 +234,16 @@ module.exports = async (req, res) => {
 
       const nextData = { ...currentData, projects: result.nextProjects };
       const nextJsonStr = serializePortfolioJson(nextData);
-      const nextIndexAr = injectPortfolioGrid(indexArFile.content, result.nextProjects, 'ar');
-      const nextIndexEn = injectPortfolioGrid(indexEnFile.content, result.nextProjects, 'en');
+      const nextIndexAr = injectPortfolioJsonLd(
+        injectPortfolioGrid(indexArFile.content, result.nextProjects, 'ar'),
+        result.nextProjects,
+        'ar'
+      );
+      const nextIndexEn = injectPortfolioJsonLd(
+        injectPortfolioGrid(indexEnFile.content, result.nextProjects, 'en'),
+        result.nextProjects,
+        'en'
+      );
       const nextSw = bumpSwVersion(swFile.content);
       const nextSitemap = updateSitemapLastmod(sitemapFile.content);
       const orphanImages = result.deleteOrphans ? findOrphanImages(currentProjects, result.nextProjects) : [];

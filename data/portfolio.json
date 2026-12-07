@@ -13,6 +13,38 @@
                 "en": "Smart Compliance Platform - Interface 1"
             },
             "preview": "https://github.com/Ammar-1993/Safe-Comply-System",
+            "repoUrl": "https://github.com/Ammar-1993/Safe-Comply-System",
+            "techStack": [
+                "Laravel",
+                "PHP",
+                "MySQL",
+                "Bootstrap",
+                "Chart.js"
+            ],
+            "caseStudy": {
+                "problem": {
+                    "ar": "تواجه المؤسسات صعوبة في متابعة مدى التزام أنظمتها بسياسات كلمات المرور والنسخ الاحتياطي يدوياً، مما يترك ثغرات امتثال غير مرئية قبل التدقيق.",
+                    "en": "Organizations struggle to manually audit password and backup security policies across systems, leaving compliance gaps undetected before formal audits."
+                },
+                "solution": {
+                    "ar": "بناء منصة امتثال ذكية مركزية تُؤتمت رفع بيانات السياسات وتحليل الفجوات الأمنية وعرض مؤشرات الامتثال في لوحات تحكم تفاعلية مع تقارير وتوصيات قابلة للتنفيذ.",
+                    "en": "Engineered a centralized web compliance platform that automates policy data ingestion, gap analysis, interactive compliance dashboards, and actionable remediation reports."
+                },
+                "highlights": [
+                    {
+                        "ar": "تقييم آلي لسياسات كلمات المرور والنسخ الاحتياطي واكتشاف نقاط عدم الامتثال",
+                        "en": "Automated evaluation of password and backup policies with instant gap detection"
+                    },
+                    {
+                        "ar": "لوحة مؤشرات تفاعلية وتقارير امتثال مفصّلة تدعم اتخاذ القرار الأمني",
+                        "en": "Interactive compliance scorecards and structured audit reporting"
+                    },
+                    {
+                        "ar": "محرك توصيات يوجّه فرق تقنية المعلومات لخطوات المعالجة ذات الأولوية",
+                        "en": "Prioritized security recommendations workflow for rapid remediation"
+                    }
+                ]
+            },
             "gallery": [
                 {
                     "src": "images/portfolio/safe-comply-dashboard-1.webp",
@@ -99,6 +131,37 @@
                 "en": "Job Search App - Welcome Page"
             },
             "preview": "https://hireme-platform.online/",
+            "techStack": [
+                "Laravel",
+                "React",
+                "MySQL",
+                "AI Resume Analysis",
+                "REST API"
+            ],
+            "caseStudy": {
+                "problem": {
+                    "ar": "يعاني الباحثون عن عمل من ضعف مواءمة سيرهم الذاتية مع متطلبات الوظائف، بينما تستغرق جهات التوظيف وقتاً طويلاً في الفرز الأولي للطلبات.",
+                    "en": "Job seekers struggle to tailor resumes to role requirements while recruiters spend excessive time screening mismatched applications."
+                },
+                "solution": {
+                    "ar": "تطوير منصة توظيف متكاملة تجمع إدارة الشواغر وتقديم السير الذاتية مع خط معالجة ذكي يحلل السيرة الذاتية بالذكاء الاصطناعي ويقدم تغذية راجعة فورية للمرشح.",
+                    "en": "Built an end-to-end job vacancies platform combining structured job listings and resume uploads with an automated AI feedback pipeline for candidates."
+                },
+                "highlights": [
+                    {
+                        "ar": "رفع السيرة الذاتية وتحليلها بالذكاء الاصطناعي مع صفحة تغذية راجعة مخصصة",
+                        "en": "Automated AI resume analysis delivering structured candidate feedback"
+                    },
+                    {
+                        "ar": "تدفق تجربة مستخدم سلس من التسجيل واستعراض الوظائف حتى متابعة الطلبات",
+                        "en": "Streamlined multi-step candidate journey from job discovery to application tracking"
+                    },
+                    {
+                        "ar": "لوحة تحكم موحدة وإعدادات حساب مرنة متوافقة مع مختلف الشاشات",
+                        "en": "Unified dashboard and account management built for responsive cross-device use"
+                    }
+                ]
+            },
             "gallery": [
                 {
                     "src": "images/portfolio/job-app-2.webp",
@@ -171,6 +234,38 @@
                 "en": "Safe Comply System - Dashboard"
             },
             "preview": "https://github.com/Ammar-1993/Safe-Comply-System",
+            "repoUrl": "https://github.com/Ammar-1993/Safe-Comply-System",
+            "techStack": [
+                "PHP",
+                "Laravel",
+                "MySQL",
+                "Security Auditing",
+                "RBAC"
+            ],
+            "caseStudy": {
+                "problem": {
+                    "ar": "الحاجة إلى نظام منظم يضبط دورة التدقيق الأمني الداخلي ويوحّد معايير التحقق من ضوابط المصادقة والنسخ الاحتياطي داخل المنشأة.",
+                    "en": "Need for a structured internal auditing system that standardizes verification of authentication and backup controls across teams."
+                },
+                "solution": {
+                    "ar": "تصميم نظام Safe Comply بهيكلية معيارية تفصل وحدات السياسات ورفع بيانات الامتثال والتقارير والتوصيات مع إدارة صلاحيات واضحة.",
+                    "en": "Architected Safe Comply with modular policy engines, structured compliance data uploads, audit reporting, and clear access controls."
+                },
+                "highlights": [
+                    {
+                        "ar": "وحدات مستقلة لإدارة وفحص سياسات كلمات المرور وسياسات النسخ الاحتياطي",
+                        "en": "Dedicated verification modules for password and backup security policies"
+                    },
+                    {
+                        "ar": "معالجة ملفات بيانات الامتثال المرفوعة والتحقق من سلامتها قبل التحليل",
+                        "en": "Validated compliance data upload workflow with automated parsing"
+                    },
+                    {
+                        "ar": "تقارير تدقيق واضحة مشفوعة بتوصيات تحسين مرتبة حسب الأثر",
+                        "en": "Comprehensive audit reports paired with impact-ranked security recommendations"
+                    }
+                ]
+            },
             "gallery": [
                 {
                     "src": "images/portfolio/safe-comply-welcome.webp",
@@ -251,16 +346,47 @@
                 "ar": "منصة تاج التعليمية",
                 "en": "Taj Educational Platform"
             },
+            "summary": {
+                "ar": "منصة تعليمية متكاملة بـ Next.js 14 و Laravel 12 وبث مباشر عبر Agora",
+                "en": "Full-stack educational platform with Next.js 14, Laravel 12 & Agora live streaming"
+            },
             "cover": "images/portfolio/taj-platform-cover.webp",
             "coverAlt": {
                 "ar": "منصة تاج التعليمية — بث مباشر مع Next.js 14 و Laravel 12",
                 "en": "Taj Educational Platform — Live Streaming with Next.js 14 & Laravel 12"
             },
-            "summary": {
-                "ar": "منصة تعليمية متكاملة بـ Next.js 14 و Laravel 12 وبث مباشر عبر Agora",
-                "en": "Full-stack educational platform with Next.js 14, Laravel 12 & Agora live streaming"
-            },
             "preview": "https://api.taj-edu.online",
+            "techStack": [
+                "Next.js 14",
+                "Laravel 12",
+                "Agora RTC",
+                "MySQL",
+                "Redis"
+            ],
+            "caseStudy": {
+                "problem": {
+                    "ar": "تعاني المنصات التعليمية التقليدية من بطء التفاعل أثناء الحصص المباشرة وصعوبة التوسع عند دمج الواجهة والخادم في قالب مترابط واحد.",
+                    "en": "Traditional e-learning systems suffer from latency during live classes and scaling bottlenecks when frontend and backend are tightly coupled."
+                },
+                "solution": {
+                    "ar": "بناء معمارية مفصولة (Decoupled) تجمع واجهة Next.js 14 عالية السرعة مع خادم API مبني بـ Laravel 12 ودمج بث الفيديو التفاعلي المباشر عبر Agora RTC.",
+                    "en": "Designed a decoupled full-stack platform pairing a fast Next.js 14 frontend with a Laravel 12 API backend and real-time Agora RTC live classrooms."
+                },
+                "highlights": [
+                    {
+                        "ar": "فصول افتراضية ببث مباشر فوري وتفاعلي عبر شبكة Agora RTC",
+                        "en": "Low-latency interactive live streaming classrooms powered by Agora RTC"
+                    },
+                    {
+                        "ar": "فصل كامل بين واجهة Next.js 14 وواجهة برمجة التطبيقات في Laravel 12",
+                        "en": "Clean API-first separation between Next.js 14 SSR/CSR and Laravel 12"
+                    },
+                    {
+                        "ar": "إدارة متكاملة للدورات والاشتراكات والجلسات المباشرة بأداء عالٍ",
+                        "en": "Scalable course, enrollment, and live session orchestration"
+                    }
+                ]
+            },
             "gallery": []
         },
         {
@@ -270,16 +396,49 @@
                 "ar": "نظام المكتبة الإلكترونية",
                 "en": "Online Bookstore System"
             },
+            "summary": {
+                "ar": "نظام تجارة إلكترونية متكامل بـ TALL Stack مع دفع Stripe وتقارير PDF",
+                "en": "Full e-commerce system with TALL Stack, Stripe payment gateway & PDF reports"
+            },
             "cover": "images/portfolio/bookstore-cover.webp",
             "coverAlt": {
                 "ar": "نظام المكتبة الإلكترونية — تجارة إلكترونية بـ TALL Stack وبوابة Stripe",
                 "en": "Online Bookstore System — E-Commerce with TALL Stack & Stripe"
             },
-            "summary": {
-                "ar": "نظام تجارة إلكترونية متكامل بـ TALL Stack مع دفع Stripe وتقارير PDF",
-                "en": "Full e-commerce system with TALL Stack, Stripe payment gateway & PDF reports"
-            },
             "preview": "https://github.com/Ammar-1993/online-bookstore-system",
+            "repoUrl": "https://github.com/Ammar-1993/online-bookstore-system",
+            "techStack": [
+                "Laravel",
+                "Livewire",
+                "Tailwind CSS",
+                "Alpine.js",
+                "Stripe",
+                "MySQL"
+            ],
+            "caseStudy": {
+                "problem": {
+                    "ar": "تحتاج المتاجر الرقمية للكتب إلى تصفية فورية للمخزون ودفع إلكتروني آمن وفواتير/تقارير PDF آلية دون تعقيد تطبيقات SPA الثقيلة.",
+                    "en": "Digital bookstores require instant catalog filtering, secure online checkout, and automated PDF reporting without heavy SPA overhead."
+                },
+                "solution": {
+                    "ar": "تطوير نظام تجارة إلكترونية تفاعلي بحزمة TALL Stack مع ربط بوابة الدفع العالمية Stripe ومحرك توليد تقارير وفواتير PDF تلقائي.",
+                    "en": "Built a reactive TALL Stack e-commerce application integrated with Stripe checkout and automated server-side PDF invoice and sales reporting."
+                },
+                "highlights": [
+                    {
+                        "ar": "بحث وتصفية وسلة مشتريات تفاعلية لحظية عبر Livewire و Alpine.js",
+                        "en": "Real-time reactive catalog search and cart updates with Livewire & Alpine.js"
+                    },
+                    {
+                        "ar": "تكامل دفع إلكتروني آمن وموثوق عبر بوابة Stripe",
+                        "en": "Secure online payment flow integrated with Stripe Payment Gateway"
+                    },
+                    {
+                        "ar": "تصدير آلي لتقارير المبيعات والطلبات والفواتير بصيغة PDF",
+                        "en": "Automated PDF generation for order invoices and administrative sales reports"
+                    }
+                ]
+            },
             "gallery": []
         },
         {
@@ -289,16 +448,47 @@
                 "ar": "FaceCrypt — مصادقة بالوجه",
                 "en": "FaceCrypt — Passwordless Face-ID"
             },
+            "summary": {
+                "ar": "نظام مصادقة بيومترية بالوجه بدون كلمة مرور مبني بـ Python و Flask",
+                "en": "Biometric passwordless authentication system built with Python & Flask"
+            },
             "cover": "images/portfolio/facecrypt-cover.webp",
             "coverAlt": {
                 "ar": "FaceCrypt — نظام مصادقة بالوجه بدون كلمة مرور باستخدام Python و Flask",
                 "en": "FaceCrypt — Passwordless face authentication system with Python & Flask"
             },
-            "summary": {
-                "ar": "نظام مصادقة بيومترية بالوجه بدون كلمة مرور مبني بـ Python و Flask",
-                "en": "Biometric passwordless authentication system built with Python & Flask"
-            },
             "preview": "https://face-crypt-cloud-184918603595.us-central1.run.app",
+            "techStack": [
+                "Python",
+                "Flask",
+                "Computer Vision",
+                "Docker",
+                "Google Cloud Run"
+            ],
+            "caseStudy": {
+                "problem": {
+                    "ar": "الاعتماد الحصري على كلمات المرور يعرّض الحسابات لهجمات التخمين والتصيد ويضيف خطوات مزعجة لتجربة تسجيل الدخول.",
+                    "en": "Relying solely on passwords exposes users to phishing and credential stuffing while adding friction to everyday sign-in flows."
+                },
+                "solution": {
+                    "ar": "تطوير خدمة مصادقة بيومترية بالوجه بدون كلمة مرور باستخدام Python و Flask، مع حوسبة سحابية معبأة في حاويات ومنشورة على Google Cloud Run.",
+                    "en": "Engineered a passwordless facial authentication web service in Python and Flask, containerized and deployed serverlessly on Google Cloud Run."
+                },
+                "highlights": [
+                    {
+                        "ar": "مصادقة بيومترية بالوجه تغني عن كلمات المرور التقليدية",
+                        "en": "Passwordless biometric face verification workflow built with Python & Flask"
+                    },
+                    {
+                        "ar": "نشر سحابي بحاويات Docker على بيئة Google Cloud Run القابلة للتوسع",
+                        "en": "Containerized cloud deployment running live on Google Cloud Run"
+                    },
+                    {
+                        "ar": "معالجة آمنة لبيانات التحقق مع استجابة سريعة عبر المتصفح",
+                        "en": "Secure verification pipeline optimized for low-latency browser capture"
+                    }
+                ]
+            },
             "gallery": []
         },
         {
@@ -308,16 +498,47 @@
                 "ar": "WAVSS — فاحص الثغرات الأمنية",
                 "en": "WAVSS — Vulnerability Scanner"
             },
+            "summary": {
+                "ar": "فاحص ثغرات أمنية لتطبيقات الويب يكشف XSS و SQL Injection وغيرها",
+                "en": "Web vulnerability scanner detecting XSS, SQL Injection & more — raw PHP"
+            },
             "cover": "images/portfolio/wavss-cover.webp",
             "coverAlt": {
                 "ar": "WAVSS — فاحص ثغرات تطبيقات الويب الأمنية",
                 "en": "WAVSS — Web Application Vulnerability Security Scanner"
             },
-            "summary": {
-                "ar": "فاحص ثغرات أمنية لتطبيقات الويب يكشف XSS و SQL Injection وغيرها",
-                "en": "Web vulnerability scanner detecting XSS, SQL Injection & more — raw PHP"
-            },
             "preview": "https://github.com/Ammar-1993/wavss",
+            "repoUrl": "https://github.com/Ammar-1993/wavss",
+            "techStack": [
+                "PHP",
+                "OWASP Security",
+                "HTTP Crawling",
+                "XSS / SQLi Detection"
+            ],
+            "caseStudy": {
+                "problem": {
+                    "ar": "تُطلق العديد من تطبيقات الويب وفيها مدخلات غير محصنة ضد ثغرات XSS و SQL Injection نتيجة غياب الفحص الأمني الآلي المبكر.",
+                    "en": "Many web applications ship with unvalidated inputs vulnerable to XSS and SQL Injection due to lacking lightweight pre-release security checks."
+                },
+                "solution": {
+                    "ar": "بناء محرك فحص ثغرات ويب آلي بلغة PHP الصافية (بدون أطر ثقيلة) يزحف إلى الروابط والنماذج ويختبر حمولات الاختراق الشائعة ويولّد تقريراً بالثغرات المكتشفة.",
+                    "en": "Developed a zero-framework PHP vulnerability scanner that crawls target endpoints, probes OWASP injection vectors, and reports actionable findings."
+                },
+                "highlights": [
+                    {
+                        "ar": "كشف آلي لمؤشرات ثغرات XSS وحقن قواعد البيانات SQL Injection",
+                        "en": "Automated probing and detection for XSS and SQL Injection vectors"
+                    },
+                    {
+                        "ar": "مبني بلغة PHP الصافية بدون اعتماديات خارجية لسهولة التشغيل والفحص",
+                        "en": "Zero-dependency raw PHP scanning engine for fast portable execution"
+                    },
+                    {
+                        "ar": "تصنيف واضح للنتائج لمساعدة المطورين على إغلاق الثغرات بسرعة",
+                        "en": "Structured vulnerability report enabling developers to patch flaws quickly"
+                    }
+                ]
+            },
             "gallery": []
         },
         {
@@ -333,6 +554,32 @@
                 "en": "Electronic Marketplace App — Main Interface"
             },
             "preview": "https://example.com/electronic-marketplace-app",
+            "techStack": [
+                "Flutter",
+                "Dart",
+                "REST API",
+                "Mobile UI/UX"
+            ],
+            "caseStudy": {
+                "problem": {
+                    "ar": "تشتت المستخدمين بين تطبيقات منفصلة للتسوق وإدارة العضويات ومتابعة المحتوى الرقمي والتواصل المباشر.",
+                    "en": "Users and digital sellers often juggle disconnected apps for product shopping, memberships, educational content, and messaging."
+                },
+                "solution": {
+                    "ar": "تصميم وتطوير تطبيق موبايل موحّد يدمج متجر المنتجات وقوائم العروض وإدارة العضويات وبوابة المحتوى ومركز التواصل في تجربة عربية سلسة.",
+                    "en": "Designed a unified mobile application integrating a product store, promotional offers, membership management, content feed, and messaging hub."
+                },
+                "highlights": [
+                    {
+                        "ar": "8 وحدات متكاملة تشمل المتجر والعروض والعضويات والملف المتقدم والتواصل",
+                        "en": "8 cohesive modules spanning store, offers, memberships, feed, and messaging"
+                    },
+                    {
+                        "ar": "واجهات موبايل عربية (RTL) مصممة لسهولة الوصول وسرعة التصفح",
+                        "en": "Native-feel RTL mobile UI crafted for clarity and high touch ergonomics"
+                    }
+                ]
+            },
             "gallery": [
                 {
                     "src": "images/portfolio/mobile1.webp",
@@ -405,6 +652,10 @@
                 "en": "Mobile App — Details Screen"
             },
             "preview": "https://example.com/details-app",
+            "techStack": [
+                "Mobile UI/UX",
+                "Cross-Platform"
+            ],
             "gallery": []
         },
         {
@@ -415,8 +666,8 @@
                 "en": "My Portfolio Website"
             },
             "summary": {
-                "ar": "HTML5, CSS3, JavaScript, PWA, Node.js, Vercel",
-                "en": "HTML5, CSS3, JavaScript, PWA, Node.js, Vercel"
+                "ar": "منصة معرض أعمال ثنائية اللغة بواجهة فائقة السرعة ولوحة إدارة مرتبطة بـ GitHub ودوال Vercel Serverless",
+                "en": "Ultra-fast bilingual portfolio with a Git-backed headless CMS and zero-dependency Vercel Serverless APIs"
             },
             "cover": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xjws4-1.webp",
             "coverAlt": {
@@ -424,6 +675,39 @@
                 "en": "Portfolio — Eng. Ammar Al‑Najjar - Main Interface"
             },
             "preview": "https://ammar1993.vercel.app/",
+            "repoUrl": "https://github.com/Ammar-1993/portfolio",
+            "techStack": [
+                "HTML5",
+                "CSS3",
+                "JavaScript",
+                "Node.js 20",
+                "Vercel Serverless",
+                "PWA"
+            ],
+            "caseStudy": {
+                "problem": {
+                    "ar": "معظم مواقع معارض الأعمال إما تضحي بالسرعة بسبب أطر SPA الثقيلة أو تتطلب تعديل الكود يدوياً عند كل إضافة أو تحديث لمشروع.",
+                    "en": "Most developer portfolios either sacrifice load speed to heavy SPA bundles or require manual HTML/Git edits for every content update."
+                },
+                "solution": {
+                    "ar": "هندسة موقع Static-First ثنائي اللغة (RTL/LTR) بدون أي مكتبات خارجية، مدعوم بدوال Vercel Serverless للتواصل عبر Resend ولوحة إدارة Headless تحفظ المشاريع والصور المضغوطة WebP في التزام ذري واحد على GitHub.",
+                    "en": "Engineered a zero-dependency static-first RTL/LTR platform backed by Vercel Serverless functions, Resend email delivery, and an atomic GitHub-backed headless CMS."
+                },
+                "highlights": [
+                    {
+                        "ar": "درجة 100/100 كاملة على سطح المكتب في Lighthouse للأداء والوصولية وأفضل الممارسات وSEO",
+                        "en": "Perfect 100/100 Desktop Lighthouse scores across Performance, Accessibility, Best Practices & SEO"
+                    },
+                    {
+                        "ar": "لوحة إدارة محمية بـ scrypt وكوكيز HMAC تحول الصور إلى WebP وتنشر بتزامن ذري عبر GitHub API",
+                        "en": "scrypt + HMAC protected admin CMS with client-side WebP compression and atomic GitHub commits"
+                    },
+                    {
+                        "ar": "تطبيق ويب تقدمي (PWA) يعمل دون اتصال مع نظام تواصل محمي ضد السبام عبر Resend",
+                        "en": "Offline-ready PWA with Stale-While-Revalidate caching and spam-protected Resend contact API"
+                    }
+                ]
+            },
             "gallery": [
                 {
                     "src": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xqonm-2.webp",

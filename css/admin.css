@@ -428,3 +428,96 @@ textarea.form-control { min-height: 76px; resize: vertical; }
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
   padding: 14px 20px; border-top: 1px solid var(--border); background: var(--bg-soft);
 }
+
+/* Case Study Editor & Preview Tech Badges */
+.cat-pill--accent {
+  background: color-mix(in oklab, var(--main-color), transparent 86%);
+  border-color: color-mix(in oklab, var(--main-color), transparent 65%);
+  color: var(--text-brand);
+}
+.case-details-box summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.case-details-box summary::-webkit-details-marker { display: none; }
+.section-heading--collapsible { margin-bottom: 0; border-bottom: none; padding-bottom: 0; }
+.case-details-box[open] .section-heading--collapsible {
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.case-details-hint {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-brand);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--main-color), transparent 88%);
+}
+.case-details-intro { margin-bottom: 14px; }
+
+.live-preview-footer {
+  flex-direction: column;
+  align-items: stretch;
+}
+.preview-tech-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+  padding: 0;
+}
+.preview-tech-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--main-color), var(--bg-soft) 90%);
+  color: var(--text-brand);
+  border: 1px solid color-mix(in oklab, var(--main-color), var(--border) 62%);
+  direction: ltr;
+}
+.preview-tech-badge--more {
+  background: var(--bg-soft);
+  color: var(--muted);
+  border-color: var(--border);
+}
+.preview-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+.preview-case-pill {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 9px;
+  background: #007a68;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+}
+.preview-icon-badge,
+.preview-link-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

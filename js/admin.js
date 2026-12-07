@@ -4,6 +4,12 @@
   const MAX_GALLERY_IMAGES = 15;
   const MAX_IMAGE_WIDTH = 1600;
   const MAX_IMAGE_BYTES = 1572864; // 1.5 MB
+  const MAX_TECH_STACK = 12;
+  const MAX_TECH_TAG_LEN = 40;
+  const CARD_VISIBLE_TECH_LIMIT = 4;
+  const MAX_CASE_TEXT_LEN = 800;
+  const MAX_CASE_HIGHLIGHTS = 8;
+  const MAX_CASE_HIGHLIGHT_LEN = 220;
   const SLUG_RE = /^[a-z0-9][a-z0-9-]{1,78}[a-z0-9]$/;
 
   const state = {
@@ -79,8 +85,18 @@
     positionFieldWrap: document.getElementById('position-field-wrap'),
     fieldPosition: document.getElementById('field-position'),
     fieldPreview: document.getElementById('field-preview'),
+    fieldRepoUrl: document.getElementById('field-repo-url'),
+    fieldTechStack: document.getElementById('field-tech-stack'),
     fieldSummaryAr: document.getElementById('field-summary-ar'),
     fieldSummaryEn: document.getElementById('field-summary-en'),
+
+    caseStudyDetails: document.getElementById('case-study-details'),
+    fieldProblemAr: document.getElementById('field-problem-ar'),
+    fieldProblemEn: document.getElementById('field-problem-en'),
+    fieldSolutionAr: document.getElementById('field-solution-ar'),
+    fieldSolutionEn: document.getElementById('field-solution-en'),
+    fieldHighlightsAr: document.getElementById('field-highlights-ar'),
+    fieldHighlightsEn: document.getElementById('field-highlights-en'),
 
     webpUnsupportedBanner: document.getElementById('webp-unsupported-banner'),
     duplicateCoverBanner: document.getElementById('duplicate-cover-banner'),
@@ -120,8 +136,48 @@
     previewCardGalleryCount: document.getElementById('preview-card-gallery-count'),
     previewCardTitle: document.getElementById('preview-card-title'),
     previewCardSummary: document.getElementById('preview-card-summary'),
+    previewCardTech: document.getElementById('preview-card-tech'),
+    previewCardActions: document.getElementById('preview-card-actions'),
+    previewCardCasePill: document.getElementById('preview-card-case-pill'),
+    previewCardRepo: document.getElementById('preview-card-repo'),
     previewCardLink: document.getElementById('preview-card-link'),
   };
+
+  function parseTechStackInput(raw) {
+    if (!raw || typeof raw !== 'string') return [];
+    const seen = new Set();
+    const out = [];
+    raw
+      .split(/[,،|]+/)
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .forEach((tag) => {
+        const lower = tag.toLowerCase();
+        if (!seen.has(lower)) {
+          seen.add(lower);
+          out.push(tag);
+        }
+      });
+    return out;
+  }
+
+  function parseLines(raw) {
+    if (!raw || typeof raw !== 'string') return [];
+    return raw
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean);
+  }
+
+  function hasProjectCaseStudy(project) {
+    if (!project || !project.caseStudy || typeof project.caseStudy !== 'object') return false;
+    const cs = project.caseStudy;
+    return Boolean(
+      (cs.problem && (cs.problem.ar || cs.problem.en)) ||
+      (cs.solution && (cs.solution.ar || cs.solution.en)) ||
+      (Array.isArray(cs.highlights) && cs.highlights.length > 0)
+    );
+  }
 
   function escapeHtml(value) {
     if (value === null || value === undefined) return '';
@@ -660,6 +716,8 @@
 
       const catLabel = project.category === 'mobile-project' ? 'موبايل' : 'ويب';
       const galleryLen = Array.isArray(project.gallery) ? project.gallery.length : 0;
+      const techLen = Array.isArray(project.techStack) ? project.techStack.length : 0;
+      const hasCase = hasProjectCaseStudy(project);
       const hasPreview = project.preview && isSafePreviewUrl(project.preview) && !project.preview.includes('example.com');
       const lockMsg = state.reorderDirty ? 'احفظ الترتيب أو ألغِه أولاً' : '';
 
@@ -672,8 +730,9 @@
             <div class="project-card-top-badges">
               <span class="project-order-pill">#${idx + 1}</span>
               <span class="cat-pill">${escapeHtml(catLabel)}</span>
+              ${hasCase ? '<span class="cat-pill cat-pill--accent">دراسة حالة ✓</span>' : ''}
             </div>
-            <span class="cat-pill">${galleryLen} لقطات</span>
+            <span class="cat-pill">${galleryLen} لقطات${techLen ? ` • ${techLen} تقنيات` : ''}</span>
           </div>
           <h3>${escapeHtml(project.title.ar)}</h3>
           <div class="project-en-sub">${escapeHtml(project.title.en)}</div>
@@ -882,6 +941,13 @@
     const title = (isEn ? dom.fieldTitleEn.value : dom.fieldTitleAr.value).trim() || (isEn ? 'Project Title' : 'عنوان المشروع');
     const summary = (isEn ? dom.fieldSummaryEn.value : dom.fieldSummaryAr.value).trim();
     const previewUrl = dom.fieldPreview.value.trim();
+    const repoUrl = dom.fieldRepoUrl ? dom.fieldRepoUrl.value.trim() : '';
+    const techTags = dom.fieldTechStack ? parseTechStackInput(dom.fieldTechStack.value) : [];
+    const hasCaseDraft = Boolean(
+      (dom.fieldProblemAr && (dom.fieldProblemAr.value.trim() || dom.fieldProblemEn.value.trim())) ||
+      (dom.fieldSolutionAr && (dom.fieldSolutionAr.value.trim() || dom.fieldSolutionEn.value.trim())) ||
+      (dom.fieldHighlightsAr && (dom.fieldHighlightsAr.value.trim() || dom.fieldHighlightsEn.value.trim()))
+    );
 
     dom.previewCardTitle.textContent = title;
     if (summary) {
@@ -891,8 +957,41 @@
       dom.previewCardSummary.hidden = true;
     }
 
+    if (dom.previewCardTech) {
+      dom.previewCardTech.textContent = '';
+      if (techTags.length > 0) {
+        const visible = techTags.slice(0, CARD_VISIBLE_TECH_LIMIT);
+        visible.forEach((tag) => {
+          const li = document.createElement('li');
+          li.className = 'preview-tech-badge';
+          li.textContent = tag;
+          dom.previewCardTech.appendChild(li);
+        });
+        if (techTags.length > CARD_VISIBLE_TECH_LIMIT) {
+          const more = document.createElement('li');
+          more.className = 'preview-tech-badge preview-tech-badge--more';
+          more.textContent = `+${techTags.length - CARD_VISIBLE_TECH_LIMIT}`;
+          dom.previewCardTech.appendChild(more);
+        }
+        dom.previewCardTech.hidden = false;
+      } else {
+        dom.previewCardTech.hidden = true;
+      }
+    }
+
     const showLink = Boolean(previewUrl && isSafePreviewUrl(previewUrl) && !previewUrl.includes('example.com') && previewUrl !== '#');
+    const showRepo = Boolean(repoUrl && isSafePreviewUrl(repoUrl) && !repoUrl.includes('example.com') && repoUrl !== '#' && repoUrl !== previewUrl);
+    if (dom.previewCardCasePill) {
+      dom.previewCardCasePill.textContent = isEn ? 'Case Study' : 'دراسة الحالة';
+      dom.previewCardCasePill.hidden = !hasCaseDraft;
+    }
+    if (dom.previewCardRepo) {
+      dom.previewCardRepo.hidden = !showRepo;
+    }
     dom.previewCardLink.hidden = !showLink;
+    if (dom.previewCardActions) {
+      dom.previewCardActions.hidden = !(hasCaseDraft || showRepo || showLink);
+    }
 
     if (state.coverItem) {
       dom.previewCardImg.src = state.coverItem.objectUrl || state.coverItem.src;
@@ -946,8 +1045,17 @@
     dom.fieldId.value = '';
     dom.fieldCategory.value = 'web-project';
     dom.fieldPreview.value = '';
+    dom.fieldRepoUrl.value = '';
+    dom.fieldTechStack.value = '';
     dom.fieldSummaryAr.value = '';
     dom.fieldSummaryEn.value = '';
+    dom.fieldProblemAr.value = '';
+    dom.fieldProblemEn.value = '';
+    dom.fieldSolutionAr.value = '';
+    dom.fieldSolutionEn.value = '';
+    dom.fieldHighlightsAr.value = '';
+    dom.fieldHighlightsEn.value = '';
+    if (dom.caseStudyDetails) dom.caseStudyDetails.open = true;
     dom.fieldCoverAltAr.value = '';
     dom.fieldCoverAltEn.value = '';
 
@@ -981,8 +1089,24 @@
     dom.fieldId.value = project.id;
     dom.fieldCategory.value = project.category || 'web-project';
     dom.fieldPreview.value = project.preview || '';
+    dom.fieldRepoUrl.value = project.repoUrl || '';
+    dom.fieldTechStack.value = Array.isArray(project.techStack) ? project.techStack.join(', ') : '';
     dom.fieldSummaryAr.value = project.summary ? project.summary.ar || '' : '';
     dom.fieldSummaryEn.value = project.summary ? project.summary.en || '' : '';
+
+    const cs = project.caseStudy && typeof project.caseStudy === 'object' ? project.caseStudy : {};
+    dom.fieldProblemAr.value = cs.problem ? cs.problem.ar || '' : '';
+    dom.fieldProblemEn.value = cs.problem ? cs.problem.en || '' : '';
+    dom.fieldSolutionAr.value = cs.solution ? cs.solution.ar || '' : '';
+    dom.fieldSolutionEn.value = cs.solution ? cs.solution.en || '' : '';
+    dom.fieldHighlightsAr.value = Array.isArray(cs.highlights)
+      ? cs.highlights.map((h) => (h && h.ar) || '').filter(Boolean).join('\n')
+      : '';
+    dom.fieldHighlightsEn.value = Array.isArray(cs.highlights)
+      ? cs.highlights.map((h) => (h && h.en) || '').filter(Boolean).join('\n')
+      : '';
+    if (dom.caseStudyDetails) dom.caseStudyDetails.open = true;
+
     dom.fieldCoverAltAr.value = project.coverAlt ? project.coverAlt.ar || '' : '';
     dom.fieldCoverAltEn.value = project.coverAlt ? project.coverAlt.en || '' : '';
 
@@ -1017,8 +1141,16 @@
     const id = dom.fieldId.value.trim();
     const category = dom.fieldCategory.value;
     const preview = dom.fieldPreview.value.trim();
+    const repoUrl = dom.fieldRepoUrl.value.trim();
+    const techStack = parseTechStackInput(dom.fieldTechStack.value);
     const summaryAr = dom.fieldSummaryAr.value.trim();
     const summaryEn = dom.fieldSummaryEn.value.trim();
+    const problemAr = dom.fieldProblemAr.value.trim();
+    const problemEn = dom.fieldProblemEn.value.trim();
+    const solutionAr = dom.fieldSolutionAr.value.trim();
+    const solutionEn = dom.fieldSolutionEn.value.trim();
+    const highlightsArLines = parseLines(dom.fieldHighlightsAr.value);
+    const highlightsEnLines = parseLines(dom.fieldHighlightsEn.value);
     const coverAltAr = dom.fieldCoverAltAr.value.trim();
     const coverAltEn = dom.fieldCoverAltEn.value.trim();
 
@@ -1030,8 +1162,39 @@
     }
     if (!['web-project', 'mobile-project'].includes(category)) errors.push('التصنيف غير صالح');
     if (preview && !isSafePreviewUrl(preview)) errors.push('رابط المعاينة يجب أن يبدأ بـ https:// أو http://');
+    if (repoUrl && !isSafePreviewUrl(repoUrl)) errors.push('رابط مستودع GitHub يجب أن يبدأ بـ https:// أو http://');
+
+    if (techStack.length > MAX_TECH_STACK) {
+      errors.push(`الحد الأقصى لشارات التقنيات هو ${MAX_TECH_STACK} تقنية`);
+    }
+    if (techStack.some((t) => t.length > MAX_TECH_TAG_LEN)) {
+      errors.push(`اسم التقنية الواحدة يجب ألا يتجاوز ${MAX_TECH_TAG_LEN} حرفاً`);
+    }
+
     if ((summaryAr && !summaryEn) || (!summaryAr && summaryEn)) {
       errors.push('عند كتابة الوصف المختصر يجب إدخاله باللغتين العربية والإنجليزية معاً');
+    }
+    if ((problemAr && !problemEn) || (!problemAr && problemEn)) {
+      errors.push('عند كتابة «المشكلة والتحدي» في دراسة الحالة يجب إدخالها باللغتين العربية والإنجليزية معاً');
+    }
+    if (problemAr.length > MAX_CASE_TEXT_LEN || problemEn.length > MAX_CASE_TEXT_LEN) {
+      errors.push(`نص المشكلة والتحدي يجب ألا يتجاوز ${MAX_CASE_TEXT_LEN} حرفاً`);
+    }
+    if ((solutionAr && !solutionEn) || (!solutionAr && solutionEn)) {
+      errors.push('عند كتابة «الحل الهندسي» في دراسة الحالة يجب إدخاله باللغتين العربية والإنجليزية معاً');
+    }
+    if (solutionAr.length > MAX_CASE_TEXT_LEN || solutionEn.length > MAX_CASE_TEXT_LEN) {
+      errors.push(`نص الحل الهندسي يجب ألا يتجاوز ${MAX_CASE_TEXT_LEN} حرفاً`);
+    }
+    if (highlightsArLines.length !== highlightsEnLines.length) {
+      errors.push(`عدد أسطر «أبرز المميزات» بالعربية (${highlightsArLines.length}) يجب أن يطابق عدد الأسطر بالإنجليزية (${highlightsEnLines.length})`);
+    } else if (highlightsArLines.length > MAX_CASE_HIGHLIGHTS) {
+      errors.push(`الحد الأقصى لنقاط «أبرز المميزات» هو ${MAX_CASE_HIGHLIGHTS} نقاط`);
+    } else if (
+      highlightsArLines.some((l) => l.length > MAX_CASE_HIGHLIGHT_LEN) ||
+      highlightsEnLines.some((l) => l.length > MAX_CASE_HIGHLIGHT_LEN)
+    ) {
+      errors.push(`كل نقطة في «أبرز المميزات» يجب ألا تتجاوز ${MAX_CASE_HIGHLIGHT_LEN} حرفاً`);
     }
 
     if (!state.coverItem) {
@@ -1066,6 +1229,28 @@
     project.cover = dryRun && state.coverItem.isNew ? `images/portfolio/${state.coverItem.filename}` : state.coverItem.src;
     project.coverAlt = { ar: coverAltAr, en: coverAltEn };
     project.preview = preview;
+    if (repoUrl) {
+      project.repoUrl = repoUrl;
+    }
+    if (techStack.length > 0) {
+      project.techStack = techStack;
+    }
+    const hasCase = Boolean((problemAr && problemEn) || (solutionAr && solutionEn) || highlightsArLines.length > 0);
+    if (hasCase) {
+      project.caseStudy = {};
+      if (problemAr && problemEn) {
+        project.caseStudy.problem = { ar: problemAr, en: problemEn };
+      }
+      if (solutionAr && solutionEn) {
+        project.caseStudy.solution = { ar: solutionAr, en: solutionEn };
+      }
+      if (highlightsArLines.length > 0) {
+        project.caseStudy.highlights = highlightsArLines.map((arText, idx) => ({
+          ar: arText,
+          en: highlightsEnLines[idx],
+        }));
+      }
+    }
     project.gallery = state.galleryItems.map((item) => ({
       src: dryRun && item.isNew ? `images/portfolio/${item.filename}` : item.src,
       alt: { ar: item.altAr.trim(), en: item.altEn.trim() },
@@ -1351,8 +1536,23 @@
       }
     });
 
-    [dom.fieldTitleAr, dom.fieldPreview, dom.fieldSummaryAr, dom.fieldSummaryEn, dom.fieldCoverAltAr, dom.fieldCoverAltEn].forEach((el) => {
-      el.addEventListener('input', updateLivePreview);
+    [
+      dom.fieldTitleAr,
+      dom.fieldPreview,
+      dom.fieldRepoUrl,
+      dom.fieldTechStack,
+      dom.fieldSummaryAr,
+      dom.fieldSummaryEn,
+      dom.fieldProblemAr,
+      dom.fieldProblemEn,
+      dom.fieldSolutionAr,
+      dom.fieldSolutionEn,
+      dom.fieldHighlightsAr,
+      dom.fieldHighlightsEn,
+      dom.fieldCoverAltAr,
+      dom.fieldCoverAltEn,
+    ].forEach((el) => {
+      if (el) el.addEventListener('input', updateLivePreview);
     });
 
     dom.previewLangAr.addEventListener('click', () => {

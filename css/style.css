@@ -544,7 +544,7 @@ img{max-width:100%;height:auto;display:block}
 .portfolio .portfolio-item .portfolio-info .portfolio-info-text{display:flex;flex-direction:column;gap:5px;min-width:0}
 .portfolio .portfolio-item .portfolio-short{
   font-size:12.5px;line-height:1.45;color:rgba(255,255,255,0.9);margin:0;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden
+  display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden
 }
 
 .portfolio .portfolio-item .portfolio-tech-list{

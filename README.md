@@ -48,7 +48,7 @@ A modern, ultra-fast bilingual (**Arabic RTL** & **English LTR**) personal portf
 - **Filterable Portfolio & Accessible Lightboxes:** Category filtering (`All`, `Web Projects`, `Mobile Projects`) powered by [`data/portfolio.json`](data/portfolio.json), synced static/hydrated rendering, and keyboard-trapped Lightboxes for both project screenshots and certificate galleries.
 - **Serverless Contact API + Resend:** [`api/contact.js`](api/contact.js) delivers formatted HTML/plain-text emails with `reply_to`, inline per-field validation below every input, silent honeypot & timing traps, HTML escaping, and per-IP `429` rate limiting.
 - **Git-Backed Headless CMS:** Authenticated CRUD + project reordering + Dry Run preview + JSON backups via [`admin.html`](admin.html), [`api/auth.js`](api/auth.js), [`api/upload-image.js`](api/upload-image.js), and [`api/projects.js`](api/projects.js) with single-commit atomicity through GitHub Git Data API.
-- **Shared Static Builder & CI Guard:** [`lib/portfolio-builder.js`](lib/portfolio-builder.js) is shared identically between CLI [`build.js`](build.js) and [`api/projects.js`](api/projects.js), enforced on every push/PR by [`.github/workflows/verify-build.yml`](.github/workflows/verify-build.yml).
+- **Shared Static Builder, Automated CSS Minifier & CI Test Gate:** [`lib/portfolio-builder.js`](lib/portfolio-builder.js), [`lib/certificates-builder.js`](lib/certificates-builder.js), and [`lib/css-minifier.js`](lib/css-minifier.js) power [`build.js`](build.js) to minify [`css/style.css`](css/style.css) -> [`css/style.min.css`](css/style.min.css), sync both HTML entry points, and auto-bump [`sw.js`](sw.js) locally — backed by a zero-dependency `node:test` suite ([`tests/run-tests.js`](tests/run-tests.js)) enforced on every push/PR via [`.github/workflows/verify-build.yml`](.github/workflows/verify-build.yml).
 - **PWA & Offline Resilience:** Versioned Service Worker ([`sw.js`](sw.js), `v1.6.x`) using Stale-While-Revalidate for public shell/assets, explicit bypass rules for `/api/*` and admin files, installable [`manifest.json`](manifest.json), and [`offline.html`](offline.html) fallback.
 - **Comprehensive SEO & Schema.org:** Canonical and `hreflang` alternates, Open Graph/Twitter cards, SVG icon sprite ([`images/icons.svg`](images/icons.svg)), and dual JSON-LD graphs (`Person` & `CreativeWork`).
 
@@ -60,8 +60,8 @@ A modern, ultra-fast bilingual (**Arabic RTL** & **English LTR**) personal portf
 | :-------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Frontend**          | Semantic HTML5, Modern CSS3 (`css/style.css`, minified `css/style.min.css`), Vanilla ES6+ (`js/main.js`, `js/portfolio-render.js`), Inline SVG Sprites   |
 | **Admin Console**     | Standalone RTL UI (`admin.html`, `css/admin.css`, `js/admin.js`), Client-Side `<canvas>` WebP Compression, Drag & Drop Gallery, Live AR/EN Card Preview  |
-| **Serverless APIs**   | Zero-Dependency Node.js 20+ Vercel Functions (`api/contact.js`, `api/auth.js`, `api/projects.js`, `api/upload-image.js`) using native `fetch` & `crypto` |
-| **Shared Build & CI** | CommonJS HTML Injector & Validator (`lib/portfolio-builder.js`, `build.js`), GitHub Actions Build Sync Gate (`.github/workflows/verify-build.yml`)       |
+| **Serverless APIs**   | Zero-Dependency Node.js 20+ Vercel Functions (`api/contact.js`, `api/auth.js`, `api/projects.js`, `api/certificates.js`, `api/cv.js`, `api/upload-image.js`) |
+| **Build, Tests & CI** | CommonJS Builders & CSS Minifier (`lib/*.js`, `build.js`), Built-in `node:test` Suite (`tests/run-tests.js`), GitHub Actions CI (`.github/workflows/verify-build.yml`) |
 | **Media & Assets**    | Self-hosted `Cairo` WOFF2 + Google `Poppins`, WebP imagery, Python `Pillow` batch scripts (`scripts/`)                                                   |
 | **PWA & Security**    | Service Worker (`sw.js`), Web App Manifest (`manifest.json`), Security Headers (`vercel.json`), Vercel Edge Firewall, `robots.txt` & `sitemap.xml`       |
 | **Hosting**           | **Primary:** Vercel (Global Edge CDN + Serverless Functions) · **Static Mirror:** GitHub Pages                                                           |
@@ -177,17 +177,20 @@ portfolio/
 │   └── admin.js                # Multi-tab Admin CMS controller (Projects, Certificates, CV PDF)
 ├── lib/
 │   ├── certificates-builder.js # Shared certificates HTML generator, validator & orphan finder
+│   ├── css-minifier.js         # Zero-dependency deterministic CSS minifier & balance checker
 │   └── portfolio-builder.js    # Shared portfolio HTML/JSON-LD generator, validator & SW bumper
 ├── scripts/                    # Python Pillow image optimization & asset helpers
+├── tests/
+│   └── run-tests.js            # Zero-dependency node:test suite (builders, Serverless APIs & CSP/DOM integrity)
 ├── .github/workflows/
-│   └── verify-build.yml        # CI check ensuring index.html & index-en.html match portfolio.json
+│   └── verify-build.yml        # CI pipeline running tests + verifying HTML & style.min.css sync
 ├── admin.html                  # Headless Portfolio Admin Console (noindex, nofollow)
-├── build.js                    # Local CLI runner for lib/portfolio-builder.js
+├── build.js                    # Unified CLI build (minifies CSS, syncs HTML/JSON-LD & bumps sw.js)
 ├── index.html                  # Arabic (RTL) entry point
 ├── index-en.html               # English (LTR) entry point
 ├── manifest.json               # PWA manifest
 ├── offline.html                # Offline fallback page
-├── robots.txt                  # Crawler directives (disallows /admin.html and /api/)
+├── robots.txt                  # Crawler directives (disallows /admin.html, /api/, and /tests/)
 ├── sitemap.xml                 # XML sitemap
 ├── sw.js                       # Service Worker (Stale-While-Revalidate + /api & /admin bypass)
 ├── vercel.json                 # Serverless config, noindex/no-store rules & security headers
@@ -221,17 +224,21 @@ npx serve .
 
 ---
 
-## Build, Content Sync & CI
+## Build, Automated Testing & CI
 
-All projects live in [`data/portfolio.json`](data/portfolio.json). Whenever projects are edited manually outside [`admin.html`](admin.html), regenerate both static HTML pages before committing:
+Whenever [`css/style.css`](css/style.css), [`data/portfolio.json`](data/portfolio.json), or [`data/certificates.json`](data/certificates.json) are edited locally outside [`admin.html`](admin.html), run the unified build and test commands before committing:
 
 ```bash
+# 1. Minify css/style.css -> css/style.min.css, sync index.html & index-en.html, and auto-bump sw.js
 node build.js
+
+# 2. Run the zero-dependency unit, Serverless API & static integrity test suite
+node tests/run-tests.js
 ```
 
-- [`build.js`](build.js) reads [`data/portfolio.json`](data/portfolio.json) and updates `#portfolio-grid` inside [`index.html`](index.html) and [`index-en.html`](index-en.html) using [`lib/portfolio-builder.js`](lib/portfolio-builder.js).
-- [`.github/workflows/verify-build.yml`](.github/workflows/verify-build.yml) runs `node build.js` on every push and pull request targeting `main`, failing the build if HTML files are out of sync.
-- Remember to keep [`css/style.min.css`](css/style.min.css) updated whenever [`css/style.css`](css/style.css) changes, and bump `VERSION` in [`sw.js`](sw.js) when shipping frontend asset updates.
+- [`build.js`](build.js) deterministically minifies [`css/style.css`](css/style.css) into [`css/style.min.css`](css/style.min.css) via [`lib/css-minifier.js`](lib/css-minifier.js), regenerates `#portfolio-grid`, `CreativeWork` JSON-LD, and `#certifications` inside [`index.html`](index.html) and [`index-en.html`](index-en.html), and automatically increments `VERSION` in [`sw.js`](sw.js) during local builds whenever public site assets change.
+- [`tests/run-tests.js`](tests/run-tests.js) uses Node.js 20's built-in `node:test` runner to verify JS syntax across all modules, CSS minification edge cases, HTML/JSON-LD builders, mocked Serverless endpoints (`/api/auth`, `/api/contact`, `/api/upload-image`, `/api/projects`, `/api/certificates`, `/api/cv`), strict zero-inline-style CSP compliance, asset existence, and Vercel Hobby's 12-function ceiling.
+- [`.github/workflows/verify-build.yml`](.github/workflows/verify-build.yml) runs `node tests/run-tests.js` and `CI=true node build.js` on every push and pull request targeting `main`, failing CI immediately if any test breaks or if `index.html`, `index-en.html`, or `css/style.min.css` are out of sync.
 
 ### Image Optimization Scripts (Optional)
 
@@ -288,9 +295,9 @@ Verified on live production (**Nov 28, 2026**) via **Google PageSpeed Insights**
 
 ## Customization
 
-- **Brand Color & Ratios ([`css/style.css`](css/style.css)):** Adjust `--main-color` (`#00a78e`), `--tile-ratio` (`4/3`), and `--tile-min-h` (`220px`) inside `:root`, then refresh [`css/style.min.css`](css/style.min.css).
-- **Direct Contact Channels:** Update WhatsApp, `mailto:`, or `tel:` links inside the Contact section of [`index.html`](index.html) and [`index-en.html`](index-en.html), and rebuild or push cleanly.
-- **PWA Cache ([`sw.js`](sw.js)):** Increment `VERSION` (`const VERSION = "v1.6.14";`) whenever precached static assets change.
+- **Brand Color & Ratios ([`css/style.css`](css/style.css)):** Adjust `--main-color` (`#00a78e`), `--tile-ratio` (`4/3`), and `--tile-min-h` (`220px`) inside `:root`, then run `node build.js` to automatically regenerate [`css/style.min.css`](css/style.min.css) and bump [`sw.js`](sw.js).
+- **Direct Contact Channels:** Update WhatsApp, `mailto:`, or `tel:` links inside the Contact section of [`index.html`](index.html) and [`index-en.html`](index-en.html), then run `node build.js`.
+- **PWA Cache ([`sw.js`](sw.js)):** Automatically incremented by `node build.js` (locally) and by Admin CMS commits whenever public site assets change.
 
 ---
 

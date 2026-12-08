@@ -3,27 +3,32 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /api/
+Disallow: /tests/
 
 # Allow all AI crawlers explicitly on public pages
 User-agent: GPTBot
 Allow: /
 Disallow: /admin.html
 Disallow: /api/
+Disallow: /tests/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /admin.html
 Disallow: /api/
+Disallow: /tests/
 
 User-agent: CCBot
 Allow: /
 Disallow: /admin.html
 Disallow: /api/
+Disallow: /tests/
 
 User-agent: anthropic-ai
 Allow: /
 Disallow: /admin.html
 Disallow: /api/
+Disallow: /tests/
 
 # Sitemap location
 Sitemap: https://ammar1993.vercel.app/sitemap.xml

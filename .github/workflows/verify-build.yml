@@ -1,4 +1,4 @@
-name: Verify Build Sync
+name: Verify Build & Tests
 
 on:
   push:
@@ -19,12 +19,17 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Run build script
+      - name: Run unit, serverless API & site integrity tests
+        run: node tests/run-tests.js
+
+      - name: Run unified build & CSS minifier
+        env:
+          CI: 'true'
         run: node build.js
 
-      - name: Check for uncommitted changes
+      - name: Check for uncommitted HTML or minified CSS diffs
         run: |
-          if ! git diff --exit-code index.html index-en.html; then
-            echo "::error::index.html and/or index-en.html are out of sync with data/portfolio.json. Please run 'node build.js' locally and commit the result."
+          if ! git diff --exit-code index.html index-en.html css/style.min.css; then
+            echo "::error::index.html, index-en.html, or css/style.min.css are out of sync with data/*.json or css/style.css. Please run 'node build.js' locally and commit the result."
             exit 1
           fi

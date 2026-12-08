@@ -5,6 +5,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const { injectPortfolioGrid, injectPortfolioJsonLd, bumpSwVersion } = require('./lib/portfolio-builder');
 const { injectCertificatesSection } = require('./lib/certificates-builder');
+const { minifyCss } = require('./lib/css-minifier');
 
 const PUBLIC_ASSET_PATTERNS = [
   /^index\.html$/,
@@ -62,7 +63,25 @@ function isSwAlreadyBumpedRelativeToHead() {
   }
 }
 
-// 1. Sync index.html & index-en.html with data/portfolio.json and data/certificates.json
+// 1. Minify css/style.css -> css/style.min.css deterministically
+function syncMinifiedCss(srcRelPath, minRelPath) {
+  const srcPath = path.join(__dirname, srcRelPath);
+  const minPath = path.join(__dirname, minRelPath);
+  const cssSource = fs.readFileSync(srcPath, 'utf8');
+  const minifiedCss = minifyCss(cssSource);
+  const existingMin = fs.existsSync(minPath) ? fs.readFileSync(minPath, 'utf8') : null;
+
+  if (minifiedCss !== existingMin) {
+    fs.writeFileSync(minPath, minifiedCss, 'utf8');
+    console.log(`Updated ${minRelPath} (${Buffer.byteLength(minifiedCss, 'utf8')} bytes)`);
+  } else {
+    console.log(`Synced ${minRelPath} (no CSS changes)`);
+  }
+}
+
+syncMinifiedCss('css/style.css', 'css/style.min.css');
+
+// 2. Sync index.html & index-en.html with data/portfolio.json and data/certificates.json
 const portfolioDataStr = fs.readFileSync(path.join(__dirname, 'data/portfolio.json'), 'utf8');
 const portfolioData = JSON.parse(portfolioDataStr);
 
@@ -94,7 +113,7 @@ function processHtml(filePath, lang) {
 processHtml('index.html', 'ar');
 processHtml('index-en.html', 'en');
 
-// 2. Smart Service Worker VERSION bump (local builds only; skipped in CI or non-public edits)
+// 3. Smart Service Worker VERSION bump (local builds only; skipped in CI or non-public edits)
 if (!process.env.CI) {
   const changedFiles = getModifiedGitFiles().filter((f) => f !== 'sw.js');
   const hasPublicChanges = changedFiles.some(isPublicSiteAsset);

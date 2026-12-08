@@ -115,6 +115,70 @@ async function getFile(filePath, ref) {
   };
 }
 
+async function getDirectoryEntryMeta(dirPath, fileName, ref) {
+  const { token, owner, repo, branch } = getConfig();
+  const targetRef = ref || branch;
+  const cleanDir = String(dirPath || '').replace(/^\/+|\/+$/g, '');
+  const encodedDir = cleanDir ? cleanDir.split('/').map(encodeURIComponent).join('/') : '';
+  const fullPath = cleanDir ? `${cleanDir}/${fileName}` : fileName;
+
+  try {
+    const list = await githubRequest(
+      `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedDir}?ref=${encodeURIComponent(targetRef)}`,
+      { token }
+    );
+    if (Array.isArray(list)) {
+      const match = list.find((item) => item && item.name === fileName);
+      if (match) {
+        return {
+          exists: true,
+          path: match.path || fullPath,
+          sha: match.sha || null,
+          size: Number(match.size) || 0,
+          htmlUrl: match.html_url || null,
+        };
+      }
+    }
+    return { exists: false, path: fullPath, sha: null, size: 0, htmlUrl: null };
+  } catch (err) {
+    if (err instanceof GitHubError && err.status === 404) {
+      return { exists: false, path: fullPath, sha: null, size: 0, htmlUrl: null };
+    }
+    throw err;
+  }
+}
+
+async function getLatestFileCommit(filePath, ref) {
+  const { token, owner, repo, branch } = getConfig();
+  const targetRef = ref || branch;
+  try {
+    const commits = await githubRequest(
+      `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/commits?path=${encodeURIComponent(filePath)}&sha=${encodeURIComponent(targetRef)}&per_page=1`,
+      { token }
+    );
+    if (Array.isArray(commits) && commits.length > 0) {
+      const c = commits[0];
+      const msg = (c.commit && c.commit.message) ? String(c.commit.message).split(/\r?\n/)[0] : '';
+      const date = (c.commit && c.commit.committer && c.commit.committer.date) ||
+        (c.commit && c.commit.author && c.commit.author.date) ||
+        null;
+      return {
+        sha: c.sha || '',
+        shortSha: c.sha ? String(c.sha).slice(0, 7) : '',
+        message: msg,
+        date,
+        htmlUrl: c.html_url || null,
+      };
+    }
+    return null;
+  } catch (err) {
+    if (err instanceof GitHubError && err.code === 'GITHUB_TOKEN_EXPIRED') {
+      throw err;
+    }
+    return null;
+  }
+}
+
 async function createBlob(content, encoding = 'utf-8') {
   const { token, owner, repo } = getConfig();
   const data = await githubRequest(
@@ -178,6 +242,8 @@ module.exports = {
   getConfig,
   getBranchHead,
   getFile,
+  getDirectoryEntryMeta,
+  getLatestFileCommit,
   createBlob,
   commitAtomicChanges,
 };

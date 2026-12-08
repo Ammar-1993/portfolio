@@ -521,3 +521,223 @@ textarea.form-control { min-height: 76px; resize: vertical; }
   align-items: center;
   justify-content: center;
 }
+
+/* Admin Navigation Tabs */
+.admin-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.admin-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 18px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.admin-tab:hover {
+  background: var(--bg-soft);
+  color: var(--ink);
+}
+.admin-tab.is-active {
+  background: #007a68;
+  color: #ffffff;
+}
+.tab-pill {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--main-color), transparent 85%);
+  color: var(--text-brand);
+}
+.admin-tab.is-active .tab-pill {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+.tab-pill--pdf {
+  direction: ltr;
+  font-size: 11px;
+}
+
+/* Certificates Editor & Live Preview */
+.custom-logo-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  border: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cert-mode-panel {
+  margin-top: 14px;
+}
+.cert-doc-box {
+  margin-bottom: 0;
+}
+.cert-card-icon-preview {
+  width: 56px;
+  height: 56px;
+  margin: 14px auto 4px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cert-card-icon-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cert-live-preview {
+  padding: 24px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+.cert-live-preview.is-featured {
+  border: 2px solid color-mix(in oklab, var(--main-color), transparent 52%);
+  background: linear-gradient(135deg, var(--surface), color-mix(in oklab, var(--main-color), var(--surface) 7%));
+}
+.cert-preview-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+.cert-preview-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.cert-live-preview h4 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.cert-preview-org {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-brand);
+}
+.cert-preview-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.cert-preview-cta {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 6px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--text-brand);
+  color: var(--text-brand);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.cert-live-preview.is-featured .cert-preview-cta {
+  background: #007a68;
+  border-color: #007a68;
+  color: #ffffff;
+}
+
+/* CV Manager Layout */
+.cv-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.95fr) minmax(0, 1.35fr);
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 991px) {
+  .cv-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.cv-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.cv-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+  font-size: 14px;
+}
+.cv-meta-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.cv-meta-label {
+  color: var(--muted);
+  font-weight: 700;
+}
+.cv-staged-box {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--success-border);
+  background: var(--success-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cv-staged-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cv-staged-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cv-note-group {
+  margin: 16px 0;
+}

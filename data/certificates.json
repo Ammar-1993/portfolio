@@ -1,0 +1,234 @@
+{
+    "certificates": [
+        {
+            "id": "bachelor-software-engineering",
+            "group": "academic",
+            "title": {
+                "ar": "بكالوريوس في هندسة البرمجيات",
+                "en": "Bachelor of Software Engineering"
+            },
+            "issuer": {
+                "ar": "جامعة تعز - اليمن",
+                "en": "Taiz University - Yemen"
+            },
+            "icon": "images/taiz-university-logo.svg",
+            "iconAlt": {
+                "ar": "شعار جامعة تعز",
+                "en": "Taiz University Logo"
+            },
+            "iconStyle": "academic",
+            "meta": [
+                {
+                    "ar": "يوليو 2020",
+                    "en": "July 2020"
+                },
+                {
+                    "ar": "تقدير: جيد جداً",
+                    "en": "Grade: Very Good"
+                }
+            ],
+            "credentialUrl": "images/certs/bachelor-degree-front.webp"
+        },
+        {
+            "id": "mosadaqa-university-verification",
+            "group": "academic",
+            "title": {
+                "ar": "مصادقة الشهادة الجامعية",
+                "en": "Saudi Certificate Verification"
+            },
+            "issuer": {
+                "ar": "منصة مصادقة - السعودية",
+                "en": "Mosadaqa Platform - KSA"
+            },
+            "icon": "images/mosadaqa-logo.svg",
+            "iconAlt": {
+                "ar": "شعار منصة مصادقة",
+                "en": "Mosadaqa Platform Logo"
+            },
+            "iconStyle": "mosadaqa",
+            "meta": [
+                {
+                    "ar": "2020",
+                    "en": "2020"
+                },
+                {
+                    "ar": "مصدّقة ومعتمدة",
+                    "en": "Authenticated"
+                }
+            ],
+            "credentialUrl": "images/certs/mosadaqa-saudi-authentication.pdf"
+        },
+        {
+            "id": "itlegend-fullstack-track",
+            "group": "courses",
+            "featured": true,
+            "title": {
+                "ar": "مسار مطور برمجيات متكامل",
+                "en": "Full Stack Software Developer Track"
+            },
+            "issuer": {
+                "ar": "ITLegend",
+                "en": "ITLegend"
+            },
+            "icon": "images/itlegend-logo.svg",
+            "iconAlt": {
+                "ar": "ITLegend Logo",
+                "en": "ITLegend Logo"
+            },
+            "iconStyle": "rounded",
+            "meta": [
+                {
+                    "ar": "12 شهادة متخصصة",
+                    "en": "12 Specialized Certificates"
+                },
+                {
+                    "ar": "C# · SQL · HTML · CSS",
+                    "en": "C# · SQL · HTML · CSS"
+                }
+            ],
+            "gallery": [
+                {
+                    "src": "images/certs/course-intro-computer-science-itlegend.webp",
+                    "alt": {
+                        "ar": "أساسيات علوم الحاسوب",
+                        "en": "Introduction to Computer Science"
+                    }
+                },
+                {
+                    "src": "images/certs/course-algorithm-problem-solving-l1-itlegend.webp",
+                    "alt": {
+                        "ar": "الخوارزميات وحل المشاكل (مستوى 1)",
+                        "en": "Algorithms & Problem Solving (L1)"
+                    }
+                },
+                {
+                    "src": "images/certs/course-csharp-basics-itlegend.webp",
+                    "alt": {
+                        "ar": "أساسيات C#",
+                        "en": "C# Basics"
+                    }
+                },
+                {
+                    "src": "images/certs/course-csharp-problem-solving-itlegend.webp",
+                    "alt": {
+                        "ar": "حل المشاكل بـ C#",
+                        "en": "C# Problem Solving"
+                    }
+                },
+                {
+                    "src": "images/certs/course-csharp-oop-itlegend.webp",
+                    "alt": {
+                        "ar": "البرمجة الكائنية (C# OOP)",
+                        "en": "Object Oriented Programming (C# OOP)"
+                    }
+                },
+                {
+                    "src": "images/certs/course-csharp-oop-project-itlegend.webp",
+                    "alt": {
+                        "ar": "مشروع البرمجة الكائنية (C# OOP)",
+                        "en": "C# OOP Project"
+                    }
+                },
+                {
+                    "src": "images/certs/course-data-structures-algorithms-itlegend.webp",
+                    "alt": {
+                        "ar": "هياكل البيانات والخوارزميات",
+                        "en": "Data Structures & Algorithms"
+                    }
+                },
+                {
+                    "src": "images/certs/course-advanced-sql-server-itlegend.webp",
+                    "alt": {
+                        "ar": "قواعد البيانات المتقدمة SQL Server",
+                        "en": "Advanced SQL Server Database"
+                    }
+                },
+                {
+                    "src": "images/certs/course-html-itlegend.webp",
+                    "alt": {
+                        "ar": "أساسيات HTML",
+                        "en": "HTML Basics"
+                    }
+                },
+                {
+                    "src": "images/certs/course-css-itlegend.webp",
+                    "alt": {
+                        "ar": "أساسيات CSS",
+                        "en": "CSS Basics"
+                    }
+                },
+                {
+                    "src": "images/certs/course-html-css-project-itlegend.webp",
+                    "alt": {
+                        "ar": "مشروع HTML & CSS",
+                        "en": "HTML & CSS Project"
+                    }
+                },
+                {
+                    "src": "images/certs/course-career-os-itlegend.webp",
+                    "alt": {
+                        "ar": "المسار المهني (Career OS)",
+                        "en": "Career OS"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "udemy-laravel-12",
+            "group": "courses",
+            "title": {
+                "ar": "دورة Laravel 12 الشاملة",
+                "en": "Laravel 12 Complete Guide"
+            },
+            "issuer": {
+                "ar": "Udemy",
+                "en": "Udemy"
+            },
+            "icon": "images/udemy-logo.svg",
+            "iconAlt": {
+                "ar": "Udemy Logo",
+                "en": "Udemy Logo"
+            },
+            "iconStyle": "course",
+            "credentialUrl": "images/certs/course-udemy-laravel.webp"
+        },
+        {
+            "id": "udemy-mern-stack",
+            "group": "courses",
+            "title": {
+                "ar": "تطوير الويب (MERN Stack)",
+                "en": "Web Development (MERN Stack)"
+            },
+            "issuer": {
+                "ar": "Udemy",
+                "en": "Udemy"
+            },
+            "icon": "images/udemy-logo.svg",
+            "iconAlt": {
+                "ar": "Udemy Logo",
+                "en": "Udemy Logo"
+            },
+            "iconStyle": "course",
+            "credentialUrl": "images/certs/course-udemy-mern.pdf"
+        },
+        {
+            "id": "million-prompters-initiative",
+            "group": "courses",
+            "title": {
+                "ar": "مبادرة مليون مبرمج",
+                "en": "Million Prompters Initiative"
+            },
+            "issuer": {
+                "ar": "Million Prompters",
+                "en": "Million Prompters"
+            },
+            "icon": "images/million-prompters-logo.svg",
+            "iconAlt": {
+                "ar": "Million Prompters Logo",
+                "en": "Million Prompters Logo"
+            },
+            "iconStyle": "course-rounded",
+            "credentialUrl": "images/certs/course-million-prompters.pdf"
+        }
+    ]
+}

@@ -153,9 +153,11 @@ portfolio/
 │   │   ├── auth.js             # Password verification, HMAC-SHA256 cookies, CSRF & JSON reader
 │   │   └── github.js           # GitHub REST & Git Data API client (atomic commits)
 │   ├── auth.js                 # GET/POST/DELETE admin session endpoint
+│   ├── certificates.js         # GET/POST/PUT/PATCH/DELETE certificates CMS + orphan cleanup
 │   ├── contact.js              # POST/OPTIONS contact handler via Resend API
+│   ├── cv.js                   # GET/POST atomic CV PDF updater with magic-bytes validation
 │   ├── projects.js             # GET/POST/PUT/PATCH/DELETE portfolio CMS + orphan cleanup
-│   └── upload-image.js         # POST WebP magic-bytes validator & Git Blob uploader
+│   └── upload-image.js         # POST WebP/PDF magic-bytes validator & Git Blob uploader
 ├── assets/
 │   ├── fonts/cairo/            # Self-hosted Cairo WOFF2 font weights
 │   └── icons/                  # Favicons & maskable PWA icons (32, 180, 192, 512)
@@ -164,16 +166,18 @@ portfolio/
 │   ├── style.min.css           # Production minified stylesheet
 │   └── admin.css               # Admin console styles (Light/Dark RTL)
 ├── data/
+│   ├── certificates.json       # Canonical academic & course certificates catalog
 │   └── portfolio.json          # Canonical portfolio project catalog
-├── docs/                       # Downloadable PDF resume
+├── docs/                       # Downloadable PDF resume (Ammar_Ali_Software_Engineer_CV.pdf)
 ├── docx/screenshots/           # README UI & Lighthouse audit screenshots
 ├── images/                     # WebP hero/about/portfolio/certificate visuals & SVG sprite
 ├── js/
 │   ├── main.js                 # Theme engine, sticky nav, Lightbox, PWA install, contact AJAX
 │   ├── portfolio-render.js     # Client-side escaped portfolio hydration
-│   └── admin.js                # Admin console controller, WebP compressor & live preview
+│   └── admin.js                # Multi-tab Admin CMS controller (Projects, Certificates, CV PDF)
 ├── lib/
-│   └── portfolio-builder.js    # Shared HTML generator, validator, SW bumper & sitemap updater
+│   ├── certificates-builder.js # Shared certificates HTML generator, validator & orphan finder
+│   └── portfolio-builder.js    # Shared portfolio HTML/JSON-LD generator, validator & SW bumper
 ├── scripts/                    # Python Pillow image optimization & asset helpers
 ├── .github/workflows/
 │   └── verify-build.yml        # CI check ensuring index.html & index-en.html match portfolio.json

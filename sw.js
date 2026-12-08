@@ -1,6 +1,6 @@
 /* /portfolio/sw.js */
 const BASE = "./";
-const VERSION = "v1.6.25"; // bump version for cache updates
+const VERSION = "v1.6.26"; // bump version for cache updates
 const STATIC_CACHE = `static-${VERSION}`;
 const RUNTIME_CACHE = `runtime-${VERSION}`;
 const PRECACHE_URLS = [
@@ -21,6 +21,7 @@ const PRECACHE_URLS = [
   `${BASE}images/about_hero.webp`,
   `${BASE}offline.html`,
   `${BASE}data/portfolio.json`,
+  `${BASE}data/certificates.json`,
 ];
 
 // 1. Install Phase: Pre-cache essential static assets

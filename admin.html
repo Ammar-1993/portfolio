@@ -31,7 +31,7 @@
           </svg>
         </span>
         <div class="brand-text">
-          <h1>لوحة إدارة المشاريع</h1>
+          <h1>لوحة إدارة المحتوى</h1>
           <span id="branch-badge" class="branch-badge" hidden>main</span>
         </div>
       </div>
@@ -68,7 +68,7 @@
           </svg>
         </div>
         <h2 id="login-heading">تسجيل دخول المسؤول</h2>
-        <p class="muted-text">أدخل كلمة مرور الإدارة للوصول إلى إدارة مشاريع المعرض.</p>
+        <p class="muted-text">أدخل كلمة مرور الإدارة للوصول إلى إدارة المشاريع والشهادات والسيرة الذاتية.</p>
 
         <form id="login-form" novalidate>
           <div class="form-group">
@@ -83,6 +83,22 @@
         </form>
       </div>
     </section>
+
+    <!-- ===== Authenticated Navigation Tabs ===== -->
+    <nav id="admin-tabs" class="admin-tabs card" aria-label="أقسام لوحة الإدارة" hidden>
+      <button type="button" id="tab-btn-projects" class="admin-tab is-active" data-tab="projects" aria-pressed="true">
+        <span>المشاريع</span>
+        <span id="tab-count-projects" class="tab-pill">0</span>
+      </button>
+      <button type="button" id="tab-btn-certs" class="admin-tab" data-tab="certs" aria-pressed="false">
+        <span>الشهادات</span>
+        <span id="tab-count-certs" class="tab-pill" hidden>0</span>
+      </button>
+      <button type="button" id="tab-btn-cv" class="admin-tab" data-tab="cv" aria-pressed="false">
+        <span>السيرة الذاتية (CV PDF)</span>
+        <span class="tab-pill tab-pill--pdf">PDF</span>
+      </button>
+    </nav>
 
     <!-- ===== View 2: Dashboard ===== -->
     <section id="dashboard-view" aria-labelledby="dashboard-heading" hidden>
@@ -368,6 +384,367 @@
         </aside>
       </div>
     </section>
+
+    <!-- ===== View 4: Certificates Dashboard ===== -->
+    <section id="certs-dashboard-view" aria-labelledby="certs-dashboard-heading" hidden>
+      <div class="toolbar">
+        <div class="toolbar-title">
+          <h2 id="certs-dashboard-heading">الشهادات الأكاديمية والمهنية</h2>
+          <span id="certs-count" class="count-badge">0</span>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" id="btn-certs-backup" class="btn btn-outline btn-sm">نسخة احتياطية JSON</button>
+          <button type="button" id="btn-certs-refresh" class="btn btn-outline">تحديث البيانات</button>
+          <button type="button" id="btn-new-cert" class="btn btn-primary">+ إضافة شهادة جديدة</button>
+        </div>
+      </div>
+
+      <div id="certs-banner" class="alert" role="status" hidden></div>
+
+      <div id="certs-reorder-bar" class="alert alert-warning alert-row reorder-bar" role="region" aria-label="حفظ ترتيب الشهادات" hidden>
+        <span>تم تعديل ترتيب الشهادات (لم يُحفظ بعد).</span>
+        <div class="reorder-bar-actions">
+          <button type="button" id="btn-save-certs-order" class="btn btn-primary btn-sm">حفظ الترتيب</button>
+          <button type="button" id="btn-dry-run-certs-order" class="btn btn-outline btn-sm">معاينة الترتيب (Dry Run)</button>
+          <button type="button" id="btn-cancel-certs-order" class="btn btn-ghost btn-sm">إلغاء التغييرات</button>
+        </div>
+      </div>
+
+      <div id="certs-loading" class="loading-box" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span>جاري جلب الشهادات من المستودع...</span>
+      </div>
+
+      <div id="certs-list" class="projects-grid"></div>
+    </section>
+
+    <!-- ===== View 5: Certificate Create / Edit Editor ===== -->
+    <section id="cert-editor-view" aria-labelledby="cert-editor-heading" hidden>
+      <div class="toolbar">
+        <div class="toolbar-title">
+          <button type="button" id="btn-cert-back-list" class="btn btn-ghost btn-sm">&rarr; رجوع لقائمة الشهادات</button>
+          <h2 id="cert-editor-heading">إضافة شهادة جديدة</h2>
+        </div>
+      </div>
+
+      <div class="editor-layout">
+        <form id="cert-form" class="editor-form" novalidate>
+          <!-- Basic Certificate Info -->
+          <div class="card form-section">
+            <h3 class="section-heading">بيانات الشهادة الأساسية</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="cert-title-ar">عنوان الشهادة (بالعربية) <span class="req">*</span></label>
+                <input id="cert-title-ar" type="text" class="form-control" maxlength="140" required placeholder="مثال: دورة هندسة البرمجيات المتقدمة">
+              </div>
+
+              <div class="form-group">
+                <label for="cert-title-en">عنوان الشهادة (بالإنجليزية) <span class="req">*</span></label>
+                <input id="cert-title-en" type="text" dir="ltr" class="form-control" maxlength="140" required placeholder="e.g. Advanced Software Engineering">
+              </div>
+
+              <div class="form-group">
+                <label for="cert-id">المعرّف الفريد (Slug / ID) <span class="req">*</span></label>
+                <input id="cert-id" type="text" dir="ltr" class="form-control" maxlength="80" required placeholder="course-advanced-se">
+                <small class="field-help">يُولَّد تلقائياً من العنوان الإنجليزي ويُثبَّت بعد النشر.</small>
+              </div>
+
+              <div class="form-group">
+                <label for="cert-group">القسم في صفحة الموقع <span class="req">*</span></label>
+                <select id="cert-group" class="form-control" required>
+                  <option value="courses" selected>شهادات البرمجة والتطوير (courses)</option>
+                  <option value="academic">التعليم والشهادات الأكاديمية (academic)</option>
+                </select>
+              </div>
+
+              <div id="cert-position-wrap" class="form-group">
+                <label for="cert-position">موضع الإضافة</label>
+                <select id="cert-position" class="form-control">
+                  <option value="bottom" selected>نهاية القائمة (موصى به للشهادات الإضافية)</option>
+                  <option value="top">بداية القائمة</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="cert-issuer-preset">اختيار سريع للجهة المانحة والشعار</label>
+                <select id="cert-issuer-preset" class="form-control">
+                  <option value="udemy">Udemy (شعار جاهز)</option>
+                  <option value="itlegend">ITLegend (شعار جاهز)</option>
+                  <option value="million-prompters">Million Prompters (شعار جاهز)</option>
+                  <option value="taiz-university">جامعة تعز (شعار جاهز)</option>
+                  <option value="mosadaqa">منصة مصادقة (شعار جاهز)</option>
+                  <option value="default-svg">جهة أخرى — أيقونة شهادة افتراضية أنيقة</option>
+                  <option value="custom-logo">جهة أخرى — رفع أو تحديد شعار مخصص</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="cert-issuer-ar">اسم الجهة المانحة (بالعربية) <span class="req">*</span></label>
+                <input id="cert-issuer-ar" type="text" class="form-control" maxlength="120" required placeholder="مثال: Udemy أو Coursera">
+              </div>
+
+              <div class="form-group">
+                <label for="cert-issuer-en">اسم الجهة المانحة (بالإنجليزية) <span class="req">*</span></label>
+                <input id="cert-issuer-en" type="text" dir="ltr" class="form-control" maxlength="120" required placeholder="e.g. Udemy or Coursera">
+              </div>
+
+              <div id="cert-custom-logo-wrap" class="form-group form-group-full custom-logo-box" hidden>
+                <div class="cover-upload-row">
+                  <label for="cert-logo-file-input" class="btn btn-outline btn-sm file-trigger-label">رفع شعار الجهة (يُضغط WebP تلقائياً)</label>
+                  <input id="cert-logo-file-input" type="file" accept="image/*" class="sr-only">
+                  <span id="cert-logo-path-badge" class="code-pill" dir="ltr">default-svg</span>
+                </div>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="cert-icon-style">نمط إطار الشعار</label>
+                    <select id="cert-icon-style" class="form-control">
+                      <option value="course">شعار دورة قياسي (50px)</option>
+                      <option value="course-rounded">شعار دورة بحواف دائرية</option>
+                      <option value="rounded">شعار متوسط بحواف دائرية</option>
+                      <option value="academic">إطار أكاديمي دائري أبيض (70px)</option>
+                      <option value="mosadaqa">إطار مربع أبيض (70px)</option>
+                      <option value="default">أيقونة دائرية افتراضية</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="cert-meta1-ar">وسم تعريفي 1 — عربي (اختياري، مثل السنة أو العدد)</label>
+                <input id="cert-meta1-ar" type="text" class="form-control" maxlength="80" placeholder="مثال: 2026 أو 12 شهادة متخصصة">
+              </div>
+
+              <div class="form-group">
+                <label for="cert-meta1-en">وسم تعريفي 1 — إنجليزي (اختياري)</label>
+                <input id="cert-meta1-en" type="text" dir="ltr" class="form-control" maxlength="80" placeholder="e.g. 2026 or 12 Certificates">
+              </div>
+
+              <div class="form-group">
+                <label for="cert-meta2-ar">وسم تعريفي 2 — عربي (اختياري، مثل التقدير أو المسار)</label>
+                <input id="cert-meta2-ar" type="text" class="form-control" maxlength="80" placeholder="مثال: معتمدة أو Laravel · MySQL">
+              </div>
+
+              <div class="form-group">
+                <label for="cert-meta2-en">وسم تعريفي 2 — إنجليزي (اختياري)</label>
+                <input id="cert-meta2-en" type="text" dir="ltr" class="form-control" maxlength="80" placeholder="e.g. Verified or Laravel · MySQL">
+              </div>
+
+              <div class="form-group form-group-full">
+                <label class="checkbox-label">
+                  <input id="cert-featured" type="checkbox">
+                  <span>عرض كبطاقة مميزة بعرض الصف كاملاً (Featured Track Card)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Certificate File / Gallery Card -->
+          <div class="card form-section">
+            <h3 class="section-heading">ملف الشهادة أو معرض الشهادات</h3>
+
+            <div class="form-group">
+              <label for="cert-credential-mode">نوع عرض الشهادة</label>
+              <select id="cert-credential-mode" class="form-control">
+                <option value="single" selected>شهادة واحدة (رفع صورة تضغط WebP تلقائياً، أو ملف PDF، أو رابط خارجي)</option>
+                <option value="gallery">مسار يضم عدة صور شهادات تُفتح في عارض الصور Lightbox (حتى 20 صورة WebP)</option>
+              </select>
+            </div>
+
+            <!-- Single Certificate Mode -->
+            <div id="cert-single-mode-box" class="cert-mode-panel">
+              <div class="cover-box cert-doc-box">
+                <div class="cover-preview-wrap" id="cert-doc-preview-wrap">
+                  <img id="cert-doc-preview-img" src="images/icons.svg" alt="معاينة الشهادة" hidden>
+                  <div id="cert-doc-placeholder" class="cover-placeholder">لم يُرفع ملف بعد</div>
+                  <span id="cert-doc-meta-badge" class="meta-badge" hidden></span>
+                </div>
+
+                <div class="cover-fields">
+                  <div class="cover-upload-row">
+                    <label for="cert-doc-file-input" class="btn btn-primary btn-sm file-trigger-label">رفع صورة الشهادة (WebP) أو ملف PDF</label>
+                    <input id="cert-doc-file-input" type="file" accept="image/*,application/pdf,.pdf" class="sr-only">
+                    <small class="field-help">الصور تُضغط تلقائياً إلى WebP (حد 1.5MB)، وملفات PDF تُقبل حتى 2.5MB.</small>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="cert-credential-url">أو رابط الشهادة / المسار الحالي <span class="req">*</span></label>
+                    <input id="cert-credential-url" type="text" dir="ltr" class="form-control" maxlength="500" placeholder="images/certs/... أو https://www.udemy.com/certificate/...">
+                    <small class="field-help">يُملأ تلقائياً عند رفع ملف أعلاه، أو يمكنك لصق رابط تحقق خارجي مباشرة.</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Multi-Image Gallery Mode -->
+            <div id="cert-gallery-mode-box" class="cert-mode-panel" hidden>
+              <div class="gallery-header">
+                <h4>صور شهادات المسار (WebP)</h4>
+                <span id="cert-gallery-counter" class="count-badge">0 / 20</span>
+              </div>
+
+              <div id="cert-gallery-dropzone" class="dropzone" tabindex="0" role="button" aria-label="سحب وإفلات صور الشهادات أو النقر لاختيارها">
+                <input id="cert-gallery-file-input" type="file" accept="image/*" multiple class="sr-only">
+                <p class="dropzone-title">اسحب صور الشهادات هنا أو <strong>انقر للاختيار</strong></p>
+                <p class="dropzone-hint">تُحوّل جميع الصور وتُضغط تلقائياً إلى WebP (حتى 20 شهادة في المسار الواحد).</p>
+              </div>
+
+              <div id="cert-gallery-list" class="gallery-list"></div>
+            </div>
+
+            <div id="cert-orphan-wrap" class="checkbox-row" hidden>
+              <label class="checkbox-label">
+                <input id="cert-delete-orphans" type="checkbox" checked>
+                <span>حذف ملفات الشهادة المستبدلة من <code>images/certs/</code> تلقائياً (دون المساس بشعارات الجهات المشتركة)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Submit & Dry Run -->
+          <div class="card form-section">
+            <div id="cert-form-errors" class="alert alert-danger" role="alert" hidden></div>
+
+            <div id="cert-publish-progress" class="progress-box" hidden>
+              <div id="cert-publish-progress-label" class="progress-label">جاري المعالجة...</div>
+              <progress id="cert-publish-progress-bar" class="progress-bar" max="100" value="0"></progress>
+            </div>
+
+            <div id="cert-dry-run-result" class="alert alert-info dry-run-box" role="status" hidden></div>
+
+            <div class="form-actions">
+              <button type="submit" id="btn-submit-cert" class="btn btn-primary">نشر الشهادة</button>
+              <button type="button" id="btn-cert-dry-run" class="btn btn-outline">معاينة التغييرات (Dry Run)</button>
+              <button type="button" id="btn-cancel-cert-editor" class="btn btn-ghost">إلغاء</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Sticky Live Certificate Card Preview -->
+        <aside class="preview-pane" aria-label="معاينة بطاقة الشهادة">
+          <div class="card preview-pane-card">
+            <div class="preview-pane-header">
+              <h3>معاينة حيّة للشهادة</h3>
+              <div class="lang-switch" role="group" aria-label="لغة معاينة الشهادة">
+                <button type="button" id="cert-preview-lang-ar" class="lang-pill active" aria-pressed="true">عربي</button>
+                <button type="button" id="cert-preview-lang-en" class="lang-pill" aria-pressed="false">EN</button>
+              </div>
+            </div>
+
+            <div id="cert-live-preview" class="cert-live-preview">
+              <div id="cert-preview-icon-box" class="cert-preview-icon">
+                <img id="cert-preview-icon-img" src="images/udemy-logo.svg" alt="">
+                <span id="cert-preview-icon-fallback" hidden>📄</span>
+              </div>
+              <h4 id="cert-preview-title">عنوان الشهادة</h4>
+              <span id="cert-preview-issuer" class="cert-preview-org">الجهة المانحة</span>
+              <div id="cert-preview-meta" class="cert-preview-meta" hidden></div>
+              <span id="cert-preview-btn" class="cert-preview-cta">عرض الشهادة</span>
+            </div>
+            <p class="preview-note">تُظهر المعاينة شكل بطاقة الشهادة كما ستظهر في قسم التعليم والشهادات باللغتين.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== View 6: CV PDF Manager ===== -->
+    <section id="cv-view" aria-labelledby="cv-heading" hidden>
+      <div class="toolbar">
+        <div class="toolbar-title">
+          <h2 id="cv-heading">تحديث السيرة الذاتية (CV PDF)</h2>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" id="btn-cv-refresh" class="btn btn-outline">تحديث الحالة</button>
+        </div>
+      </div>
+
+      <div id="cv-banner" class="alert" role="status" hidden></div>
+
+      <div id="cv-loading" class="loading-box" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span>جاري التحقق من ملف السيرة الذاتية الحالي على GitHub...</span>
+      </div>
+
+      <div id="cv-content" class="cv-grid">
+        <!-- Current CV Status Card -->
+        <div class="card form-section cv-status-card">
+          <h3 class="section-heading">الملف المنشور حالياً على الموقع</h3>
+          <div class="cv-meta-list">
+            <div class="cv-meta-row">
+              <span class="cv-meta-label">المسار الثابت في الموقع:</span>
+              <code id="cv-current-path" class="code-pill" dir="ltr">docs/Ammar_Ali_Software_Engineer_CV.pdf</code>
+            </div>
+            <div class="cv-meta-row">
+              <span class="cv-meta-label">الحالة:</span>
+              <span id="cv-current-status" class="cat-pill cat-pill--accent">منشور ومتاح</span>
+            </div>
+            <div class="cv-meta-row">
+              <span class="cv-meta-label">الحجم الحالي:</span>
+              <strong id="cv-current-size" dir="ltr">—</strong>
+            </div>
+            <div class="cv-meta-row">
+              <span class="cv-meta-label">بصمة الملف (Blob SHA):</span>
+              <code id="cv-current-sha" class="code-pill" dir="ltr">—</code>
+            </div>
+            <div class="cv-meta-row">
+              <span class="cv-meta-label">آخر تحديث مسجّل:</span>
+              <span id="cv-last-commit" class="field-help">—</span>
+            </div>
+          </div>
+
+          <div class="form-actions cv-current-actions">
+            <a id="btn-open-current-cv" href="docs/Ammar_Ali_Software_Engineer_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              فتح السيرة الذاتية المنشورة حالياً ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Upload New CV PDF Card -->
+        <div class="card form-section cv-upload-card">
+          <h3 class="section-heading">رفع نسخة محدثة من السيرة الذاتية (PDF)</h3>
+          <p class="field-help case-details-intro">
+            اختر ملف الـ PDF الجديد من جهازك (بأي اسم كان)، وسيقوم النظام بالتحقق من سلامته وحفظه تلقائياً فوق المسار المعتمد <code class="code-pill" dir="ltr">docs/Ammar_Ali_Software_Engineer_CV.pdf</code> مع تحديث رقم الكاش تلقائياً حتى تصل النسخة الجديدة لجميع الزوار فوراً.
+          </p>
+
+          <div id="cv-dropzone" class="dropzone" tabindex="0" role="button" aria-label="سحب وإفلات ملف السيرة الذاتية PDF أو النقر للاختيار">
+            <input id="cv-file-input" type="file" accept="application/pdf,.pdf" class="sr-only">
+            <p class="dropzone-title">اسحب ملف <strong>PDF</strong> الجديد هنا أو <strong>انقر للاختيار</strong></p>
+            <p class="dropzone-hint">يُقبل مستند PDF صالح فقط (الحد الأقصى 3 MB).</p>
+          </div>
+
+          <div id="cv-staged-box" class="cv-staged-box" hidden>
+            <div class="cv-staged-header">
+              <div>
+                <strong id="cv-staged-name" dir="ltr">resume.pdf</strong>
+                <div id="cv-staged-meta" class="field-help"></div>
+              </div>
+              <span class="cat-pill cat-pill--accent">PDF صالح ✓</span>
+            </div>
+            <div class="cv-staged-actions">
+              <a id="btn-preview-staged-cv" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">معاينة الملف المختار قبل النشر ↗</a>
+              <button type="button" id="btn-clear-staged-cv" class="btn btn-danger-ghost btn-sm">إلغاء الاختيار</button>
+            </div>
+          </div>
+
+          <div class="form-group cv-note-group">
+            <label for="cv-commit-note">ملاحظة التحديث في سجل Git (اختياري)</label>
+            <input id="cv-commit-note" type="text" class="form-control" maxlength="72" placeholder="مثال: تحديث الخبرات وإضافة مشاريع 2026">
+          </div>
+
+          <div id="cv-errors" class="alert alert-danger" role="alert" hidden></div>
+
+          <div id="cv-progress" class="progress-box" hidden>
+            <div id="cv-progress-label" class="progress-label">جاري رفع وتحديث السيرة الذاتية...</div>
+            <progress id="cv-progress-bar" class="progress-bar" max="100" value="0"></progress>
+          </div>
+
+          <div id="cv-dry-run-result" class="alert alert-info dry-run-box" role="status" hidden></div>
+
+          <div class="form-actions">
+            <button type="button" id="btn-publish-cv" class="btn btn-primary" disabled>رفع ونشر السيرة الذاتية المحدثة</button>
+            <button type="button" id="btn-dry-run-cv" class="btn btn-outline" disabled>معاينة التحديث (Dry Run)</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Delete Confirmation Modal -->
@@ -408,6 +785,48 @@
         <button type="button" id="btn-confirm-delete" class="btn btn-danger" disabled>حذف المشروع نهائياً</button>
         <button type="button" id="btn-dry-run-delete" class="btn btn-outline">معاينة الحذف (Dry Run)</button>
         <button type="button" id="btn-cancel-delete" class="btn btn-ghost">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certificate Delete Confirmation Modal -->
+  <div id="cert-delete-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cert-delete-modal-title" hidden>
+    <div class="modal-dialog card">
+      <div class="modal-header">
+        <h3 id="cert-delete-modal-title">تأكيد حذف الشهادة</h3>
+        <button type="button" id="btn-close-cert-delete-modal" class="icon-btn" aria-label="إغلاق">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-lead">
+          أنت على وشك حذف الشهادة: <strong id="cert-delete-name"></strong>
+          (<code id="cert-delete-id-badge" class="code-pill" dir="ltr"></code>)
+        </p>
+        <p class="field-help">ملاحظة: عملية الحذف تنشئ Commit على GitHub ويمكن التراجع عنها دائماً عبر Revert.</p>
+
+        <div class="modal-backup-row">
+          <span>يُنصح بتنزيل نسخة احتياطية قبل الحذف:</span>
+          <button type="button" id="btn-cert-delete-backup" class="btn btn-outline btn-sm">تنزيل نسخة احتياطية JSON</button>
+        </div>
+
+        <div class="checkbox-row">
+          <label class="checkbox-label">
+            <input id="cert-delete-modal-orphans" type="checkbox" checked>
+            <span>حذف ملفات الشهادة غير المستخدمة في أي شهادة أخرى من <code>images/certs/</code></span>
+          </label>
+        </div>
+
+        <div class="form-group modal-confirm-group">
+          <label for="cert-delete-confirm-input">اكتب معرّف الشهادة للتأكيد:</label>
+          <input id="cert-delete-confirm-input" type="text" dir="ltr" class="form-control" autocomplete="off" placeholder="certificate-id">
+        </div>
+
+        <div id="cert-delete-dry-run-result" class="alert alert-info dry-run-box" role="status" hidden></div>
+        <div id="cert-delete-modal-error" class="alert alert-danger" role="alert" hidden></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-confirm-cert-delete" class="btn btn-danger" disabled>حذف الشهادة نهائياً</button>
+        <button type="button" id="btn-dry-run-cert-delete" class="btn btn-outline">معاينة الحذف (Dry Run)</button>
+        <button type="button" id="btn-cancel-cert-delete" class="btn btn-ghost">إلغاء</button>
       </div>
     </div>
   </div>

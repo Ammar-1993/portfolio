@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const { injectPortfolioGrid, injectPortfolioJsonLd, bumpSwVersion } = require('./lib/portfolio-builder');
+const { injectCertificatesSection } = require('./lib/certificates-builder');
 
 const PUBLIC_ASSET_PATTERNS = [
   /^index\.html$/,
@@ -12,6 +13,7 @@ const PUBLIC_ASSET_PATTERNS = [
   /^manifest\.json$/,
   /^favicon\.ico$/,
   /^data\/portfolio\.json$/,
+  /^data\/certificates\.json$/,
   /^css\/(?!admin\.css$).+/,
   /^js\/(?!admin\.js$).+/,
   /^assets\/.+/,
@@ -60,18 +62,26 @@ function isSwAlreadyBumpedRelativeToHead() {
   }
 }
 
-// 1. Sync index.html & index-en.html with data/portfolio.json
+// 1. Sync index.html & index-en.html with data/portfolio.json and data/certificates.json
 const portfolioDataStr = fs.readFileSync(path.join(__dirname, 'data/portfolio.json'), 'utf8');
 const portfolioData = JSON.parse(portfolioDataStr);
+
+const certificatesPath = path.join(__dirname, 'data/certificates.json');
+const certificatesData = fs.existsSync(certificatesPath)
+  ? JSON.parse(fs.readFileSync(certificatesPath, 'utf8'))
+  : null;
 
 function processHtml(filePath, lang) {
   const fullPath = path.join(__dirname, filePath);
   const html = fs.readFileSync(fullPath, 'utf8');
-  const updatedHtml = injectPortfolioJsonLd(
+  let updatedHtml = injectPortfolioJsonLd(
     injectPortfolioGrid(html, portfolioData.projects, lang),
     portfolioData.projects,
     lang
   );
+  if (certificatesData && Array.isArray(certificatesData.certificates)) {
+    updatedHtml = injectCertificatesSection(updatedHtml, certificatesData.certificates, lang);
+  }
 
   if (updatedHtml !== html) {
     fs.writeFileSync(fullPath, updatedHtml, 'utf8');

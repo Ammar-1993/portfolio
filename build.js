@@ -16,7 +16,7 @@ const PUBLIC_ASSET_PATTERNS = [
   /^data\/portfolio\.json$/,
   /^data\/certificates\.json$/,
   /^css\/(?!admin\.css$).+/,
-  /^js\/(?!admin\.js$|theme-init\.js$).+/,
+  /^js\/(?!admin\.js$|theme-init\.js$|admin\/).+/,
   /^assets\/.+/,
   /^images\/.+/,
   /^docs\/(?!screenshots\/).+/,

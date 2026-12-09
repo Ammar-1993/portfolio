@@ -174,9 +174,11 @@ portfolio/
 │   └── Ammar_Ali_Software_Engineer_CV.pdf
 ├── images/                     # WebP hero/about/portfolio/certificate visuals & SVG sprite
 ├── js/
-│   ├── main.js                 # Theme engine, sticky nav, Lightbox, PWA install, contact AJAX
-│   ├── portfolio-render.js     # Client-side escaped portfolio hydration
-│   └── admin.js                # Multi-tab Admin CMS controller (Projects, Certificates, CV PDF)
+│   ├── admin/                  # Modular Admin CMS subsystems (core, projects, certificates, cv)
+│   ├── admin.js                # Thin Admin CMS entry orchestrator (auth, theme, tabs)
+│   ├── main.js                 # Theme engine, sticky nav, Lightbox, PWA install, contact AJAX & analytics
+│   ├── portfolio-render.js     # Client-side escaped portfolio hydration fallback
+│   └── theme-init.js           # Synchronous zero-FOUC theme initializer for admin.html
 ├── lib/
 │   ├── certificates-builder.js # Shared certificates HTML generator, validator & orphan finder
 │   ├── css-minifier.js         # Zero-dependency deterministic CSS minifier & balance checker
@@ -194,7 +196,7 @@ portfolio/
 ├── offline.html                # Offline fallback page
 ├── robots.txt                  # Crawler directives (disallows /admin.html, /api/, and /tests/)
 ├── sitemap.xml                 # XML sitemap
-├── sw.js                       # Service Worker (Stale-While-Revalidate + /api & /admin bypass)
+├── sw.js                       # Service Worker (Network-First HTML + SWR assets + /api & /admin bypass)
 ├── vercel.json                 # Serverless config, noindex/no-store rules & security headers
 └── LICENSE                     # MIT License
 ```

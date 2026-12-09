@@ -650,10 +650,6 @@ document.addEventListener('DOMContentLoaded', () => {
     updateLightbox();
   }
 
-  // expose for control buttons bound later
-  window.nextItem = nextItem;
-  window.prevItem = prevItem;
-
   // ===== Case Study Modal Controller =====
   let caseImages = [];
   let caseSlideIndex = 0;
@@ -1068,6 +1064,25 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.target === lightbox || e.target === lightboxClose) closeLightbox();
     });
 
+    if (prevBtn) {
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        prevItem();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        nextItem();
+      });
+    }
+    if (lightboxImg) {
+      lightboxImg.addEventListener('click', (e) => {
+        e.stopPropagation();
+        nextItem();
+      });
+    }
+
     // keyboard controls + focus trap
     document.addEventListener('keydown', (e) => {
       if (!lightbox.classList.contains('open')) return;
@@ -1094,26 +1109,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 })();
-
-// ===== Bind lightbox control buttons (no inline onclick) =====
-document.addEventListener('DOMContentLoaded', () => {
-  const lb = document.querySelector('.lightbox');
-  if (!lb) return;
-  const img = lb.querySelector('.lightbox-img');
-  const btnPrev = lb.querySelector('.prev-item');
-  const btnNext = lb.querySelector('.next-item');
-
-  function bind() {
-    if (typeof window.prevItem === 'function' && typeof window.nextItem === 'function') {
-      if (btnPrev) btnPrev.addEventListener('click', (e) => { e.stopPropagation(); window.prevItem(); });
-      if (btnNext) btnNext.addEventListener('click', (e) => { e.stopPropagation(); window.nextItem(); });
-      if (img) img.addEventListener('click', (e) => { e.stopPropagation(); window.nextItem(); });
-    } else {
-      setTimeout(bind, 50);
-    }
-  }
-  bind();
-});
 
 
 

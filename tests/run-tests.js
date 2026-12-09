@@ -329,7 +329,7 @@ const MINIMAL_SITEMAP = '<urlset><url><lastmod>2026-01-01</lastmod></url></urlse
 // ---------------------------------------------------------------------------
 
 test('JavaScript syntax check passes for all repository scripts', () => {
-  const dirs = ['', 'lib', 'api', 'api/_lib', 'js', 'tests'];
+  const dirs = ['', 'lib', 'api', 'api/_lib', 'js', 'js/admin', 'tests'];
   const checked = [];
 
   for (const relDir of dirs) {
@@ -1269,14 +1269,38 @@ test('All local assets in portfolio.json, certificates.json, CV PDF, sw.js PRECA
     assert.ok(fs.existsSync(path.join(ROOT_DIR, rel)), `Missing sw.js precached asset: ${rel}`);
   }
 
-  // Verify every static getElementById('...') in js/admin.js exists in admin.html
+  // Verify every static getElementById('...') across js/admin.js and js/admin/*.js exists in admin.html
   const adminHtml = fs.readFileSync(path.join(ROOT_DIR, 'admin.html'), 'utf8');
-  const adminJs = fs.readFileSync(path.join(ROOT_DIR, 'js/admin.js'), 'utf8');
   const htmlIds = new Set([...adminHtml.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
-  const referencedIds = [...adminJs.matchAll(/getElementById\(['"]([^'"]+)['"]\)/g)].map((m) => m[1]);
+  const adminModuleFiles = [
+    'js/admin.js',
+    ...fs
+      .readdirSync(path.join(ROOT_DIR, 'js/admin'))
+      .filter((f) => f.endsWith('.js'))
+      .map((f) => `js/admin/${f}`),
+  ];
+  const referencedIds = [];
+  for (const relFile of adminModuleFiles) {
+    const src = fs.readFileSync(path.join(ROOT_DIR, relFile), 'utf8');
+    for (const m of src.matchAll(/getElementById\(['"]([^'"]+)['"]\)/g)) {
+      referencedIds.push({ file: relFile, id: m[1] });
+    }
+  }
   assert.ok(referencedIds.length >= 30);
-  for (const id of referencedIds) {
-    assert.ok(htmlIds.has(id), `js/admin.js references missing #${id} in admin.html`);
+  for (const { file, id } of referencedIds) {
+    assert.ok(htmlIds.has(id), `${file} references missing #${id} in admin.html`);
+  }
+
+  // Verify every local <script src="..."> in HTML pages exists on disk
+  for (const htmlFile of ['index.html', 'index-en.html', 'admin.html', 'offline.html']) {
+    const html = fs.readFileSync(path.join(ROOT_DIR, htmlFile), 'utf8');
+    for (const m of html.matchAll(/<script\b[^>]*\bsrc=["'](?!https?:|\/)([^"']+)["']/gi)) {
+      const scriptRel = m[1].split('?')[0];
+      assert.ok(
+        fs.existsSync(path.join(ROOT_DIR, scriptRel)),
+        `${htmlFile} references missing local script: ${scriptRel}`
+      );
+    }
   }
 });
 
@@ -1595,4 +1619,31 @@ test('Phase 2 hygiene, SEO social metadata, manifest.json, README screenshots, a
   for (const m of readme.matchAll(/<img\s+[^>]*src=["'](?!https?:)([^"']+)["']/gi)) {
     assert.ok(fs.existsSync(path.join(ROOT_DIR, m[1])), `Broken README <img> src: ${m[1]}`);
   }
+});
+
+test('Phase 3 modular admin architecture and js/main.js global/LF cleanup checks', () => {
+  const expectedModules = [
+    'js/admin/core.js',
+    'js/admin/projects.js',
+    'js/admin/certificates.js',
+    'js/admin/cv.js',
+    'js/admin.js',
+  ];
+
+  const adminHtml = fs.readFileSync(path.join(ROOT_DIR, 'admin.html'), 'utf8');
+  let prevPos = -1;
+  for (const modPath of expectedModules) {
+    assert.ok(fs.existsSync(path.join(ROOT_DIR, modPath)), `Missing admin module: ${modPath}`);
+    const pos = adminHtml.indexOf(`src="${modPath}"`);
+    assert.ok(pos > prevPos, `Expected ${modPath} to be loaded in deterministic order in admin.html`);
+    prevPos = pos;
+
+    const modSrc = fs.readFileSync(path.join(ROOT_DIR, modPath), 'utf8');
+    assert.ok(!modSrc.includes('window.PortfolioAdmin'), `${modPath} must not leak obsolete window.PortfolioAdmin`);
+  }
+
+  const mainJs = fs.readFileSync(path.join(ROOT_DIR, 'js/main.js'), 'utf8');
+  assert.equal(mainJs.includes('\r\n'), false, 'js/main.js must use normalized LF line endings');
+  assert.equal(mainJs.includes('window.nextItem'), false, 'js/main.js must not leak window.nextItem');
+  assert.equal(mainJs.includes('window.prevItem'), false, 'js/main.js must not leak window.prevItem');
 });

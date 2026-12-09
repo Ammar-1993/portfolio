@@ -3152,3 +3152,13 @@ body {
   .case-modal__actions{flex-direction:column;align-items:stretch}
   .case-action-btn--ghost{margin-inline-start:0}
 }
+
+/* ===== Offline Fallback Page (CSP-strict, zero inline styles) ===== */
+.offline-page{
+  min-height:100vh;min-height:100dvh;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding-block:2rem
+}
+.offline-title{font-size:2rem;margin-bottom:1rem;color:var(--ink)}
+.offline-lead{margin-bottom:2rem;color:var(--muted)}
+.offline-retry-btn{font-family:inherit}

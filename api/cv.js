@@ -129,7 +129,7 @@ module.exports = async (req, res) => {
         getFile('sitemap.xml', head.commitSha),
       ]);
 
-      if (meta.exists && baseSha && meta.sha !== baseSha) {
+      if (meta.exists && (!baseSha || meta.sha !== baseSha)) {
         return sendJson(res, 409, {
           error: 'تم تحديث ملف السيرة الذاتية من مكان آخر منذ فتح الصفحة. يرجى تحديث البيانات والمحاولة مجدداً.',
           code: 'BASE_SHA_CONFLICT',

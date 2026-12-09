@@ -1,6 +1,6 @@
 /* /portfolio/sw.js */
 const BASE = "./";
-const VERSION = "v1.6.29"; // bump version for cache updates
+const VERSION = "v1.6.30"; // bump version for cache updates
 const STATIC_CACHE = `static-${VERSION}`;
 const RUNTIME_CACHE = `runtime-${VERSION}`;
 const PRECACHE_URLS = [
@@ -64,7 +64,8 @@ self.addEventListener("fetch", (event) => {
     url.pathname.startsWith("/_vercel/") ||
     url.pathname.endsWith("/admin.html") ||
     url.pathname.endsWith("/css/admin.css") ||
-    url.pathname.endsWith("/js/admin.js")
+    url.pathname.endsWith("/js/admin.js") ||
+    url.pathname.endsWith("/js/theme-init.js")
   ) {
     return;
   }

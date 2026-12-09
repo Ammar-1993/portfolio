@@ -29,10 +29,12 @@ const {
 } = require('../lib/certificates-builder');
 const {
   COOKIE_NAME,
+  getClientIp,
   createSessionToken,
   verifySessionToken,
   verifyPassword,
 } = require('../api/_lib/auth');
+const { GitHubError, githubRequest } = require('../api/_lib/github');
 
 const authHandler = require('../api/auth');
 const contactHandler = require('../api/contact');
@@ -1170,8 +1172,22 @@ test('HTML pages maintain zero inline style attributes (CSP-strict) and valid em
     fs.readFileSync(path.join(ROOT_DIR, 'data/certificates.json'), 'utf8')
   );
 
-  for (const htmlFile of ['index.html', 'index-en.html', 'admin.html']) {
+  for (const htmlFile of ['index.html', 'index-en.html', 'admin.html', 'offline.html']) {
     const content = fs.readFileSync(path.join(ROOT_DIR, htmlFile), 'utf8');
+
+    // Verify zero executable inline <script> blocks (allow only external src or JSON/JSON-LD data blocks)
+    const scriptMatches = [...content.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+    for (const m of scriptMatches) {
+      const attrs = m[1] || '';
+      const body = (m[2] || '').trim();
+      const isDataBlock = /\btype\s*=\s*["']application\/(?:ld\+)?json["']/i.test(attrs);
+      const hasExternalSrc = /\bsrc\s*=\s*["'][^"']+["']/i.test(attrs);
+      assert.ok(
+        isDataBlock || (hasExternalSrc && body.length === 0),
+        `Found forbidden executable inline <script> in ${htmlFile}`
+      );
+    }
+
     // Strip <script> blocks before scanning HTML attributes
     const markupOnly = content.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
     const inlineStyleMatch = markupOnly.match(/\sstyle\s*=\s*["']/i);
@@ -1179,6 +1195,13 @@ test('HTML pages maintain zero inline style attributes (CSP-strict) and valid em
       inlineStyleMatch,
       null,
       `Found forbidden inline style="..." attribute in ${htmlFile}`
+    );
+
+    const inlineEventMatch = markupOnly.match(/\son[a-z]+\s*=\s*["']/i);
+    assert.equal(
+      inlineEventMatch,
+      null,
+      `Found forbidden inline event handler attribute in ${htmlFile}`
     );
   }
 
@@ -1380,5 +1403,145 @@ test('Vercel Web Analytics module is cookie-free, host-gated, normalizes AR/EN U
   assert.equal(
     optOutBeforeSend({ type: 'pageview', url: 'https://ammar1993.vercel.app/' }),
     null
+  );
+});
+
+test('Phase 1 security hardening: CSP/HSTS headers, /api/auth 429 lockout, x-real-ip precedence, /api/cv lock, and GitHub 504 timeout', async () => {
+  // 1) Verify strict HTTP security headers in vercel.json
+  const vercelConfig = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'vercel.json'), 'utf8'));
+  const globalBlock = vercelConfig.headers.find((h) => h.source === '/(.*)');
+  assert.ok(globalBlock, 'Expected global /(.*) headers block in vercel.json');
+  const headerMap = new Map(globalBlock.headers.map((h) => [h.key.toLowerCase(), h.value]));
+
+  const csp = headerMap.get('content-security-policy') || '';
+  assert.ok(csp.includes("script-src 'self'"), 'CSP must enforce script-src \'self\'');
+  assert.ok(csp.includes("frame-ancestors 'none'"), 'CSP must enforce frame-ancestors \'none\'');
+  assert.ok(csp.includes("object-src 'none'"), 'CSP must enforce object-src \'none\' on HTML');
+  assert.ok(
+    (headerMap.get('strict-transport-security') || '').includes('max-age=31536000'),
+    'Missing HSTS header in vercel.json'
+  );
+  assert.ok(
+    (headerMap.get('permissions-policy') || '').includes('camera=()'),
+    'Missing Permissions-Policy header in vercel.json'
+  );
+
+  const pdfBlock = vercelConfig.headers.find((h) => h.source === '/(.*\\.pdf)');
+  assert.ok(pdfBlock, 'Expected /(.*\\.pdf) CSP override block so browser PDF viewers work');
+
+  // 2) Verify getClientIp prioritizes x-real-ip over spoofed x-forwarded-for
+  const spoofedReq = createMockReq({
+    headers: {
+      'x-real-ip': '198.51.100.77',
+      'x-forwarded-for': '203.0.113.1, 198.51.100.77',
+    },
+  });
+  assert.equal(getClientIp(spoofedReq), '198.51.100.77');
+  const fallbackXffReq = createMockReq({
+    headers: { 'x-forwarded-for': '203.0.113.55, 10.0.0.1' },
+  });
+  assert.equal(getClientIp(fallbackXffReq), '203.0.113.55');
+
+  // 3) Verify /api/auth failed-login rate limiting (5 failed attempts -> 6th returns 429 + Retry-After)
+  authHandler._resetRateLimit();
+  await withEnv(
+    {
+      SESSION_SECRET: TEST_SESSION_SECRET,
+      ADMIN_PASSWORD_HASH: TEST_STORED_HASH,
+      VERCEL_ENV: 'production',
+    },
+    async () => {
+      for (let attempt = 1; attempt <= 5; attempt++) {
+        const r = createMockRes();
+        await authHandler(
+          createMockReq({
+            method: 'POST',
+            headers: {
+              origin: TEST_ORIGIN,
+              host: TEST_HOST,
+              'x-real-ip': '198.51.100.200',
+              'x-forwarded-for': `203.0.113.${attempt}`,
+            },
+            body: { password: 'wrong-password' },
+          }),
+          r
+        );
+        assert.equal(r.statusCode, 401, `Expected 401 on failed attempt ${attempt}`);
+      }
+
+      const res429 = createMockRes();
+      await authHandler(
+        createMockReq({
+          method: 'POST',
+          headers: {
+            origin: TEST_ORIGIN,
+            host: TEST_HOST,
+            'x-real-ip': '198.51.100.200',
+            'x-forwarded-for': '203.0.113.250',
+          },
+          body: { password: TEST_PASSWORD },
+        }),
+        res429
+      );
+      assert.equal(res429.statusCode, 429);
+      assert.ok(Number(res429.getHeader('retry-after')) > 0);
+    }
+  );
+  authHandler._resetRateLimit();
+
+  // 4) Verify /api/cv rejects empty/missing baseSha with 409 BASE_SHA_CONFLICT when CV exists
+  const existingPdf = makeValidPdfBuffer(400);
+  const { mockFetch } = createGitHubApiMock({
+    'docs/Ammar_Ali_Software_Engineer_CV.pdf': {
+      content: existingPdf.toString('latin1'),
+      size: existingPdf.length,
+    },
+    'sw.js': MINIMAL_SW,
+    'sitemap.xml': MINIMAL_SITEMAP,
+  });
+  const cookie = makeAuthCookie();
+
+  await withEnv(
+    {
+      SESSION_SECRET: TEST_SESSION_SECRET,
+      GITHUB_TOKEN: 'ghp_mock_token',
+      VERCEL_ENV: 'production',
+    },
+    async () =>
+      withMockFetch(mockFetch, async () => {
+        const resMissingSha = createMockRes();
+        await cvHandler(
+          createMockReq({
+            method: 'POST',
+            headers: { origin: TEST_ORIGIN, host: TEST_HOST, cookie },
+            body: {
+              baseSha: '',
+              contentBase64: makeValidPdfBuffer(512).toString('base64'),
+            },
+          }),
+          resMissingSha
+        );
+        assert.equal(resMissingSha.statusCode, 409);
+        assert.equal(resMissingSha.json().code, 'BASE_SHA_CONFLICT');
+        assert.ok(resMissingSha.json().currentBaseSha);
+      })
+  );
+
+  // 5) Verify githubRequest maps TimeoutError / AbortError to 504 GITHUB_TIMEOUT
+  await withMockFetch(
+    async () => {
+      const timeoutErr = new Error('The operation was aborted due to timeout');
+      timeoutErr.name = 'TimeoutError';
+      throw timeoutErr;
+    },
+    async () => {
+      await assert.rejects(
+        () => githubRequest('/repos/Ammar-1993/portfolio', { token: 'ghp_mock_token' }),
+        (err) =>
+          err instanceof GitHubError &&
+          err.status === 504 &&
+          err.code === 'GITHUB_TIMEOUT'
+      );
+    }
   );
 });

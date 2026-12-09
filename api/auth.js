@@ -4,6 +4,7 @@ const {
   FAIL_DELAY_MS,
   sleep,
   sendJson,
+  getClientIp,
   isSecureRequest,
   isAllowedOrigin,
   verifyPassword,
@@ -14,11 +15,55 @@ const {
   getSessionFromRequest,
 } = require('./_lib/auth');
 
+const AUTH_RATE_WINDOW_MS = 15 * 60 * 1000;
+const AUTH_MAX_FAILED_ATTEMPTS = 5;
+const MAX_AUTH_BUCKETS = 500;
+
+const authFailureBuckets = new Map();
+
+function pruneExpiredAuthBuckets(now) {
+  for (const [key, entry] of authFailureBuckets.entries()) {
+    if (entry.resetAt <= now) {
+      authFailureBuckets.delete(key);
+    }
+  }
+}
+
+function getAuthRateStatus(ip, now = Date.now()) {
+  pruneExpiredAuthBuckets(now);
+  const existing = authFailureBuckets.get(ip);
+  if (existing && existing.resetAt > now && existing.count >= AUTH_MAX_FAILED_ATTEMPTS) {
+    const retryAfterSeconds = Math.max(1, Math.ceil((existing.resetAt - now) / 1000));
+    return { allowed: false, retryAfterSeconds };
+  }
+  return { allowed: true, retryAfterSeconds: 0 };
+}
+
+function recordFailedLogin(ip, now = Date.now()) {
+  pruneExpiredAuthBuckets(now);
+  if (!authFailureBuckets.has(ip) && authFailureBuckets.size >= MAX_AUTH_BUCKETS) {
+    const oldestKey = authFailureBuckets.keys().next().value;
+    if (oldestKey !== undefined) {
+      authFailureBuckets.delete(oldestKey);
+    }
+  }
+  const existing = authFailureBuckets.get(ip);
+  if (!existing || existing.resetAt <= now) {
+    authFailureBuckets.set(ip, { count: 1, resetAt: now + AUTH_RATE_WINDOW_MS });
+  } else {
+    existing.count += 1;
+  }
+}
+
+function clearFailedLogins(ip) {
+  authFailureBuckets.delete(ip);
+}
+
 function getConfiguredBranch() {
   return process.env.GITHUB_BRANCH || 'main';
 }
 
-module.exports = async (req, res) => {
+async function authHandler(req, res) {
   const method = (req.method || 'GET').toUpperCase();
 
   if (method === 'GET') {
@@ -47,6 +92,15 @@ module.exports = async (req, res) => {
       return sendJson(res, 500, { error: 'إعدادات الخادم غير مكتملة (متغيرات المصادقة مفقودة)' });
     }
 
+    const ip = getClientIp(req);
+    const rateStatus = getAuthRateStatus(ip);
+    if (!rateStatus.allowed) {
+      res.setHeader('Retry-After', String(rateStatus.retryAfterSeconds));
+      return sendJson(res, 429, {
+        error: 'تم تجاوز عدد محاولات تسجيل الدخول المسموحة. يرجى الانتظار بضع دقائق ثم المحاولة مجدداً.',
+      });
+    }
+
     let body;
     try {
       body = await readJsonBody(req, 4096);
@@ -56,10 +110,12 @@ module.exports = async (req, res) => {
 
     const password = typeof body.password === 'string' ? body.password : '';
     if (!verifyPassword(password, storedHash)) {
+      recordFailedLogin(ip);
       await sleep(FAIL_DELAY_MS);
       return sendJson(res, 401, { error: 'كلمة المرور غير صحيحة' });
     }
 
+    clearFailedLogins(ip);
     const { token, exp } = createSessionToken(sessionSecret);
     res.setHeader('Set-Cookie', buildSessionCookie(token, isSecureRequest(req)));
     return sendJson(res, 200, {
@@ -79,4 +135,10 @@ module.exports = async (req, res) => {
 
   res.setHeader('Allow', 'GET, POST, DELETE');
   return sendJson(res, 405, { error: 'Method Not Allowed' });
+}
+
+authHandler._resetRateLimit = () => {
+  authFailureBuckets.clear();
 };
+
+module.exports = authHandler;

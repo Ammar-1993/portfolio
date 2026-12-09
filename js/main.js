@@ -1521,4 +1521,21 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 })();
 
+// ===== Dynamic Copyright Year & Offline Retry Handler (CSP-strict) =====
+(() => {
+  'use strict';
+
+  const yearEl = document.getElementById('copyright-year');
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  const offlineRetryBtn = document.getElementById('offline-retry-btn');
+  if (offlineRetryBtn) {
+    offlineRetryBtn.addEventListener('click', () => {
+      window.location.reload();
+    });
+  }
+})();
+
 

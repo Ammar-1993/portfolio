@@ -42,6 +42,19 @@ function getRequestHost(req) {
   return String(raw).split(',')[0].trim();
 }
 
+function getClientIp(req) {
+  const headers = (req && req.headers) || {};
+  const realIp = headers['x-real-ip'];
+  if (typeof realIp === 'string' && realIp.trim()) {
+    return realIp.trim();
+  }
+  const xff = headers['x-forwarded-for'];
+  if (typeof xff === 'string' && xff.trim()) {
+    return xff.split(',')[0].trim();
+  }
+  return (req && req.socket && req.socket.remoteAddress) || 'unknown';
+}
+
 function isSecureRequest(req) {
   if (process.env.VERCEL_ENV === 'production') return true;
   const host = getRequestHost(req).split(':')[0].toLowerCase();
@@ -299,6 +312,7 @@ module.exports = {
   sleep,
   sendJson,
   parseCookies,
+  getClientIp,
   isSecureRequest,
   isAllowedOrigin,
   verifyPassword,

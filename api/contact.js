@@ -1,6 +1,6 @@
 'use strict';
 
-const { sendJson, readJsonBody } = require('./_lib/auth');
+const { sendJson, readJsonBody, getClientIp } = require('./_lib/auth');
 const { escapeHtml } = require('../lib/portfolio-builder');
 
 const MAX_BODY_BYTES = 16 * 1024;
@@ -49,18 +49,6 @@ function getMsg(lang, key) {
 function getRequestHost(req) {
   const raw = req.headers['x-forwarded-host'] || req.headers.host || '';
   return String(raw).split(',')[0].trim();
-}
-
-function getClientIp(req) {
-  const xff = req.headers['x-forwarded-for'];
-  if (typeof xff === 'string' && xff.trim()) {
-    return xff.split(',')[0].trim();
-  }
-  const realIp = req.headers['x-real-ip'];
-  if (typeof realIp === 'string' && realIp.trim()) {
-    return realIp.trim();
-  }
-  return (req.socket && req.socket.remoteAddress) || 'unknown';
 }
 
 function getAllowedOrigin(req) {

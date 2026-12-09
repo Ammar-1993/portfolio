@@ -31,7 +31,7 @@ function getConfig() {
 }
 
 async function githubRequest(apiPath, { method = 'GET', body, token, operation = 'request' } = {}) {
-  const res = await fetch(`${GITHUB_API_BASE}${apiPath}`, {
+  const fetchOptions = {
     method,
     headers: {
       Authorization: `Bearer ${token}`,
@@ -41,7 +41,25 @@ async function githubRequest(apiPath, { method = 'GET', body, token, operation =
       ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
     },
     ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
-  });
+  };
+
+  if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+    fetchOptions.signal = AbortSignal.timeout(15000);
+  }
+
+  let res;
+  try {
+    res = await fetch(`${GITHUB_API_BASE}${apiPath}`, fetchOptions);
+  } catch (err) {
+    if (err && (err.name === 'TimeoutError' || err.name === 'AbortError')) {
+      throw new GitHubError(
+        504,
+        'GITHUB_TIMEOUT',
+        'استغرق الاتصال بـ GitHub وقتاً أطول من المتوقع، يرجى إعادة المحاولة.'
+      );
+    }
+    throw err;
+  }
 
   const text = await res.text();
   let data = null;
@@ -240,6 +258,7 @@ module.exports = {
   COMMIT_AUTHOR,
   GitHubError,
   getConfig,
+  githubRequest,
   getBranchHead,
   getFile,
   getDirectoryEntryMeta,

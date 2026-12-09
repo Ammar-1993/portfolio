@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const vm = require('node:vm');
 const { execFileSync } = require('node:child_process');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -1254,4 +1255,130 @@ test('All local assets in portfolio.json, certificates.json, CV PDF, sw.js PRECA
   for (const id of referencedIds) {
     assert.ok(htmlIds.has(id), `js/admin.js references missing #${id} in admin.html`);
   }
+});
+
+test('Vercel Web Analytics module is cookie-free, host-gated, normalizes AR/EN URLs, and bypassed by sw.js', () => {
+  const swSource = fs.readFileSync(path.join(ROOT_DIR, 'sw.js'), 'utf8');
+  assert.ok(
+    swSource.includes('url.pathname.startsWith("/_vercel/")'),
+    'sw.js must bypass /_vercel/ routes so Edge analytics scripts are never cached by SW'
+  );
+
+  const adminHtml = fs.readFileSync(path.join(ROOT_DIR, 'admin.html'), 'utf8');
+  assert.ok(
+    !adminHtml.includes('_vercel/insights') && !adminHtml.includes('js/main.js'),
+    'admin.html must never load visitor analytics'
+  );
+
+  const mainJs = fs.readFileSync(path.join(ROOT_DIR, 'js/main.js'), 'utf8');
+  for (const requiredEvent of [
+    'cv_download',
+    'project_preview',
+    'project_repo',
+    'case_study_open',
+    'contact_submit',
+    'contact_channel_click',
+    'language_switch',
+  ]) {
+    assert.ok(mainJs.includes(`'${requiredEvent}'`), `Missing analytics event "${requiredEvent}" in js/main.js`);
+  }
+
+  // Extract PortfolioAnalytics block and verify runtime behavior in an isolated VM
+  const startMarker = '// ===== Cookie-Free Vercel Web Analytics';
+  const endMarker = 'window.PortfolioAnalytics = PortfolioAnalytics;';
+  const startIdx = mainJs.indexOf(startMarker);
+  const endIdx = mainJs.indexOf(endMarker);
+  assert.ok(startIdx !== -1 && endIdx > startIdx, 'Could not locate PortfolioAnalytics block in js/main.js');
+  const analyticsSnippet = mainJs.slice(startIdx, endIdx + endMarker.length);
+
+  function evalAnalytics({ hostname, protocol = 'https:', lang = 'ar', vaDisable = null }) {
+    const appendedScripts = [];
+    const windowObj = {
+      location: {
+        hostname,
+        protocol,
+        origin: `${protocol}//${hostname}`,
+      },
+      requestIdleCallback: (cb) => cb(),
+      addEventListener: () => {},
+    };
+    const documentObj = {
+      readyState: 'complete',
+      documentElement: { lang },
+      head: {
+        querySelector: () => null,
+        appendChild: (el) => appendedScripts.push(el),
+      },
+      createElement: (tag) => ({ tagName: tag, dataset: {} }),
+    };
+    const localStorageObj = {
+      getItem: (k) => (k === 'va-disable' ? vaDisable : null),
+    };
+
+    const ctx = vm.createContext({
+      window: windowObj,
+      document: documentObj,
+      localStorage: localStorageObj,
+      URL,
+      setTimeout: (cb) => cb(),
+    });
+    vm.runInContext(analyticsSnippet, ctx);
+    return { windowObj, appendedScripts, api: windowObj.PortfolioAnalytics };
+  }
+
+  // 1) Skips script injection on GitHub Pages mirror and localhost (prevents 404 console errors)
+  const ghRun = evalAnalytics({ hostname: 'ammar-1993.github.io' });
+  assert.equal(ghRun.appendedScripts.length, 0);
+  assert.equal(ghRun.windowObj.va, undefined);
+
+  const localRun = evalAnalytics({ hostname: 'localhost', protocol: 'http:' });
+  assert.equal(localRun.appendedScripts.length, 0);
+
+  // 2) Activates cleanly on Vercel domain, normalizes /index.html -> /, drops /admin.html, and formats events
+  const vercelRun = evalAnalytics({ hostname: 'ammar1993.vercel.app', lang: 'ar' });
+  assert.equal(vercelRun.appendedScripts.length, 1);
+  assert.equal(vercelRun.appendedScripts[0].src, '/_vercel/insights/script.js');
+  assert.equal(vercelRun.appendedScripts[0].defer, true);
+
+  assert.ok(Array.isArray(vercelRun.windowObj.vaq));
+  assert.equal(vercelRun.windowObj.vaq[0][0], 'beforeSend');
+  const beforeSendFn = vercelRun.windowObj.vaq[0][1];
+
+  const normalizedAr = beforeSendFn({
+    type: 'pageview',
+    url: 'https://ammar1993.vercel.app/index.html?token=secret123#portfolio',
+  });
+  assert.equal(normalizedAr.url, 'https://ammar1993.vercel.app/');
+
+  const keptEn = beforeSendFn({
+    type: 'pageview',
+    url: 'https://ammar1993.vercel.app/index-en.html#contact',
+  });
+  assert.equal(keptEn.url, 'https://ammar1993.vercel.app/index-en.html');
+
+  assert.equal(
+    beforeSendFn({ type: 'pageview', url: 'https://ammar1993.vercel.app/admin.html' }),
+    null
+  );
+
+  // 3) Custom event payload caps properties at 2 flat keys and matches @vercel/analytics schema
+  vercelRun.api.track('project_preview', {
+    project: 'safe-comply',
+    lang: 'ar',
+    extraIgnoredProp: 'dropped',
+  });
+  const lastQueued = Array.from(vercelRun.windowObj.vaq[vercelRun.windowObj.vaq.length - 1]);
+  assert.equal(lastQueued[0], 'event');
+  assert.deepEqual(JSON.parse(JSON.stringify(lastQueued[1])), {
+    name: 'project_preview',
+    data: { project: 'safe-comply', lang: 'ar' },
+  });
+
+  // 4) Honors localStorage opt-out flag (va-disable = "1")
+  const optOutRun = evalAnalytics({ hostname: 'ammar1993.vercel.app', vaDisable: '1' });
+  const optOutBeforeSend = optOutRun.windowObj.vaq[0][1];
+  assert.equal(
+    optOutBeforeSend({ type: 'pageview', url: 'https://ammar1993.vercel.app/' }),
+    null
+  );
 });

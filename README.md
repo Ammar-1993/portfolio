@@ -50,6 +50,7 @@ A modern, ultra-fast bilingual (**Arabic RTL** & **English LTR**) personal portf
 - **Git-Backed Headless CMS:** Authenticated CRUD + project reordering + Dry Run preview + JSON backups via [`admin.html`](admin.html), [`api/auth.js`](api/auth.js), [`api/upload-image.js`](api/upload-image.js), and [`api/projects.js`](api/projects.js) with single-commit atomicity through GitHub Git Data API.
 - **Shared Static Builder, Automated CSS Minifier & CI Test Gate:** [`lib/portfolio-builder.js`](lib/portfolio-builder.js), [`lib/certificates-builder.js`](lib/certificates-builder.js), and [`lib/css-minifier.js`](lib/css-minifier.js) power [`build.js`](build.js) to minify [`css/style.css`](css/style.css) -> [`css/style.min.css`](css/style.min.css), sync both HTML entry points, and auto-bump [`sw.js`](sw.js) locally — backed by a zero-dependency `node:test` suite ([`tests/run-tests.js`](tests/run-tests.js)) enforced on every push/PR via [`.github/workflows/verify-build.yml`](.github/workflows/verify-build.yml).
 - **PWA & Offline Resilience:** Versioned Service Worker ([`sw.js`](sw.js), `v1.6.x`) using Stale-While-Revalidate for public shell/assets, explicit bypass rules for `/api/*` and admin files, installable [`manifest.json`](manifest.json), and [`offline.html`](offline.html) fallback.
+- **Cookie-Free Vercel Web Analytics:** Privacy-first, zero-render-blocking visitor telemetry in [`js/main.js`](js/main.js) (`requestIdleCallback` injection, `/index.html` -> `/` Arabic/English route normalization, `/admin` & non-Vercel host exclusion to prevent `404` errors on GitHub Pages/localhost, custom interaction event hooks, and `/_vercel/*` bypass in [`sw.js`](sw.js)).
 - **Comprehensive SEO & Schema.org:** Canonical and `hreflang` alternates, Open Graph/Twitter cards, SVG icon sprite ([`images/icons.svg`](images/icons.svg)), and dual JSON-LD graphs (`Person` & `CreativeWork`).
 
 ---
@@ -63,7 +64,7 @@ A modern, ultra-fast bilingual (**Arabic RTL** & **English LTR**) personal portf
 | **Serverless APIs**   | Zero-Dependency Node.js 20+ Vercel Functions (`api/contact.js`, `api/auth.js`, `api/projects.js`, `api/certificates.js`, `api/cv.js`, `api/upload-image.js`) |
 | **Build, Tests & CI** | CommonJS Builders & CSS Minifier (`lib/*.js`, `build.js`), Built-in `node:test` Suite (`tests/run-tests.js`), GitHub Actions CI (`.github/workflows/verify-build.yml`) |
 | **Media & Assets**    | Self-hosted `Cairo` WOFF2 + Google `Poppins`, WebP imagery, Python `Pillow` batch scripts (`scripts/`)                                                   |
-| **PWA & Security**    | Service Worker (`sw.js`), Web App Manifest (`manifest.json`), Security Headers (`vercel.json`), Vercel Edge Firewall, `robots.txt` & `sitemap.xml`       |
+| **PWA, Analytics & Security** | Service Worker (`sw.js`), Web App Manifest (`manifest.json`), Cookie-Free Vercel Web Analytics, Security Headers (`vercel.json`), Vercel Edge Firewall |
 | **Hosting**           | **Primary:** Vercel (Global Edge CDN + Serverless Functions) · **Static Mirror:** GitHub Pages                                                           |
 
 ---

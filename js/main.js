@@ -12,6 +12,152 @@ const Utils = {
   }
 };
 
+// ===== Cookie-Free Vercel Web Analytics (Zero Render-Blocking) =====
+const PortfolioAnalytics = (() => {
+  'use strict';
+
+  const SCRIPT_SRC = '/_vercel/insights/script.js';
+  const MAX_PROP_KEYS = 2;
+  const MAX_STR_LEN = 120;
+
+  function getPageLang() {
+    const raw = (document.documentElement && document.documentElement.lang) || '';
+    return raw.toLowerCase().startsWith('ar') ? 'ar' : 'en';
+  }
+
+  function isTrackableHost(hostname, protocol) {
+    if (protocol !== 'https:' && protocol !== 'http:') return false;
+    const host = String(hostname || '').trim().toLowerCase();
+    if (!host) return false;
+    if (
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host === '[::1]' ||
+      host.endsWith('.local') ||
+      host.endsWith('.github.io')
+    ) {
+      return false;
+    }
+    return true;
+  }
+
+  function normalizeAnalyticsUrl(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== 'string') return rawUrl;
+    try {
+      const parsed = new URL(rawUrl, window.location.origin);
+      if (parsed.pathname.includes('/admin')) {
+        return null;
+      }
+      if (parsed.pathname === '/index.html') {
+        parsed.pathname = '/';
+      }
+      ['token', 'key', 'secret', 'password'].forEach((param) => {
+        parsed.searchParams.delete(param);
+      });
+      parsed.hash = '';
+      return parsed.toString();
+    } catch (_) {
+      return rawUrl;
+    }
+  }
+
+  function sanitizeEventData(props) {
+    if (!props || typeof props !== 'object' || Array.isArray(props)) return null;
+    const clean = {};
+    let count = 0;
+    for (const [rawKey, rawVal] of Object.entries(props)) {
+      if (count >= MAX_PROP_KEYS) break;
+      const key = String(rawKey || '').trim().slice(0, 64);
+      if (!key || rawVal === undefined) continue;
+      if (typeof rawVal === 'string') {
+        const val = rawVal.trim().slice(0, MAX_STR_LEN);
+        if (!val) continue;
+        clean[key] = val;
+        count++;
+      } else if (typeof rawVal === 'number' && Number.isFinite(rawVal)) {
+        clean[key] = rawVal;
+        count++;
+      } else if (typeof rawVal === 'boolean' || rawVal === null) {
+        clean[key] = rawVal;
+        count++;
+      }
+    }
+    return count > 0 ? clean : null;
+  }
+
+  function injectScript() {
+    try {
+      if (!document.head) return;
+      if (document.head.querySelector(`script[src="${SCRIPT_SRC}"]`)) return;
+      const script = document.createElement('script');
+      script.src = SCRIPT_SRC;
+      script.defer = true;
+      script.async = true;
+      script.dataset.sdkn = '@vercel/analytics';
+      script.onerror = () => {};
+      document.head.appendChild(script);
+    } catch (_) {}
+  }
+
+  function init() {
+    if (!isTrackableHost(window.location.hostname, window.location.protocol)) {
+      return false;
+    }
+
+    window.va =
+      window.va ||
+      function () {
+        (window.vaq = window.vaq || []).push(arguments);
+      };
+
+    window.va('beforeSend', (event) => {
+      try {
+        if (localStorage.getItem('va-disable') === '1') return null;
+      } catch (_) {}
+      if (!event || typeof event !== 'object') return event;
+      const normalizedUrl = normalizeAnalyticsUrl(event.url);
+      if (normalizedUrl === null) return null;
+      return { ...event, url: normalizedUrl };
+    });
+
+    const scheduleInject = () => {
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(injectScript, { timeout: 2500 });
+      } else {
+        setTimeout(injectScript, 0);
+      }
+    };
+
+    if (document.readyState === 'complete') {
+      scheduleInject();
+    } else {
+      window.addEventListener('load', scheduleInject, { once: true });
+    }
+    return true;
+  }
+
+  function track(eventName, props) {
+    try {
+      if (typeof window.va !== 'function') return;
+      const name = typeof eventName === 'string' ? eventName.trim().slice(0, 80) : '';
+      if (!name) return;
+      const data = sanitizeEventData(props);
+      window.va('event', data ? { name, data } : { name });
+    } catch (_) {}
+  }
+
+  init();
+
+  return {
+    getPageLang,
+    isTrackableHost,
+    normalizeAnalyticsUrl,
+    sanitizeEventData,
+    track,
+  };
+})();
+window.PortfolioAnalytics = PortfolioAnalytics;
+
 // ===== Theme (light/dark) =====
 (function () {
   'use strict';
@@ -98,6 +244,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Preserve search and hash when switching pages (enhanced behavior)
       const { search, hash } = window.location;
+      const targetLang = href.includes('index-en') ? 'en' : 'ar';
+      PortfolioAnalytics.track('language_switch', { to: targetLang });
       // If element is a true <a> and user agent has JS disabled, this code won't run — progressive enhancement preserved.
       e.preventDefault();
       window.location.href = href + (search || '') + (hash || '');
@@ -620,6 +768,11 @@ document.addEventListener('DOMContentLoaded', () => {
     caseTriggerEl = triggerEl || document.activeElement;
     caseImages = getUniqueProjectImages(item);
     caseSlideIndex = 0;
+
+    PortfolioAnalytics.track('case_study_open', {
+      project: data.id || data.title || 'unknown',
+      lang: isArabicPage ? 'ar' : 'en',
+    });
 
     // Header
     const isMobileCat = data.category === 'mobile-project';
@@ -1276,16 +1429,96 @@ document.addEventListener('DOMContentLoaded', () => {
 
       VALIDATED_KEYS.forEach((key) => clearFieldError(key));
       form.reset();
+      PortfolioAnalytics.track('contact_submit', { lang });
       showStatus('success', (data && data.message) || UI_TEXT.success, false);
     } catch (_) {
       showStatus('error', UI_TEXT.networkError, true);
-    } finally {
-      form.removeAttribute('aria-busy');
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = defaultBtnText;
+      } finally {
+        form.removeAttribute('aria-busy');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = defaultBtnText;
+        }
       }
+    });
+  })();
+
+// ===== Delegated Visitor Interaction Tracking (Passive, Zero Latency) =====
+(() => {
+  'use strict';
+
+  function resolveProjectLabel(anchorEl) {
+    const item = anchorEl.closest('.portfolio-item');
+    if (item) {
+      const id = item.getAttribute('data-project-id');
+      if (id) return id;
+      const heading = item.querySelector('h3');
+      if (heading && heading.textContent) return heading.textContent.trim();
     }
-  });
+    const modalTitle = document.getElementById('case-modal-title');
+    if (modalTitle && modalTitle.textContent) {
+      return modalTitle.textContent.trim();
+    }
+    return 'unknown';
+  }
+
+  document.addEventListener(
+    'click',
+    (e) => {
+      const target = e.target && typeof e.target.closest === 'function' ? e.target : null;
+      if (!target) return;
+
+      const lang = PortfolioAnalytics.getPageLang();
+
+      // 1. CV / Resume PDF View or Download
+      const cvLink = target.closest(
+        'a[data-platform="resume"], a[href$="Ammar_Ali_Software_Engineer_CV.pdf"]'
+      );
+      if (cvLink) {
+        PortfolioAnalytics.track('cv_download', { lang });
+        return;
+      }
+
+      // 2. Project Live Preview (Card or Case Study Modal)
+      const previewLink = target.closest('a.project-preview, #case-modal-preview-btn');
+      if (previewLink) {
+        PortfolioAnalytics.track('project_preview', {
+          project: resolveProjectLabel(previewLink),
+          lang,
+        });
+        return;
+      }
+
+      // 3. Project GitHub Repository (Card or Case Study Modal)
+      const repoLink = target.closest('a.project-repo, #case-modal-repo-btn');
+      if (repoLink) {
+        PortfolioAnalytics.track('project_repo', {
+          project: resolveProjectLabel(repoLink),
+          lang,
+        });
+        return;
+      }
+
+      // 4. Direct Contact Channels (WhatsApp, Email, Phone)
+      const waLink = target.closest('a.hero-wa-btn, a[href^="https://wa.me/"]');
+      if (waLink) {
+        PortfolioAnalytics.track('contact_channel_click', { channel: 'whatsapp', lang });
+        return;
+      }
+
+      const mailLink = target.closest('a[href^="mailto:"]');
+      if (mailLink) {
+        PortfolioAnalytics.track('contact_channel_click', { channel: 'email', lang });
+        return;
+      }
+
+      const telLink = target.closest('a[href^="tel:"]');
+      if (telLink) {
+        PortfolioAnalytics.track('contact_channel_click', { channel: 'phone', lang });
+      }
+    },
+    { passive: true }
+  );
 })();
+
 

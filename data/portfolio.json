@@ -15,9 +15,10 @@
             "preview": "https://github.com/Ammar-1993/Safe-Comply-System",
             "repoUrl": "https://github.com/Ammar-1993/Safe-Comply-System",
             "techStack": [
-                "Laravel",
-                "PHP",
-                "MySQL",
+                "Python",
+                "Flask",
+                "PostgreSQL",
+                "SQLAlchemy",
                 "Bootstrap",
                 "Chart.js"
             ],
@@ -236,11 +237,12 @@
             "preview": "https://github.com/Ammar-1993/Safe-Comply-System",
             "repoUrl": "https://github.com/Ammar-1993/Safe-Comply-System",
             "techStack": [
-                "PHP",
-                "Laravel",
-                "MySQL",
-                "Security Auditing",
-                "RBAC"
+                "Python",
+                "Flask",
+                "PostgreSQL",
+                "SQLAlchemy",
+                "Bootstrap",
+                "Chart.js"
             ],
             "caseStudy": {
                 "problem": {
@@ -347,43 +349,47 @@
                 "en": "Taj Educational Platform"
             },
             "summary": {
-                "ar": "منصة تعليمية متكاملة بـ Next.js 14 و Laravel 12 وبث مباشر عبر Agora",
-                "en": "Full-stack educational platform with Next.js 14, Laravel 12 & Agora live streaming"
+                "ar": "منصة تعليمية متكاملة بـ Laravel 12 و Next.js 15 وبث مباشر عبر Agora ودفع Moyasar",
+                "en": "Full-stack educational platform with Laravel 12, Next.js 15, Agora live streaming & Moyasar payments"
             },
             "cover": "images/portfolio/taj-educational-platform-mxdm8s7b-1.webp",
             "coverAlt": {
-                "ar": "منصة تاج التعليمية — بث مباشر مع Next.js 14 و Laravel 12",
-                "en": "Taj Educational Platform — Live Streaming with Next.js 14 & Laravel 12"
+                "ar": "منصة تاج التعليمية — بث مباشر مع Next.js 15 و Laravel 12",
+                "en": "Taj Educational Platform — Live Streaming with Next.js 15 & Laravel 12"
             },
             "preview": "https://api.taj-edu.online",
             "techStack": [
-                "Next.js 14",
                 "Laravel 12",
-                "Agora RTC",
-                "MySQL",
-                "Redis"
+                "Next.js 15",
+                "React 19",
+                "TypeScript",
+                "MySQL 8",
+                "Redis 7",
+                "Moyasar",
+                "Agora",
+                "Docker"
             ],
             "caseStudy": {
                 "problem": {
-                    "ar": "تعاني المنصات التعليمية التقليدية من بطء التفاعل أثناء الحصص المباشرة وصعوبة التوسع عند دمج الواجهة والخادم في قالب مترابط واحد.",
-                    "en": "Traditional e-learning systems suffer from latency during live classes and scaling bottlenecks when frontend and backend are tightly coupled."
+                    "ar": "تعاني المنصات التعليمية التقليدية من بطء التفاعل أثناء الحصص المباشرة وصعوبة التوسع وضمان موثوقية الدفع الإلكتروني عند دمج الواجهة والخادم في قالب مترابط واحد.",
+                    "en": "Traditional e-learning systems suffer from live-classroom latency, payment reliability risks, and scaling bottlenecks when frontend and backend are tightly coupled."
                 },
                 "solution": {
-                    "ar": "بناء معمارية مفصولة (Decoupled) تجمع واجهة Next.js 14 عالية السرعة مع خادم API مبني بـ Laravel 12 ودمج بث الفيديو التفاعلي المباشر عبر Agora RTC.",
-                    "en": "Designed a decoupled full-stack platform pairing a fast Next.js 14 frontend with a Laravel 12 API backend and real-time Agora RTC live classrooms."
+                    "ar": "بناء معمارية مفصولة ومحصّنة تجمع واجهة Next.js 15 و React 19 بـ TypeScript مع خادم API مبني بـ Laravel 12 و MySQL 8 و Redis 7، ودمج البث المباشر عبر Agora وبوابة الدفع Moyasar ضمن حاويات Docker.",
+                    "en": "Architected a decoupled, containerized platform pairing Next.js 15, React 19, and TypeScript with a Laravel 12, MySQL 8, and Redis 7 API backend, real-time Agora classrooms, and Moyasar payments."
                 },
                 "highlights": [
                     {
-                        "ar": "فصول افتراضية ببث مباشر فوري وتفاعلي عبر شبكة Agora RTC",
-                        "en": "Low-latency interactive live streaming classrooms powered by Agora RTC"
+                        "ar": "فصول افتراضية ببث مباشر فوري عبر Agora مع بوابة دفع إلكتروني متكاملة عبر Moyasar",
+                        "en": "Low-latency interactive live classrooms via Agora paired with seamless Moyasar payment processing"
                     },
                     {
-                        "ar": "فصل كامل بين واجهة Next.js 14 وواجهة برمجة التطبيقات في Laravel 12",
-                        "en": "Clean API-first separation between Next.js 14 SSR/CSR and Laravel 12"
+                        "ar": "تغطية اختبارات صارمة تشمل 280 اختبار PHPUnit للخادم و109 اختبارات Jest للواجهة مع خطَّي CI/CD مزدوجين",
+                        "en": "Hardened with 280 PHPUnit backend tests, 109 Jest frontend tests, and dual automated CI/CD pipelines"
                     },
                     {
-                        "ar": "إدارة متكاملة للدورات والاشتراكات والجلسات المباشرة بأداء عالٍ",
-                        "en": "Scalable course, enrollment, and live session orchestration"
+                        "ar": "فصل معماري كامل مدعوم بـ Redis 7 للتخزين المؤقت والطوابير وتشغيل معياري عبر Docker",
+                        "en": "Clean API-first separation backed by Redis 7 caching/queues and reproducible Docker containerization"
                     }
                 ]
             },

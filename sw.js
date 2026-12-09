@@ -1,6 +1,6 @@
 /* /portfolio/sw.js */
 const BASE = "./";
-const VERSION = "v1.6.30"; // bump version for cache updates
+const VERSION = "v1.6.31"; // bump version for cache updates
 const STATIC_CACHE = `static-${VERSION}`;
 const RUNTIME_CACHE = `runtime-${VERSION}`;
 const PRECACHE_URLS = [
@@ -16,12 +16,12 @@ const PRECACHE_URLS = [
   `${BASE}assets/icons/icon-512.png`,
   `${BASE}assets/icons/apple-touch-icon-180.png`,
   `${BASE}assets/fonts/cairo/Cairo-Regular.woff2`,
+  `${BASE}assets/fonts/cairo/Cairo-SemiBold.woff2`,
+  `${BASE}assets/fonts/cairo/Cairo-Bold.woff2`,
   `${BASE}assets/fonts/cairo/Cairo-ExtraBold.woff2`,
   `${BASE}images/hero4.webp`,
   `${BASE}images/about_hero.webp`,
   `${BASE}offline.html`,
-  `${BASE}data/portfolio.json`,
-  `${BASE}data/certificates.json`,
 ];
 
 // 1. Install Phase: Pre-cache essential static assets
@@ -30,7 +30,7 @@ self.addEventListener("install", (event) => {
     caches
       .open(STATIC_CACHE)
       .then((cache) => cache.addAll(PRECACHE_URLS))
-      .then(() => self.skipWaiting()), // Force the waiting service worker to become the active service worker
+      .then(() => self.skipWaiting()),
   );
 });
 
@@ -39,18 +39,18 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => {
-        return Promise.all(
+      .then((keys) =>
+        Promise.all(
           keys
             .filter((key) => key !== STATIC_CACHE && key !== RUNTIME_CACHE)
             .map((key) => caches.delete(key)),
-        );
-      })
-      .then(() => self.clients.claim()), // Claim any clients immediately
+        ),
+      )
+      .then(() => self.clients.claim()),
   );
 });
 
-// 3. Fetch Phase: Stale-While-Revalidate Strategy
+// 3. Fetch Phase: Network-First for HTML navigation, Stale-While-Revalidate for static assets
 self.addEventListener("fetch", (event) => {
   const req = event.request;
 
@@ -62,6 +62,7 @@ self.addEventListener("fetch", (event) => {
   if (
     url.pathname.startsWith("/api/") ||
     url.pathname.startsWith("/_vercel/") ||
+    url.pathname.includes("/js/admin/") ||
     url.pathname.endsWith("/admin.html") ||
     url.pathname.endsWith("/css/admin.css") ||
     url.pathname.endsWith("/js/admin.js") ||
@@ -70,15 +71,40 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // 3a. HTML Navigation Requests -> Network-First with Cache & offline.html Fallback
+  if (req.mode === "navigate") {
+    event.respondWith(
+      (async () => {
+        try {
+          const networkResponse = await fetch(req);
+          if (
+            networkResponse &&
+            networkResponse.status === 200 &&
+            networkResponse.type === "basic"
+          ) {
+            const cache = await caches.open(RUNTIME_CACHE);
+            cache.put(req, networkResponse.clone());
+          }
+          return networkResponse;
+        } catch (_) {
+          const cachedPage = await caches.match(req);
+          if (cachedPage) return cachedPage;
+          const staticCache = await caches.open(STATIC_CACHE);
+          const offlinePage = await staticCache.match(`${BASE}offline.html`);
+          return offlinePage || Response.error();
+        }
+      })(),
+    );
+    return;
+  }
+
+  // 3b. Static Assets (CSS, JS, Fonts, Images) -> Stale-While-Revalidate
   event.respondWith(
     (async () => {
-      // Check if we have a cached response
       const cachedResponse = await caches.match(req);
 
-      // Fetch from the network in the background to keep the cache fresh
       const networkPromise = fetch(req)
         .then(async (networkResponse) => {
-          // Only cache valid basic responses (from our origin)
           if (
             networkResponse &&
             networkResponse.status === 200 &&
@@ -89,21 +115,8 @@ self.addEventListener("fetch", (event) => {
           }
           return networkResponse;
         })
-        .catch(async () => {
-          // If the network fails and we already have a cached response, return it silently
-          if (cachedResponse) {
-            return cachedResponse;
-          }
-          // If we DON'T have a cached response, fallback to offline.html for navigation requests
-          if (req.mode === "navigate") {
-            const staticCache = await caches.open(STATIC_CACHE);
-            const offlinePage = await staticCache.match(`${BASE}offline.html`);
-            if (offlinePage) return offlinePage;
-          }
-          return Response.error();
-        });
+        .catch(() => cachedResponse || Response.error());
 
-      // Return the cached response immediately if available, otherwise wait for the network response
       return cachedResponse || networkPromise;
     })(),
   );

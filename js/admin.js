@@ -1661,7 +1661,7 @@
     'taiz-university': {
       ar: 'جامعة تعز - اليمن',
       en: 'Taiz University - Yemen',
-      icon: 'images/taiz-university-logo.svg',
+      icon: 'images/taiz-university-logo.webp',
       iconStyle: 'academic',
     },
     mosadaqa: {

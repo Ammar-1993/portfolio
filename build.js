@@ -19,7 +19,7 @@ const PUBLIC_ASSET_PATTERNS = [
   /^js\/(?!admin\.js$|theme-init\.js$).+/,
   /^assets\/.+/,
   /^images\/.+/,
-  /^docs\/.+/,
+  /^docs\/(?!screenshots\/).+/,
 ];
 
 function isPublicSiteAsset(filePath) {

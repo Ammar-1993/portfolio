@@ -1545,3 +1545,54 @@ test('Phase 1 security hardening: CSP/HSTS headers, /api/auth 429 lockout, x-rea
     }
   );
 });
+
+test('Phase 2 hygiene, SEO social metadata, manifest.json, README screenshots, and sw.js Network-First checks', () => {
+  // 1) Dev leftovers removed and screenshots consolidated under docs/screenshots/
+  assert.equal(fs.existsSync(path.join(ROOT_DIR, 'gemini-frontend-design')), false);
+  assert.equal(fs.existsSync(path.join(ROOT_DIR, 'docx')), false);
+  assert.equal(fs.existsSync(path.join(ROOT_DIR, 'images/taiz-university-logo.svg')), false);
+  assert.equal(fs.existsSync(path.join(ROOT_DIR, 'images/taiz-university-logo.webp')), true);
+  const logoBytes = fs.statSync(path.join(ROOT_DIR, 'images/taiz-university-logo.webp')).size;
+  assert.ok(logoBytes < 25 * 1024, `Expected optimized taiz-university-logo.webp < 25 KB, got ${logoBytes}`);
+
+  // 2) SEO absolute og:image, twitter:image, and clean Person.sameAs URLs
+  for (const page of ['index.html', 'index-en.html']) {
+    const html = fs.readFileSync(path.join(ROOT_DIR, page), 'utf8');
+    assert.ok(
+      html.includes('<meta property="og:image" content="https://ammar1993.vercel.app/images/og-cover.jpg">'),
+      `Missing absolute og:image in ${page}`
+    );
+    assert.ok(
+      html.includes('<meta name="twitter:image" content="https://ammar1993.vercel.app/images/og-cover.jpg">'),
+      `Missing absolute twitter:image in ${page}`
+    );
+    const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    const personLd = JSON.parse(ldMatch[1]);
+    for (const url of personLd.sameAs || []) {
+      assert.ok(/^https:\/\//.test(url), `Person.sameAs entry "${url}" in ${page} must be an absolute https:// URL`);
+    }
+  }
+
+  // 3) manifest.json cleaned
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'manifest.json'), 'utf8'));
+  assert.equal(manifest.id, '/');
+  assert.ok(!manifest.description.includes('وسطح المكتب'));
+  assert.ok(manifest.screenshots.every((s) => s.label !== 'نبذة عن الفريق'));
+
+  // 4) sw.js removes redundant data/*.json precaching and bypasses /js/admin/
+  const swSource = fs.readFileSync(path.join(ROOT_DIR, 'sw.js'), 'utf8');
+  assert.ok(!swSource.includes('data/portfolio.json'), 'sw.js PRECACHE_URLS should not precache data/portfolio.json');
+  assert.ok(!swSource.includes('data/certificates.json'), 'sw.js PRECACHE_URLS should not precache data/certificates.json');
+  assert.ok(swSource.includes('url.pathname.includes("/js/admin/")'), 'sw.js must bypass /js/admin/');
+  assert.ok(swSource.includes('req.mode === "navigate"'), 'sw.js must handle navigate requests with Network-First');
+
+  // 5) All local links & image src attributes in README.md exist on disk
+  const readme = fs.readFileSync(path.join(ROOT_DIR, 'README.md'), 'utf8');
+  for (const m of readme.matchAll(/\]\((?!https?:|mailto:|#)([^)]+)\)/g)) {
+    const target = m[1].split('#')[0];
+    assert.ok(fs.existsSync(path.join(ROOT_DIR, target)), `Broken README markdown link: ${target}`);
+  }
+  for (const m of readme.matchAll(/<img\s+[^>]*src=["'](?!https?:)([^"']+)["']/gi)) {
+    assert.ok(fs.existsSync(path.join(ROOT_DIR, m[1])), `Broken README <img> src: ${m[1]}`);
+  }
+});

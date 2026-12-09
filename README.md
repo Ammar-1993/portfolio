@@ -12,7 +12,7 @@
 
 <br>
 
-<img src="docx/screenshots/portfolio_home_dark.webp" alt="Eng. Ammar Al-Najjar Portfolio Interface" width="100%" />
+<img src="docs/screenshots/portfolio_home_dark.webp" alt="Eng. Ammar Al-Najjar Portfolio Interface" width="100%" />
 
 <br>
 
@@ -169,8 +169,9 @@ portfolio/
 ├── data/
 │   ├── certificates.json       # Canonical academic & course certificates catalog
 │   └── portfolio.json          # Canonical portfolio project catalog
-├── docs/                       # Downloadable PDF resume (Ammar_Ali_Software_Engineer_CV.pdf)
-├── docx/screenshots/           # README UI & Lighthouse audit screenshots
+├── docs/                       # Downloadable PDF resume & README UI/Lighthouse screenshots
+│   ├── screenshots/            # UI & Lighthouse audit screenshots
+│   └── Ammar_Ali_Software_Engineer_CV.pdf
 ├── images/                     # WebP hero/about/portfolio/certificate visuals & SVG sprite
 ├── js/
 │   ├── main.js                 # Theme engine, sticky nav, Lightbox, PWA install, contact AJAX
@@ -290,7 +291,7 @@ Verified on live production (**Nov 28, 2026**) via **Google PageSpeed Insights**
 | `https://ammar1993.vercel.app/index-en.html` | **Desktop** |   **100**   |    **100**    |    **100**     | **100** |     **2/2**      |
 | `https://ammar1993.vercel.app/index-en.html` | **Mobile**  |   **97**    |    **100**    |    **100**     | **100** |     **2/2**      |
 
-![Lighthouse Audit Report](docx/screenshots/lighthouse_test.webp)
+![Lighthouse Audit Report](docs/screenshots/lighthouse_test.webp)
 
 ---
 
@@ -306,17 +307,17 @@ Verified on live production (**Nov 28, 2026**) via **Google PageSpeed Insights**
 
 |                         Arabic Light Theme (Home)                         |                        Arabic Dark Theme (Home)                        |
 | :-----------------------------------------------------------------------: | :--------------------------------------------------------------------: |
-|       ![Home — Light Arabic](docx/screenshots/portfolio_home.webp)        |    ![Home — Dark Arabic](docx/screenshots/portfolio_home_dark.webp)    |
+|       ![Home — Light Arabic](docs/screenshots/portfolio_home.webp)        |    ![Home — Dark Arabic](docs/screenshots/portfolio_home_dark.webp)    |
 |                       **English Dark Theme (LTR)**                        |                        **About & SDLC Profile**                        |
-| ![Home — Dark English](docx/screenshots/portfolio_home_dark_english.webp) |        ![About Section](docx/screenshots/portfolio_about.webp)         |
+| ![Home — Dark English](docs/screenshots/portfolio_home_dark_english.webp) |        ![About Section](docs/screenshots/portfolio_about.webp)         |
 |                           **Services Overview**                           |                        **Technologies & Stack**                        |
-|      ![Services Overview](docx/screenshots/portfolio_services.webp)       | ![Technologies & Skills](docx/screenshots/portfolio_technologies.webp) |
+|      ![Services Overview](docs/screenshots/portfolio_services.webp)       | ![Technologies & Skills](docs/screenshots/portfolio_technologies.webp) |
 |                     **Portfolio Gallery & Lightbox**                      |                    **Certificates & Achievements**                     |
-|       ![Portfolio Gallery](docx/screenshots/portfolio_gallary.webp)       | ![Certificates Section](docx/screenshots/portfolio_certificates.webp)  |
+|       ![Portfolio Gallery](docs/screenshots/portfolio_gallery.webp)       | ![Certificates Section](docs/screenshots/portfolio_certificates.webp)  |
 
 ### Contact Section & Direct Channels
 
-![Contact Panel — Reach & Form](docx/screenshots/portfolio_contact.webp)
+![Contact Panel — Reach & Form](docs/screenshots/portfolio_contact.webp)
 
 ---
 

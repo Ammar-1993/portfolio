@@ -183,10 +183,6 @@
                 "ar": "موقع معرض أعمالي",
                 "en": "My Portfolio Website"
             },
-            "summary": {
-                "ar": "منصة معرض أعمال ثنائية اللغة بواجهة فائقة السرعة ولوحة إدارة مرتبطة بـ GitHub ودوال Vercel Serverless",
-                "en": "Ultra-fast bilingual portfolio with a Git-backed headless CMS and zero-dependency Vercel Serverless APIs"
-            },
             "cover": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xjws4-1.webp",
             "coverAlt": {
                 "ar": "معرض أعمال – م. عمار النجار - الواجهة الرئيسية",
@@ -200,7 +196,8 @@
                 "JavaScript",
                 "Node.js 20",
                 "Vercel Serverless",
-                "PWA"
+                "PWA",
+                "Resend"
             ],
             "caseStudy": {
                 "problem": {

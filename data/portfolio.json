@@ -4,21 +4,23 @@
             "id": "job-app",
             "category": "web-project",
             "title": {
-                "ar": "نظام البحث عن وظائف",
-                "en": "Job Vacancies System"
+                "ar": "منصه البحث عن وظائف",
+                "en": "Job search platform"
             },
-            "cover": "images/portfolio/job-app-1.webp",
+            "cover": "images/portfolio/job-app-mxh2xn8a-16.webp",
             "coverAlt": {
                 "ar": "تطبيق وظائف - صفحة الترحيب",
                 "en": "Job Search App - Welcome Page"
             },
             "preview": "https://hireme-platform.online/",
+            "repoUrl": "https://github.com/Ammar-1993/job-app",
             "techStack": [
                 "Laravel",
                 "React",
                 "MySQL",
                 "AI Resume Analysis",
-                "REST API"
+                "REST API",
+                "OpenAI API"
             ],
             "caseStudy": {
                 "problem": {
@@ -46,59 +48,80 @@
             },
             "gallery": [
                 {
-                    "src": "images/portfolio/job-app-2.webp",
+                    "src": "images/portfolio/job-app-mxh2yx1i-17.webp",
                     "alt": {
-                        "ar": "تطبيق وظائف - صفحة انشاء الحساب",
-                        "en": "Job Search App - Create Account Page"
+                        "ar": "منصه البحث عن وظائف - واجهة 1",
+                        "en": "Job search platform - Interface 1"
                     }
                 },
                 {
-                    "src": "images/portfolio/job-app-3.webp",
+                    "src": "images/portfolio/job-app-mxh2yx6u-18.webp",
                     "alt": {
-                        "ar": "تطبيق وظائف - صفحة الدخول",
-                        "en": "Job Search App - Login Page"
+                        "ar": "منصه البحث عن وظائف - واجهة 2",
+                        "en": "Job search platform - Interface 2"
                     }
                 },
                 {
-                    "src": "images/portfolio/job-app-4.webp",
+                    "src": "images/portfolio/job-app-mxh2yxej-19.webp",
                     "alt": {
-                        "ar": "تطبيق وظائف - صفحة لوحة التحكم",
-                        "en": "Job Search App - Dashboard Page"
+                        "ar": "منصه البحث عن وظائف - واجهة 3",
+                        "en": "Job search platform - Interface 3"
                     }
                 },
                 {
-                    "src": "images/portfolio/job-app-5.webp",
+                    "src": "images/portfolio/job-app-mxh2yxky-20.webp",
                     "alt": {
-                        "ar": "تطبيق وظائف - صفحة تفاصيل الوظيفة",
-                        "en": "Job Search App - Job Details Page"
+                        "ar": "منصه البحث عن وظائف - واجهة 4",
+                        "en": "Job search platform - Interface 4"
                     }
                 },
                 {
-                    "src": "images/portfolio/job-app-6.webp",
+                    "src": "images/portfolio/job-app-mxh2yxr8-21.webp",
                     "alt": {
-                        "ar": "تطبيق وظائف - صفحة تحميل السيرة الذاتية",
-                        "en": "Job Search App - Resume Upload Page"
+                        "ar": "منصه البحث عن وظائف - واجهة 5",
+                        "en": "Job search platform - Interface 5"
                     }
                 },
                 {
-                    "src": "images/portfolio/job-app-7.webp",
+                    "src": "images/portfolio/job-app-mxh2yxwv-22.webp",
                     "alt": {
-                        "ar": "تطبيق وظائف - صفحة انتظار رفع الملف والتحليل",
-                        "en": "Job Search App - File Upload and Analysis Waiting Page"
+                        "ar": "منصه البحث عن وظائف - واجهة 6",
+                        "en": "Job search platform - Interface 6"
                     }
                 },
                 {
-                    "src": "images/portfolio/job-app-8.webp",
+                    "src": "images/portfolio/job-app-mxh2yy2i-23.webp",
                     "alt": {
-                        "ar": "تطبيق وظائف - صفحة التغذية الراجعة من AI",
-                        "en": "Job Search App - AI Feedback Page"
+                        "ar": "منصه البحث عن وظائف - واجهة 7",
+                        "en": "Job search platform - Interface 7"
                     }
                 },
                 {
-                    "src": "images/portfolio/job-app-9.webp",
+                    "src": "images/portfolio/job-app-mxh2yy7e-24.webp",
                     "alt": {
-                        "ar": "تطبيق وظائف - صفحة الإعدادات",
-                        "en": "Job Search App - Settings Page"
+                        "ar": "منصه البحث عن وظائف - واجهة 8",
+                        "en": "Job search platform - Interface 8"
+                    }
+                },
+                {
+                    "src": "images/portfolio/job-app-mxh2yydm-25.webp",
+                    "alt": {
+                        "ar": "منصه البحث عن وظائف - واجهة 9",
+                        "en": "Job search platform - Interface 9"
+                    }
+                },
+                {
+                    "src": "images/portfolio/job-app-mxh2yyhi-26.webp",
+                    "alt": {
+                        "ar": "منصه البحث عن وظائف - واجهة 10",
+                        "en": "Job search platform - Interface 10"
+                    }
+                },
+                {
+                    "src": "images/portfolio/job-app-mxh2yyll-27.webp",
+                    "alt": {
+                        "ar": "منصه البحث عن وظائف - واجهة 11",
+                        "en": "Job search platform - Interface 11"
                     }
                 }
             ]

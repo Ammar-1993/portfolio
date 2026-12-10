@@ -1,125 +1,6 @@
 {
     "projects": [
         {
-            "id": "smart-compliance-platform",
-            "category": "web-project",
-            "title": {
-                "ar": "منصة الامتثال الذكية",
-                "en": "Smart Compliance Platform"
-            },
-            "cover": "images/portfolio/safe-comply-dashboard-1.webp",
-            "coverAlt": {
-                "ar": "منصة الامتثال الذكية - واجهة 1",
-                "en": "Smart Compliance Platform - Interface 1"
-            },
-            "preview": "https://github.com/Ammar-1993/Safe-Comply-System",
-            "repoUrl": "https://github.com/Ammar-1993/Safe-Comply-System",
-            "techStack": [
-                "Python",
-                "Flask",
-                "PostgreSQL",
-                "SQLAlchemy",
-                "Bootstrap",
-                "Chart.js"
-            ],
-            "caseStudy": {
-                "problem": {
-                    "ar": "تواجه المؤسسات صعوبة في متابعة مدى التزام أنظمتها بسياسات كلمات المرور والنسخ الاحتياطي يدوياً، مما يترك ثغرات امتثال غير مرئية قبل التدقيق.",
-                    "en": "Organizations struggle to manually audit password and backup security policies across systems, leaving compliance gaps undetected before formal audits."
-                },
-                "solution": {
-                    "ar": "بناء منصة امتثال ذكية مركزية تُؤتمت رفع بيانات السياسات وتحليل الفجوات الأمنية وعرض مؤشرات الامتثال في لوحات تحكم تفاعلية مع تقارير وتوصيات قابلة للتنفيذ.",
-                    "en": "Engineered a centralized web compliance platform that automates policy data ingestion, gap analysis, interactive compliance dashboards, and actionable remediation reports."
-                },
-                "highlights": [
-                    {
-                        "ar": "تقييم آلي لسياسات كلمات المرور والنسخ الاحتياطي واكتشاف نقاط عدم الامتثال",
-                        "en": "Automated evaluation of password and backup policies with instant gap detection"
-                    },
-                    {
-                        "ar": "لوحة مؤشرات تفاعلية وتقارير امتثال مفصّلة تدعم اتخاذ القرار الأمني",
-                        "en": "Interactive compliance scorecards and structured audit reporting"
-                    },
-                    {
-                        "ar": "محرك توصيات يوجّه فرق تقنية المعلومات لخطوات المعالجة ذات الأولوية",
-                        "en": "Prioritized security recommendations workflow for rapid remediation"
-                    }
-                ]
-            },
-            "gallery": [
-                {
-                    "src": "images/portfolio/safe-comply-dashboard-1.webp",
-                    "alt": {
-                        "ar": "منصة الامتثال الذكية - واجهة 1",
-                        "en": "Smart Compliance Platform - Interface 1"
-                    }
-                },
-                {
-                    "src": "images/portfolio/safe-comply-home-2.webp",
-                    "alt": {
-                        "ar": "منصة الامتثال الذكية - واجهة 2",
-                        "en": "Smart Compliance Platform - Interface 2"
-                    }
-                },
-                {
-                    "src": "images/portfolio/safe-comply-login-3.webp",
-                    "alt": {
-                        "ar": "منصة الامتثال الذكية - واجهة 3",
-                        "en": "Smart Compliance Platform - Interface 3"
-                    }
-                },
-                {
-                    "src": "images/portfolio/safe-comply-password-policies-4.webp",
-                    "alt": {
-                        "ar": "منصة الامتثال الذكية - واجهة 4",
-                        "en": "Smart Compliance Platform - Interface 4"
-                    }
-                },
-                {
-                    "src": "images/portfolio/safe-comply-backup-policies-5.webp",
-                    "alt": {
-                        "ar": "منصة الامتثال الذكية - واجهة 5",
-                        "en": "Smart Compliance Platform - Interface 5"
-                    }
-                },
-                {
-                    "src": "images/portfolio/safe-comply-upload-6.webp",
-                    "alt": {
-                        "ar": "منصة الامتثال الذكية - واجهة 6",
-                        "en": "Smart Compliance Platform - Interface 6"
-                    }
-                },
-                {
-                    "src": "images/portfolio/safe-comply-reports-7.webp",
-                    "alt": {
-                        "ar": "منصة الامتثال الذكية - واجهة 7",
-                        "en": "Smart Compliance Platform - Interface 7"
-                    }
-                },
-                {
-                    "src": "images/portfolio/safe-comply-recommendations-8.webp",
-                    "alt": {
-                        "ar": "منصة الامتثال الذكية - واجهة 8",
-                        "en": "Smart Compliance Platform - Interface 8"
-                    }
-                },
-                {
-                    "src": "images/portfolio/safe-comply-settings-9.webp",
-                    "alt": {
-                        "ar": "منصة الامتثال الذكية - واجهة 9",
-                        "en": "Smart Compliance Platform - Interface 9"
-                    }
-                },
-                {
-                    "src": "images/portfolio/safe-comply-logout-10.webp",
-                    "alt": {
-                        "ar": "منصة الامتثال الذكية - واجهة 10",
-                        "en": "Smart Compliance Platform - Interface 10"
-                    }
-                }
-            ]
-        },
-        {
             "id": "job-app",
             "category": "web-project",
             "title": {
@@ -271,6 +152,220 @@
                 ]
             },
             "gallery": []
+        },
+        {
+            "id": "portfolio-eng-ammar-al-najjar",
+            "category": "web-project",
+            "title": {
+                "ar": "موقع معرض أعمالي",
+                "en": "My Portfolio Website"
+            },
+            "summary": {
+                "ar": "منصة معرض أعمال ثنائية اللغة بواجهة فائقة السرعة ولوحة إدارة مرتبطة بـ GitHub ودوال Vercel Serverless",
+                "en": "Ultra-fast bilingual portfolio with a Git-backed headless CMS and zero-dependency Vercel Serverless APIs"
+            },
+            "cover": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xjws4-1.webp",
+            "coverAlt": {
+                "ar": "معرض أعمال – م. عمار النجار - الواجهة الرئيسية",
+                "en": "Portfolio — Eng. Ammar Al‑Najjar - Main Interface"
+            },
+            "preview": "https://ammar1993.vercel.app/",
+            "repoUrl": "https://github.com/Ammar-1993/portfolio",
+            "techStack": [
+                "HTML5",
+                "CSS3",
+                "JavaScript",
+                "Node.js 20",
+                "Vercel Serverless",
+                "PWA"
+            ],
+            "caseStudy": {
+                "problem": {
+                    "ar": "معظم مواقع معارض الأعمال إما تضحي بالسرعة بسبب أطر SPA الثقيلة أو تتطلب تعديل الكود يدوياً عند كل إضافة أو تحديث لمشروع.",
+                    "en": "Most developer portfolios either sacrifice load speed to heavy SPA bundles or require manual HTML/Git edits for every content update."
+                },
+                "solution": {
+                    "ar": "هندسة موقع Static-First ثنائي اللغة (RTL/LTR) بدون أي مكتبات خارجية، مدعوم بدوال Vercel Serverless للتواصل عبر Resend ولوحة إدارة Headless تحفظ المشاريع والصور المضغوطة WebP في التزام ذري واحد على GitHub.",
+                    "en": "Engineered a zero-dependency static-first RTL/LTR platform backed by Vercel Serverless functions, Resend email delivery, and an atomic GitHub-backed headless CMS."
+                },
+                "highlights": [
+                    {
+                        "ar": "درجة 100/100 كاملة على سطح المكتب في Lighthouse للأداء والوصولية وأفضل الممارسات وSEO",
+                        "en": "Perfect 100/100 Desktop Lighthouse scores across Performance, Accessibility, Best Practices & SEO"
+                    },
+                    {
+                        "ar": "لوحة إدارة محمية بـ scrypt وكوكيز HMAC تحول الصور إلى WebP وتنشر بتزامن ذري عبر GitHub API",
+                        "en": "scrypt + HMAC protected admin CMS with client-side WebP compression and atomic GitHub commits"
+                    },
+                    {
+                        "ar": "تطبيق ويب تقدمي (PWA) يعمل دون اتصال مع نظام تواصل محمي ضد السبام عبر Resend",
+                        "en": "Offline-ready PWA with Stale-While-Revalidate caching and spam-protected Resend contact API"
+                    }
+                ]
+            },
+            "gallery": [
+                {
+                    "src": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xqonm-2.webp",
+                    "alt": {
+                        "ar": "معرض أعمال – م. عمار النجار - واجهة 1",
+                        "en": "Portfolio — Eng. Ammar Al‑Najjar - Interface 1"
+                    }
+                },
+                {
+                    "src": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xr2ec-3.webp",
+                    "alt": {
+                        "ar": "معرض أعمال – م. عمار النجار - واجهة 2",
+                        "en": "Portfolio — Eng. Ammar Al‑Najjar - Interface 2"
+                    }
+                },
+                {
+                    "src": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xrdjq-4.webp",
+                    "alt": {
+                        "ar": "معرض أعمال – م. عمار النجار - واجهة 3",
+                        "en": "Portfolio — Eng. Ammar Al‑Najjar - Interface 3"
+                    }
+                },
+                {
+                    "src": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xrnof-5.webp",
+                    "alt": {
+                        "ar": "معرض أعمال – م. عمار النجار - واجهة 4",
+                        "en": "Portfolio — Eng. Ammar Al‑Najjar - Interface 4"
+                    }
+                },
+                {
+                    "src": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xrvre-6.webp",
+                    "alt": {
+                        "ar": "معرض أعمال – م. عمار النجار - واجهة 5",
+                        "en": "Portfolio — Eng. Ammar Al‑Najjar - Interface 5"
+                    }
+                },
+                {
+                    "src": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xs3g5-7.webp",
+                    "alt": {
+                        "ar": "معرض أعمال – م. عمار النجار - واجهة 6",
+                        "en": "Portfolio — Eng. Ammar Al‑Najjar - Interface 6"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "smart-compliance-platform",
+            "category": "web-project",
+            "title": {
+                "ar": "منصة الامتثال الذكية",
+                "en": "Smart Compliance Platform"
+            },
+            "cover": "images/portfolio/safe-comply-dashboard-1.webp",
+            "coverAlt": {
+                "ar": "منصة الامتثال الذكية - واجهة 1",
+                "en": "Smart Compliance Platform - Interface 1"
+            },
+            "preview": "https://github.com/Ammar-1993/Safe-Comply-System",
+            "repoUrl": "https://github.com/Ammar-1993/Safe-Comply-System",
+            "techStack": [
+                "Python",
+                "Flask",
+                "PostgreSQL",
+                "SQLAlchemy",
+                "Bootstrap",
+                "Chart.js"
+            ],
+            "caseStudy": {
+                "problem": {
+                    "ar": "تواجه المؤسسات صعوبة في متابعة مدى التزام أنظمتها بسياسات كلمات المرور والنسخ الاحتياطي يدوياً، مما يترك ثغرات امتثال غير مرئية قبل التدقيق.",
+                    "en": "Organizations struggle to manually audit password and backup security policies across systems, leaving compliance gaps undetected before formal audits."
+                },
+                "solution": {
+                    "ar": "بناء منصة امتثال ذكية مركزية تُؤتمت رفع بيانات السياسات وتحليل الفجوات الأمنية وعرض مؤشرات الامتثال في لوحات تحكم تفاعلية مع تقارير وتوصيات قابلة للتنفيذ.",
+                    "en": "Engineered a centralized web compliance platform that automates policy data ingestion, gap analysis, interactive compliance dashboards, and actionable remediation reports."
+                },
+                "highlights": [
+                    {
+                        "ar": "تقييم آلي لسياسات كلمات المرور والنسخ الاحتياطي واكتشاف نقاط عدم الامتثال",
+                        "en": "Automated evaluation of password and backup policies with instant gap detection"
+                    },
+                    {
+                        "ar": "لوحة مؤشرات تفاعلية وتقارير امتثال مفصّلة تدعم اتخاذ القرار الأمني",
+                        "en": "Interactive compliance scorecards and structured audit reporting"
+                    },
+                    {
+                        "ar": "محرك توصيات يوجّه فرق تقنية المعلومات لخطوات المعالجة ذات الأولوية",
+                        "en": "Prioritized security recommendations workflow for rapid remediation"
+                    }
+                ]
+            },
+            "gallery": [
+                {
+                    "src": "images/portfolio/safe-comply-dashboard-1.webp",
+                    "alt": {
+                        "ar": "منصة الامتثال الذكية - واجهة 1",
+                        "en": "Smart Compliance Platform - Interface 1"
+                    }
+                },
+                {
+                    "src": "images/portfolio/safe-comply-home-2.webp",
+                    "alt": {
+                        "ar": "منصة الامتثال الذكية - واجهة 2",
+                        "en": "Smart Compliance Platform - Interface 2"
+                    }
+                },
+                {
+                    "src": "images/portfolio/safe-comply-login-3.webp",
+                    "alt": {
+                        "ar": "منصة الامتثال الذكية - واجهة 3",
+                        "en": "Smart Compliance Platform - Interface 3"
+                    }
+                },
+                {
+                    "src": "images/portfolio/safe-comply-password-policies-4.webp",
+                    "alt": {
+                        "ar": "منصة الامتثال الذكية - واجهة 4",
+                        "en": "Smart Compliance Platform - Interface 4"
+                    }
+                },
+                {
+                    "src": "images/portfolio/safe-comply-backup-policies-5.webp",
+                    "alt": {
+                        "ar": "منصة الامتثال الذكية - واجهة 5",
+                        "en": "Smart Compliance Platform - Interface 5"
+                    }
+                },
+                {
+                    "src": "images/portfolio/safe-comply-upload-6.webp",
+                    "alt": {
+                        "ar": "منصة الامتثال الذكية - واجهة 6",
+                        "en": "Smart Compliance Platform - Interface 6"
+                    }
+                },
+                {
+                    "src": "images/portfolio/safe-comply-reports-7.webp",
+                    "alt": {
+                        "ar": "منصة الامتثال الذكية - واجهة 7",
+                        "en": "Smart Compliance Platform - Interface 7"
+                    }
+                },
+                {
+                    "src": "images/portfolio/safe-comply-recommendations-8.webp",
+                    "alt": {
+                        "ar": "منصة الامتثال الذكية - واجهة 8",
+                        "en": "Smart Compliance Platform - Interface 8"
+                    }
+                },
+                {
+                    "src": "images/portfolio/safe-comply-settings-9.webp",
+                    "alt": {
+                        "ar": "منصة الامتثال الذكية - واجهة 9",
+                        "en": "Smart Compliance Platform - Interface 9"
+                    }
+                },
+                {
+                    "src": "images/portfolio/safe-comply-logout-10.webp",
+                    "alt": {
+                        "ar": "منصة الامتثال الذكية - واجهة 10",
+                        "en": "Smart Compliance Platform - Interface 10"
+                    }
+                }
+            ]
         },
         {
             "id": "online-bookstore-system",
@@ -540,101 +635,6 @@
                 "Cross-Platform"
             ],
             "gallery": []
-        },
-        {
-            "id": "portfolio-eng-ammar-al-najjar",
-            "category": "web-project",
-            "title": {
-                "ar": "موقع معرض أعمالي",
-                "en": "My Portfolio Website"
-            },
-            "summary": {
-                "ar": "منصة معرض أعمال ثنائية اللغة بواجهة فائقة السرعة ولوحة إدارة مرتبطة بـ GitHub ودوال Vercel Serverless",
-                "en": "Ultra-fast bilingual portfolio with a Git-backed headless CMS and zero-dependency Vercel Serverless APIs"
-            },
-            "cover": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xjws4-1.webp",
-            "coverAlt": {
-                "ar": "معرض أعمال – م. عمار النجار - الواجهة الرئيسية",
-                "en": "Portfolio — Eng. Ammar Al‑Najjar - Main Interface"
-            },
-            "preview": "https://ammar1993.vercel.app/",
-            "repoUrl": "https://github.com/Ammar-1993/portfolio",
-            "techStack": [
-                "HTML5",
-                "CSS3",
-                "JavaScript",
-                "Node.js 20",
-                "Vercel Serverless",
-                "PWA"
-            ],
-            "caseStudy": {
-                "problem": {
-                    "ar": "معظم مواقع معارض الأعمال إما تضحي بالسرعة بسبب أطر SPA الثقيلة أو تتطلب تعديل الكود يدوياً عند كل إضافة أو تحديث لمشروع.",
-                    "en": "Most developer portfolios either sacrifice load speed to heavy SPA bundles or require manual HTML/Git edits for every content update."
-                },
-                "solution": {
-                    "ar": "هندسة موقع Static-First ثنائي اللغة (RTL/LTR) بدون أي مكتبات خارجية، مدعوم بدوال Vercel Serverless للتواصل عبر Resend ولوحة إدارة Headless تحفظ المشاريع والصور المضغوطة WebP في التزام ذري واحد على GitHub.",
-                    "en": "Engineered a zero-dependency static-first RTL/LTR platform backed by Vercel Serverless functions, Resend email delivery, and an atomic GitHub-backed headless CMS."
-                },
-                "highlights": [
-                    {
-                        "ar": "درجة 100/100 كاملة على سطح المكتب في Lighthouse للأداء والوصولية وأفضل الممارسات وSEO",
-                        "en": "Perfect 100/100 Desktop Lighthouse scores across Performance, Accessibility, Best Practices & SEO"
-                    },
-                    {
-                        "ar": "لوحة إدارة محمية بـ scrypt وكوكيز HMAC تحول الصور إلى WebP وتنشر بتزامن ذري عبر GitHub API",
-                        "en": "scrypt + HMAC protected admin CMS with client-side WebP compression and atomic GitHub commits"
-                    },
-                    {
-                        "ar": "تطبيق ويب تقدمي (PWA) يعمل دون اتصال مع نظام تواصل محمي ضد السبام عبر Resend",
-                        "en": "Offline-ready PWA with Stale-While-Revalidate caching and spam-protected Resend contact API"
-                    }
-                ]
-            },
-            "gallery": [
-                {
-                    "src": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xqonm-2.webp",
-                    "alt": {
-                        "ar": "معرض أعمال – م. عمار النجار - واجهة 1",
-                        "en": "Portfolio — Eng. Ammar Al‑Najjar - Interface 1"
-                    }
-                },
-                {
-                    "src": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xr2ec-3.webp",
-                    "alt": {
-                        "ar": "معرض أعمال – م. عمار النجار - واجهة 2",
-                        "en": "Portfolio — Eng. Ammar Al‑Najjar - Interface 2"
-                    }
-                },
-                {
-                    "src": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xrdjq-4.webp",
-                    "alt": {
-                        "ar": "معرض أعمال – م. عمار النجار - واجهة 3",
-                        "en": "Portfolio — Eng. Ammar Al‑Najjar - Interface 3"
-                    }
-                },
-                {
-                    "src": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xrnof-5.webp",
-                    "alt": {
-                        "ar": "معرض أعمال – م. عمار النجار - واجهة 4",
-                        "en": "Portfolio — Eng. Ammar Al‑Najjar - Interface 4"
-                    }
-                },
-                {
-                    "src": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xrvre-6.webp",
-                    "alt": {
-                        "ar": "معرض أعمال – م. عمار النجار - واجهة 5",
-                        "en": "Portfolio — Eng. Ammar Al‑Najjar - Interface 5"
-                    }
-                },
-                {
-                    "src": "images/portfolio/portfolio-eng-ammar-al-najjar-mx0xs3g5-7.webp",
-                    "alt": {
-                        "ar": "معرض أعمال – م. عمار النجار - واجهة 6",
-                        "en": "Portfolio — Eng. Ammar Al‑Najjar - Interface 6"
-                    }
-                }
-            ]
         }
     ]
 }

@@ -15,12 +15,14 @@
             "preview": "https://hireme-platform.online/",
             "repoUrl": "https://github.com/Ammar-1993/job-app",
             "techStack": [
-                "Laravel",
-                "React",
-                "MySQL",
-                "AI Resume Analysis",
+                "AI Resume Analysis(OpenAI)",
+                "Laravel 12",
                 "REST API",
-                "OpenAI API"
+                "Cloudflare R2",
+                "Tailwind",
+                "Alpine.js",
+                "MySQL",
+                "Digitalocean"
             ],
             "caseStudy": {
                 "problem": {

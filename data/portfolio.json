@@ -389,10 +389,6 @@
                 "ar": "نظام المكتبة الإلكترونية",
                 "en": "Online Bookstore System"
             },
-            "summary": {
-                "ar": "نظام تجارة إلكترونية متكامل بـ TALL Stack مع دفع Stripe وتقارير PDF",
-                "en": "Full e-commerce system with TALL Stack, Stripe payment gateway & PDF reports"
-            },
             "cover": "images/portfolio/bookstore-cover.webp",
             "coverAlt": {
                 "ar": "نظام المكتبة الإلكترونية — تجارة إلكترونية بـ TALL Stack وبوابة Stripe",
@@ -401,12 +397,18 @@
             "preview": "https://github.com/Ammar-1993/online-bookstore-system",
             "repoUrl": "https://github.com/Ammar-1993/online-bookstore-system",
             "techStack": [
-                "Laravel",
-                "Livewire",
-                "Tailwind CSS",
-                "Alpine.js",
+                "Laravel 12",
+                "Livewire 3.6",
+                "Jetstream 5.3",
+                "Spatie Permission 6.21",
+                "Tailwind",
+                "Vite",
+                "MySQL",
+                "Redis",
                 "Stripe",
-                "MySQL"
+                "DomPDF",
+                "Docker",
+                "PHPUnit"
             ],
             "caseStudy": {
                 "problem": {

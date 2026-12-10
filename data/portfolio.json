@@ -348,11 +348,7 @@
                 "ar": "منصة تاج التعليمية",
                 "en": "Taj Educational Platform"
             },
-            "summary": {
-                "ar": "منصة تعليمية متكاملة بـ Laravel 12 و Next.js 15 وبث مباشر عبر Agora ودفع Moyasar",
-                "en": "Full-stack educational platform with Laravel 12, Next.js 15, Agora live streaming & Moyasar payments"
-            },
-            "cover": "images/portfolio/taj-educational-platform-mxdm8s7b-1.webp",
+            "cover": "images/portfolio/taj-educational-platform-mxgzk7tn-2.webp",
             "coverAlt": {
                 "ar": "منصة تاج التعليمية — بث مباشر مع Next.js 15 و Laravel 12",
                 "en": "Taj Educational Platform — Live Streaming with Next.js 15 & Laravel 12"

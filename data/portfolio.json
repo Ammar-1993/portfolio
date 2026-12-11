@@ -150,6 +150,9 @@
                 "Redis 7",
                 "Moyasar",
                 "Agora",
+                "OpenAI",
+                "Cloudflare R2",
+                "Sentry",
                 "Docker"
             ],
             "caseStudy": {

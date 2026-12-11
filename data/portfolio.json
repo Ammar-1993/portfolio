@@ -632,25 +632,6 @@
                     }
                 }
             ]
-        },
-        {
-            "id": "details-app",
-            "category": "mobile-project",
-            "title": {
-                "ar": "تطبيق تفاصيل",
-                "en": "Details App"
-            },
-            "cover": "images/portfolio/mobile9.webp",
-            "coverAlt": {
-                "ar": "تطبيق موبايل — شاشة التفاصيل",
-                "en": "Mobile App — Details Screen"
-            },
-            "preview": "https://example.com/details-app",
-            "techStack": [
-                "Mobile UI/UX",
-                "Cross-Platform"
-            ],
-            "gallery": []
         }
     ]
 }

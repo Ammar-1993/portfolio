@@ -633,6 +633,104 @@
                     }
                 }
             ]
+        },
+        {
+            "id": "my-portfolio-application",
+            "category": "mobile-project",
+            "title": {
+                "ar": "تطبيق معرض أعمالي",
+                "en": "My Portfolio Application"
+            },
+            "cover": "images/portfolio/my-portfolio-application-mxjdzzmc-1.webp",
+            "coverAlt": {
+                "ar": "تطبيق معرض أعمالي - الواجهة الرئيسية",
+                "en": "My Portfolio Application - Main Interface"
+            },
+            "preview": "https://ammar1993.vercel.app/index-en.html",
+            "techStack": [
+                "HTML5",
+                "CSS3",
+                "JavaScript",
+                "Node.js 20",
+                "Vercel Serverless",
+                "PWA",
+                "Resend"
+            ],
+            "caseStudy": {
+                "problem": {
+                    "ar": "معظم معارض الأعمال إما تضحي بالسرعة بسبب أطر SPA الثقيلة أو تتطلب تعديل الكود يدوياً عند كل إضافة أو تحديث لمشروع.",
+                    "en": "Most developer portfolios either sacrifice load speed to heavy SPA bundles or require manual HTML/Git edits for every content update."
+                },
+                "solution": {
+                    "ar": "هندسة موقع Static-First ثنائي اللغة (RTL/LTR) بدون أي مكتبات خارجية، مدعوم بدوال Vercel Serverless للتواصل عبر Resend ولوحة إدارة Headless تحفظ المشاريع والصور المضغوطة WebP في التزام ذري واحد على GitHub.",
+                    "en": "Engineered a zero-dependency static-first RTL/LTR platform backed by Vercel Serverless functions, Resend email delivery, and an atomic GitHub-backed headless CMS."
+                },
+                "highlights": [
+                    {
+                        "ar": "درجة 100/100 كاملة على سطح المكتب في PageSpeed Insights للأداء والوصولية وأفضل الممارسات وSEO",
+                        "en": "Perfect 100/100 Desktop PageSpeed Insights scores across Performance, Accessibility, Best Practices & SEO"
+                    },
+                    {
+                        "ar": "لوحة إدارة محمية بـ scrypt وكوكيز HMAC تحول الصور إلى WebP وتنشر بتزامن ذري عبر GitHub API",
+                        "en": "scrypt + HMAC protected admin CMS with client-side WebP compression and atomic GitHub commits"
+                    },
+                    {
+                        "ar": "تطبيق ويب تقدمي (PWA) يعمل دون اتصال مع نظام تواصل محمي ضد السبام عبر Resend",
+                        "en": "Offline-ready PWA with Stale-While-Revalidate caching and spam-protected Resend contact API"
+                    }
+                ]
+            },
+            "gallery": [
+                {
+                    "src": "images/portfolio/my-portfolio-application-mxje05lu-2.webp",
+                    "alt": {
+                        "ar": "تطبيق معرض أعمالي - واجهة 1",
+                        "en": "My Portfolio Application - Interface 1"
+                    }
+                },
+                {
+                    "src": "images/portfolio/my-portfolio-application-mxje0bhg-3.webp",
+                    "alt": {
+                        "ar": "تطبيق معرض أعمالي - واجهة 2",
+                        "en": "My Portfolio Application - Interface 2"
+                    }
+                },
+                {
+                    "src": "images/portfolio/my-portfolio-application-mxje0h5v-4.webp",
+                    "alt": {
+                        "ar": "تطبيق معرض أعمالي - واجهة 3",
+                        "en": "My Portfolio Application - Interface 3"
+                    }
+                },
+                {
+                    "src": "images/portfolio/my-portfolio-application-mxje0mwy-5.webp",
+                    "alt": {
+                        "ar": "تطبيق معرض أعمالي - واجهة 4",
+                        "en": "My Portfolio Application - Interface 4"
+                    }
+                },
+                {
+                    "src": "images/portfolio/my-portfolio-application-mxje0xqc-6.webp",
+                    "alt": {
+                        "ar": "تطبيق معرض أعمالي - واجهة 5",
+                        "en": "My Portfolio Application - Interface 5"
+                    }
+                },
+                {
+                    "src": "images/portfolio/my-portfolio-application-mxje123m-7.webp",
+                    "alt": {
+                        "ar": "تطبيق معرض أعمالي - واجهة 6",
+                        "en": "My Portfolio Application - Interface 6"
+                    }
+                },
+                {
+                    "src": "images/portfolio/my-portfolio-application-mxje15yo-8.webp",
+                    "alt": {
+                        "ar": "تطبيق معرض أعمالي - واجهة 7",
+                        "en": "My Portfolio Application - Interface 7"
+                    }
+                }
+            ]
         }
     ]
 }

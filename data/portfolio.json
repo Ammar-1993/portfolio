@@ -15,9 +15,10 @@
             "preview": "https://hireme-platform.online/",
             "repoUrl": "https://github.com/Ammar-1993/job-app",
             "techStack": [
-                "AI Resume Analysis(OpenAI)",
+                "AI Resume Analysis",
                 "Laravel 12",
                 "REST API",
+                "OpenAI",
                 "Cloudflare R2",
                 "Tailwind",
                 "Alpine.js",

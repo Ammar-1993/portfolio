@@ -1621,6 +1621,19 @@ test('Phase 2 hygiene, SEO social metadata, manifest.json, README screenshots, a
   }
 });
 
+test('Section order: certifications sits after technologies and before contact, nav matches DOM order', () => {
+  for (const page of ['index.html', 'index-en.html']) {
+    const html = fs.readFileSync(path.join(ROOT_DIR, page), 'utf8');
+    const sections = [...html.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(sections, [
+      'home', 'about', 'services', 'portfolio', 'technologies', 'certifications', 'contact',
+    ], `Unexpected section order in ${page}`);
+
+    const navTargets = [...html.matchAll(/<a href="#([a-z]+)" class="nav-link/g)].map((m) => m[1]);
+    assert.deepEqual(navTargets, sections, `Nav link order must match section order in ${page}`);
+  }
+});
+
 test('Phase 3 modular admin architecture and js/main.js global/LF cleanup checks', () => {
   const expectedModules = [
     'js/admin/core.js',

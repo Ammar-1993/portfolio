@@ -441,7 +441,7 @@ img{max-width:100%;height:auto;display:block}
 }
 
 /* Certifications Section */
-.certifications{background:var(--bg-soft)}
+.certifications{background:transparent}
 .cert-grid{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;width:100%;padding-inline:0}
 .cert-item{flex:0 0 calc(50% - 12px);max-width:calc(50% - 12px);display:flex;min-width:0}
 @media (max-width:767px){.cert-item{flex:0 0 100%;max-width:100%;padding-inline:4px}}

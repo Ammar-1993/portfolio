@@ -443,10 +443,6 @@
                 "ar": "FaceCrypt — مصادقة بالوجه",
                 "en": "FaceCrypt — Passwordless Face-ID"
             },
-            "summary": {
-                "ar": "نظام مصادقة بيومترية بالوجه بدون كلمة مرور مبني بـ Python و Flask",
-                "en": "Biometric passwordless authentication system built with Python & Flask"
-            },
             "cover": "images/portfolio/facecrypt-cover.webp",
             "coverAlt": {
                 "ar": "FaceCrypt — نظام مصادقة بالوجه بدون كلمة مرور باستخدام Python و Flask",
@@ -458,6 +454,9 @@
                 "Flask",
                 "Computer Vision",
                 "Docker",
+                "Firebase",
+                "Pytest",
+                "Cryptography",
                 "Google Cloud Run"
             ],
             "caseStudy": {

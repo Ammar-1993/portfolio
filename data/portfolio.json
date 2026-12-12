@@ -445,15 +445,16 @@
             "id": "facecrypt-face-id",
             "category": "web-project",
             "title": {
-                "ar": "FaceCrypt — مصادقة بالوجه",
-                "en": "FaceCrypt — Passwordless Face-ID"
+                "ar": "نظام المصادقة البيومترية السحابي",
+                "en": "Face Crypt Cloud System"
             },
             "cover": "images/portfolio/facecrypt-cover.webp",
             "coverAlt": {
-                "ar": "FaceCrypt — نظام مصادقة بالوجه بدون كلمة مرور باستخدام Python و Flask",
-                "en": "FaceCrypt — Passwordless face authentication system with Python & Flask"
+                "ar": "نظام المصادقة البيومترية السحابي",
+                "en": "Face Crypt Cloud System"
             },
             "preview": "https://face-crypt-cloud-184918603595.us-central1.run.app",
+            "repoUrl": "https://github.com/Ammar-1993/Face-Crypt-Cloud-Arabic",
             "techStack": [
                 "Python",
                 "Flask",

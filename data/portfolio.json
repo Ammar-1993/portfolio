@@ -141,7 +141,7 @@
                 "ar": "منصة تاج التعليمية — بث مباشر مع Next.js 15 و Laravel 12",
                 "en": "Taj Educational Platform — Live Streaming with Next.js 15 & Laravel 12"
             },
-            "preview": "https://www.taj-edu.online",
+            "preview": "https://api.taj-edu.online",
             "repoUrl": "https://github.com/Ammar-1993/job-app",
             "techStack": [
                 "Laravel 12",

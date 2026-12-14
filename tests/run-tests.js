@@ -1607,6 +1607,7 @@ test('Phase 2 hygiene, SEO social metadata, manifest.json, README screenshots, a
   const swSource = fs.readFileSync(path.join(ROOT_DIR, 'sw.js'), 'utf8');
   assert.ok(!swSource.includes('data/portfolio.json'), 'sw.js PRECACHE_URLS should not precache data/portfolio.json');
   assert.ok(!swSource.includes('data/certificates.json'), 'sw.js PRECACHE_URLS should not precache data/certificates.json');
+  assert.ok(swSource.includes('url.origin !== self.location.origin'), 'sw.js must bypass cross-origin requests (e.g. Google Fonts) to avoid CSP connect-src conflicts');
   assert.ok(swSource.includes('url.pathname.includes("/js/admin/")'), 'sw.js must bypass /js/admin/');
   assert.ok(swSource.includes('req.mode === "navigate"'), 'sw.js must handle navigate requests with Network-First');
 

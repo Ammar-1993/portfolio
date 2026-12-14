@@ -1,6 +1,6 @@
 /* /portfolio/sw.js */
 const BASE = "./";
-const VERSION = "v1.6.61"; // bump version for cache updates
+const VERSION = "v1.6.62"; // bump version for cache updates
 const STATIC_CACHE = `static-${VERSION}`;
 const RUNTIME_CACHE = `runtime-${VERSION}`;
 const PRECACHE_URLS = [
@@ -57,8 +57,9 @@ self.addEventListener("fetch", (event) => {
   // Only handle HTTP/HTTPS GET requests
   if (req.method !== "GET" || !req.url.startsWith("http")) return;
 
-  // Never intercept or cache admin UI, serverless API endpoints, or Vercel Edge analytics
+  // Never intercept cross-origin requests (e.g. Google Fonts) or admin/API/Vercel Edge analytics routes
   const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
   if (
     url.pathname.startsWith("/api/") ||
     url.pathname.startsWith("/_vercel/") ||

@@ -1,6 +1,6 @@
 /* /portfolio/sw.js */
 const BASE = "./";
-const VERSION = "v1.6.63"; // bump version for cache updates
+const VERSION = "v1.6.64"; // bump version for cache updates
 const STATIC_CACHE = `static-${VERSION}`;
 const RUNTIME_CACHE = `runtime-${VERSION}`;
 const PRECACHE_URLS = [

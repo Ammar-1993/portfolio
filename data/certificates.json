@@ -72,8 +72,8 @@
             },
             "icon": "images/itlegend-logo.svg",
             "iconAlt": {
-                "ar": "ITLegend Logo",
-                "en": "ITLegend Logo"
+                "ar": "ITLegend",
+                "en": "ITLegend"
             },
             "iconStyle": "rounded",
             "meta": [
@@ -162,6 +162,27 @@
                     "alt": {
                         "ar": "مشروع HTML & CSS",
                         "en": "HTML & CSS Project"
+                    }
+                },
+                {
+                    "src": "images/certs/itlegend-fullstack-track-mxnudwhu-1.webp",
+                    "alt": {
+                        "ar": "إطار العمل Bootstrap",
+                        "en": "Bootstrap framework"
+                    }
+                },
+                {
+                    "src": "images/certs/itlegend-fullstack-track-mxnulgcz-2.webp",
+                    "alt": {
+                        "ar": "إطار العمل Tailwind CSS",
+                        "en": "Tailwind CSS framework"
+                    }
+                },
+                {
+                    "src": "images/certs/itlegend-fullstack-track-mxnuptpk-3.webp",
+                    "alt": {
+                        "ar": "شهادة JavaScript",
+                        "en": "JavaScript Certificate"
                     }
                 },
                 {

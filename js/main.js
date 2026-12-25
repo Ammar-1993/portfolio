@@ -1495,7 +1495,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       // 4. Direct Contact Channels (WhatsApp, Email, Phone)
-      const waLink = target.closest('a.hero-wa-btn, a[href^="https://wa.me/"]');
+      const waLink = target.closest('a.wa-fab, a[href^="https://wa.me/"]');
       if (waLink) {
         PortfolioAnalytics.track('contact_channel_click', { channel: 'whatsapp', lang });
         return;

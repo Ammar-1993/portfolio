@@ -1661,3 +1661,32 @@ test('Phase 3 modular admin architecture and js/main.js global/LF cleanup checks
   assert.equal(mainJs.includes('window.nextItem'), false, 'js/main.js must not leak window.nextItem');
   assert.equal(mainJs.includes('window.prevItem'), false, 'js/main.js must not leak window.prevItem');
 });
+
+test('Floating WhatsApp CTA (.wa-fab) and hero portfolio button (.hero-cta-btn) are wired in AR/EN pages', () => {
+  for (const page of ['index.html', 'index-en.html']) {
+    const html = fs.readFileSync(path.join(ROOT_DIR, page), 'utf8');
+    assert.equal(html.includes('hero-wa-btn'), false, `Leftover hero-wa-btn found in ${page}`);
+    assert.ok(
+      /<a\b[^>]*href="#portfolio"[^>]*class="btn btn-1 hero-cta-btn"[^>]*>/.test(html),
+      `Expected hero-cta-btn linking to #portfolio in ${page}`
+    );
+    assert.ok(
+      /<a\b[^>]*href="https:\/\/wa\.me\/967714294340\?text=[^"]+"[^>]*rel="noopener noreferrer"[^>]*class="wa-fab"[^>]*>/.test(html),
+      `Expected localized .wa-fab link with pre-filled text and rel="noopener noreferrer" in ${page}`
+    );
+    assert.ok(
+      html.includes('images/icons.svg#brand-whatsapp'),
+      `Expected #brand-whatsapp SVG symbol reference inside .wa-fab in ${page}`
+    );
+  }
+
+  const mainJs = fs.readFileSync(path.join(ROOT_DIR, 'js/main.js'), 'utf8');
+  assert.equal(mainJs.includes('hero-wa-btn'), false, 'Leftover hero-wa-btn selector found in js/main.js');
+  assert.ok(mainJs.includes('a.wa-fab'), 'Expected analytics click tracker to target a.wa-fab in js/main.js');
+
+  const styleCss = fs.readFileSync(path.join(ROOT_DIR, 'css/style.css'), 'utf8');
+  assert.equal(styleCss.includes('hero-wa-btn'), false, 'Leftover .hero-wa-btn rule found in css/style.css');
+  assert.ok(styleCss.includes('--z-fab: 980;'), 'Expected --z-fab layer below navbar/modals in css/style.css');
+  assert.ok(styleCss.includes('.wa-fab{'), 'Expected .wa-fab styles in css/style.css');
+  assert.ok(styleCss.includes('prefers-reduced-motion:reduce'), 'Expected reduced-motion guard for .wa-fab pulse');
+});

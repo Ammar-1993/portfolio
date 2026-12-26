@@ -1,0 +1,109 @@
+<!--===== Contact Section Start =====-->
+<section class="contact-section section-padding" id="contact">
+  <div class="container">
+    <div class="row">
+      <div class="section-title text-align">
+        <span class="sub-title">{{contact.subTitle}}</span>
+        <h2 class="main-title">{{contact.mainTitle}}</h2>
+        <ul class="line" aria-hidden="true">
+          <li></li>
+          <li></li>
+          <li></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="contact-item">
+        <div class="contact-item-inner">
+          <div class="icon-box">
+            <svg class="ico" aria-hidden="true">
+              <use href="images/icons.svg#brand-whatsapp" />
+            </svg>
+          </div>
+          <span>{{contact.whatsappLabel}}</span>
+          <p><a href="https://wa.me/967714294340" target="_blank" rel="noopener noreferrer"><bdi
+                dir="ltr">+967714294340</bdi></a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-inner">
+          <div class="icon-box">
+            <svg class="ico" aria-hidden="true">
+              <use href="images/icons.svg#mail" />
+            </svg>
+          </div>
+          <span>{{contact.emailLabel}}</span>
+          <p><a href="mailto:ammaralnggar@gmail.com">ammaralnggar@gmail.com</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-inner">
+          <div class="icon-box">
+            <svg class="ico" aria-hidden="true">
+              <use href="images/icons.svg#mobile" />
+            </svg>
+          </div>
+          <span>{{contact.phoneLabel}}</span>
+          <p><a href="tel:+967774344625"><bdi dir="ltr">+967774344625</bdi></a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="contact-form">
+        <form id="contact-form" action="https://ammar1993.vercel.app/api/contact" method="post" novalidate>
+          <div class="hp-field" aria-hidden="true">
+            <label for="company">{{contact.companyHoneypot}}</label>
+            <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="row">
+            <div class="w-50">
+              <div class="form-field">
+                <div class="input-group">
+                  <label for="name" class="sr-only">{{contact.namePlaceholder}}</label>
+                  <input id="name" name="name" type="text" placeholder="{{contact.namePlaceholder}}" class="input-control"
+                    autocomplete="name" required maxlength="100" aria-describedby="name-error">
+                </div>
+                <p id="name-error" class="field-error" aria-live="polite" hidden></p>
+              </div>
+              <div class="form-field">
+                <div class="input-group">
+                  <label for="email" class="sr-only">{{contact.emailPlaceholder}}</label>
+                  <input id="email" name="email" type="email" placeholder="{{contact.emailPlaceholder}}" class="input-control"
+                    autocomplete="email" required maxlength="254" aria-describedby="email-error">
+                </div>
+                <p id="email-error" class="field-error" aria-live="polite" hidden></p>
+              </div>
+              <div class="form-field">
+                <div class="input-group">
+                  <label for="subject" class="sr-only">{{contact.subjectPlaceholder}}</label>
+                  <input id="subject" name="subject" type="text" placeholder="{{contact.subjectPlaceholder}}" class="input-control"
+                    autocomplete="on" required maxlength="150" aria-describedby="subject-error">
+                </div>
+                <p id="subject-error" class="field-error" aria-live="polite" hidden></p>
+              </div>
+            </div>
+            <div class="w-50">
+              <div class="form-field">
+                <div class="input-group">
+                  <label for="message" class="sr-only">{{contact.messagePlaceholder}}</label>
+                  <textarea id="message" name="message" class="input-control" placeholder="{{contact.messagePlaceholder}}" rows="10"
+                    required maxlength="3000" aria-describedby="message-error"></textarea>
+                </div>
+                <p id="message-error" class="field-error" aria-live="polite" hidden></p>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div id="contact-status" class="contact-status" role="status" aria-live="polite" hidden></div>
+            <div class="submit-btn">
+              <button type="submit" class="btn-1">{{contact.submitBtn}}</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<!--===== Contact Section End =====-->

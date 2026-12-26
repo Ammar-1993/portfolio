@@ -1,0 +1,127 @@
+<!--===== Footer Section Start =====-->
+<footer class="footer">
+  <div class="container">
+    <div class="row justify-content-center">
+      <p class="copyright-text">{{footer.copyrightPrefix}}<span id="copyright-year">2026</span></p>
+    </div>
+  </div>
+</footer>
+<!--===== Footer Section End =====-->
+
+<!--===== Floating WhatsApp CTA Start =====-->
+<a href="{{whatsappFab.href}}"
+  target="_blank" rel="noopener noreferrer" class="wa-fab" aria-label="{{whatsappFab.label}}">
+  <span class="wa-fab__tooltip" aria-hidden="true">{{whatsappFab.label}}</span>
+  <svg class="wa-fab__icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+    <use href="images/icons.svg#brand-whatsapp" />
+  </svg>
+</a>
+<!--===== Floating WhatsApp CTA End =====-->
+
+<!--===== Case Study Modal Start =====-->
+<div class="case-modal" id="case-study-modal" role="dialog" aria-modal="true" aria-labelledby="case-modal-title"
+  hidden>
+  <div class="case-modal__dialog">
+    <div class="case-modal__header">
+      <div class="case-modal__heading">
+        <span class="case-modal__category" id="case-modal-category"></span>
+        <h2 class="case-modal__title" id="case-modal-title">{{caseModal.defaultTitle}}</h2>
+      </div>
+      <button type="button" class="case-modal__close" id="case-modal-close"
+        aria-label="{{caseModal.closeAria}}">&times;</button>
+    </div>
+
+    <div class="case-modal__body" id="case-modal-body">
+      <div class="case-modal__media" id="case-modal-media">
+        <div class="case-modal__stage">
+          <img id="case-modal-img" class="case-modal__img" src="images/icons.svg" alt="" width="800" height="450"
+            decoding="async">
+          <button type="button" class="case-modal__nav case-modal__nav--prev" id="case-modal-prev"
+            aria-label="{{caseModal.prevAria}}">
+            <svg class="ico" aria-hidden="true">
+              <use href="images/icons.svg#{{caseModal.prevIcon}}" />
+            </svg>
+          </button>
+          <button type="button" class="case-modal__nav case-modal__nav--next" id="case-modal-next"
+            aria-label="{{caseModal.nextAria}}">
+            <svg class="ico" aria-hidden="true">
+              <use href="images/icons.svg#{{caseModal.nextIcon}}" />
+            </svg>
+          </button>
+          <div class="case-modal__stage-bar">
+            <span id="case-modal-counter" class="case-modal__counter"></span>
+            <button type="button" id="case-modal-zoom" class="case-modal__zoom" aria-pressed="false"
+              aria-label="{{caseModal.zoomAria}}">
+              <svg class="ico" aria-hidden="true">
+                <use href="images/icons.svg#search" />
+              </svg>
+              <span id="case-modal-zoom-label">{{caseModal.zoomLabel}}</span>
+            </button>
+          </div>
+        </div>
+        <p id="case-modal-caption" class="case-modal__caption" aria-live="polite"></p>
+        <div id="case-modal-thumbs" class="case-modal__thumbs" aria-label="{{caseModal.thumbsAria}}" hidden></div>
+      </div>
+
+      <p id="case-modal-summary" class="case-modal__summary" hidden></p>
+
+      <div id="case-modal-tech-wrap" class="case-modal__tech-wrap" hidden>
+        <h3 class="case-modal__label">{{caseModal.techHeading}}</h3>
+        <ul id="case-modal-tech" class="case-study-tech-list"></ul>
+      </div>
+
+      <div id="case-modal-story-grid" class="case-modal__story-grid" hidden>
+        <article id="case-modal-problem-card" class="case-story-card case-story-card--problem" hidden>
+          <div class="case-story-card__head">
+            <span class="case-story-card__badge" aria-hidden="true">01</span>
+            <h3>{{caseModal.problemHeading}}</h3>
+          </div>
+          <p id="case-modal-problem"></p>
+        </article>
+
+        <article id="case-modal-solution-card" class="case-story-card case-story-card--solution" hidden>
+          <div class="case-story-card__head">
+            <span class="case-story-card__badge" aria-hidden="true">02</span>
+            <h3>{{caseModal.solutionHeading}}</h3>
+          </div>
+          <p id="case-modal-solution"></p>
+        </article>
+      </div>
+
+      <div id="case-modal-highlights-wrap" class="case-modal__highlights" hidden>
+        <h3 class="case-modal__section-title">{{caseModal.highlightsHeading}}</h3>
+        <ul id="case-modal-highlights" class="case-highlights-list"></ul>
+      </div>
+    </div>
+
+    <div class="case-modal__footer">
+      <div class="case-modal__actions">
+        <a id="case-modal-preview-btn" class="case-action-btn case-action-btn--primary" href="#" target="_blank"
+          rel="noopener noreferrer" hidden>
+          <span id="case-modal-preview-label">{{caseModal.previewLabel}}</span>
+          <svg class="case-action-btn__svg" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 3h7v7" />
+              <path d="M10 14L21 3" />
+              <path d="M21 21H3V3" />
+            </g>
+          </svg>
+        </a>
+        <a id="case-modal-repo-btn" class="case-action-btn case-action-btn--secondary" href="#" target="_blank"
+          rel="noopener noreferrer" hidden>
+          <svg class="case-action-btn__svg" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+            <use href="images/icons.svg#brand-github-authentic" />
+          </svg>
+          <span id="case-modal-repo-label">{{caseModal.repoLabel}}</span>
+        </a>
+        <button type="button" id="case-modal-inquire-btn" class="case-action-btn case-action-btn--ghost">
+          <svg class="case-action-btn__svg" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+            <use href="images/icons.svg#mail" />
+          </svg>
+          <span>{{caseModal.inquireLabel}}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<!--===== Case Study Modal End =====-->

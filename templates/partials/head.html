@@ -1,0 +1,43 @@
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{{meta.title}}</title>
+  <meta name="description"
+    content="{{meta.description}}">
+  <meta name="keywords"
+    content="{{meta.keywords}}">
+  <meta name="author" content="{{meta.author}}">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="{{meta.canonicalUrl}}">
+  <link rel="alternate" hreflang="ar" href="https://ammar1993.vercel.app/">
+  <link rel="alternate" hreflang="en" href="https://ammar1993.vercel.app/index-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://ammar1993.vercel.app/">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
+  <!-- Theme color for PWA and browser UI -->
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" id="theme-color-light">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0f19" id="theme-color-dark">
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{meta.ogTitle}}">
+  <meta property="og:description"
+    content="{{meta.ogDescription}}">
+  <meta property="og:url" content="{{meta.ogUrl}}">
+  <meta property="og:image" content="https://ammar1993.vercel.app/images/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ammar1993.vercel.app/images/og-cover.jpg">
+{{{headAssets}}}
+  <!-- Preload LCP image -->
+  <link rel="preload" as="image" href="images/hero4.webp">
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+{{{personJsonLd}}}
+  </script>
+
+  <!-- Portfolio Projects Structured Data (JSON-LD) -->
+  <script id="portfolio-jsonld" type="application/ld+json">{}</script>
+</head>

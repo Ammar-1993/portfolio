@@ -1,7 +1,8 @@
 /* =====================================================
    Engineering Case Study Modal (#case-study-modal)
    ===================================================== */
-.case-modal[hidden]{display:none !important}
+.case-modal[hidden],
+.case-modal [hidden]{display:none !important}
 .case-modal{
   position:fixed;inset:0;z-index:var(--z-case-modal);
   background:rgba(2,6,23,0.75);backdrop-filter:blur(5px);
@@ -216,6 +217,10 @@
 [dir="rtl"] .case-action-btn--primary .case-action-btn__svg{transform:scaleX(-1)}
 
 /* Gallery-Only Mode (Certificates & Projects without Case Study JSON) */
+.case-modal.is-gallery-only .case-modal__summary,
+.case-modal.is-gallery-only .case-modal__tech-wrap,
+.case-modal.is-gallery-only .case-modal__story-grid,
+.case-modal.is-gallery-only .case-modal__highlights,
 .case-modal.is-gallery-only .case-modal__footer{display:none}
 .case-modal.is-gallery-only .case-modal__stage{
   aspect-ratio:auto;min-height:260px;max-height:min(62dvh,560px)

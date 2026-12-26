@@ -734,9 +734,16 @@ document.addEventListener('DOMContentLoaded', () => {
     renderCaseThumbnails();
     updateCaseModalSlide();
 
+    caseDom.summary.textContent = '';
     caseDom.summary.hidden = true;
+    caseDom.techList.textContent = '';
     caseDom.techWrap.hidden = true;
+    caseDom.problemText.textContent = '';
+    caseDom.solutionText.textContent = '';
+    caseDom.problemCard.hidden = true;
+    caseDom.solutionCard.hidden = true;
     caseDom.storyGrid.hidden = true;
+    caseDom.highlightsList.textContent = '';
     caseDom.highlightsWrap.hidden = true;
     caseDom.previewBtn.hidden = true;
     caseDom.repoBtn.hidden = true;

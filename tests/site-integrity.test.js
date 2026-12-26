@@ -297,8 +297,22 @@ test('Unified Modal UX (Option 2): legacy Lightbox removed and Case Study Modal 
   assert.equal(styleCss.includes('--z-lightbox'), false, 'Legacy --z-lightbox tokens must be removed');
 
   const caseModalCss = fs.readFileSync(path.join(ROOT_DIR, 'css/src/13-case-study-modal.css'), 'utf8');
+  assert.ok(
+    caseModalCss.includes('.case-modal [hidden]{display:none !important}'),
+    'Expected .case-modal [hidden] rule so flex/grid sections respect the hidden attribute'
+  );
   assert.ok(caseModalCss.includes('.case-modal.is-expanded'), 'Expected inline expand styles in 13-case-study-modal.css');
-  assert.ok(caseModalCss.includes('.case-modal.is-gallery-only'), 'Expected gallery-only styles in 13-case-study-modal.css');
+  for (const hiddenInGallery of [
+    '.case-modal.is-gallery-only .case-modal__tech-wrap',
+    '.case-modal.is-gallery-only .case-modal__story-grid',
+    '.case-modal.is-gallery-only .case-modal__highlights',
+    '.case-modal.is-gallery-only .case-modal__footer',
+  ]) {
+    assert.ok(
+      caseModalCss.includes(hiddenInGallery),
+      `Expected "${hiddenInGallery}" in 13-case-study-modal.css`
+    );
+  }
 
   const mainJs = fs.readFileSync(path.join(ROOT_DIR, 'js/main.js'), 'utf8');
   assert.equal(mainJs.includes('PortfolioLightbox'), false, 'Legacy PortfolioLightbox must be removed from js/main.js');

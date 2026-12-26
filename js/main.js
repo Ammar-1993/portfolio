@@ -492,311 +492,21 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 })();
 
-// === [module: 05-lightbox-gallery.js] ===
-// ===== Lightbox (Project & Certificate Gallery Mode) =====
-const PortfolioLightbox = (() => {
-  'use strict';
-  const { qs, qsa } = Utils;
-
-  const lightbox = qs('.lightbox');
-  const lightboxImg = lightbox ? qs('.lightbox-img', lightbox) : null;
-  const lightboxClose = lightbox ? qs('.lightbox-close', lightbox) : null;
-  const lightboxText = lightbox ? qs('.caption-text', lightbox) : null;
-  const lightboxCounter = lightbox ? qs('.caption-counter', lightbox) : null;
-  const lightboxCaseBtn = lightbox ? qs('.lightbox-case-btn', lightbox) : null;
-  const prevBtn = lightbox ? qs('.prev-item', lightbox) : null;
-  const nextBtn = lightbox ? qs('.next-item', lightbox) : null;
-  const caseModal = document.getElementById('case-study-modal');
-  const menu = qs('.menu');
-
-  let galleryImages = [];
-  let currentIndex = 0;
-  let lastFocused = null;
-  let lightboxSourceItem = null;
-  let managedA11yEls = [];
-  let caseShortcutHandler = null;
-
-  function setCaseShortcutHandler(handler) {
-    caseShortcutHandler = typeof handler === 'function' ? handler : null;
-  }
-
-  function getProjectImages(item) {
-    const images = [];
-
-    // 1. Main Cover Image (portfolio items)
-    const coverImg = qs('.portfolio-img img', item);
-    if (coverImg) {
-      images.push({
-        src: coverImg.currentSrc || coverImg.getAttribute('src'),
-        alt: coverImg.getAttribute('alt') || ''
-      });
-    }
-
-    // 2. Hidden Gallery Images
-    const hiddenGallery = qs('.project-gallery', item);
-    if (hiddenGallery) {
-      const hiddenImgs = qsa('img', hiddenGallery);
-      hiddenImgs.forEach((img) => {
-        images.push({
-          src: img.getAttribute('data-src'),
-          alt: img.getAttribute('alt') || ''
-        });
-      });
-    }
-
-    return images;
-  }
-
-  function parseCaseStudyData(item) {
-    if (!item) return null;
-    const scriptEl = qs('script.project-case-data', item);
-    if (!scriptEl || !scriptEl.textContent) return null;
-    try {
-      const parsed = JSON.parse(scriptEl.textContent);
-      return parsed && typeof parsed === 'object' ? parsed : null;
-    } catch (_) {
-      return null;
-    }
-  }
-
-  function getUniqueProjectImages(item) {
-    const raw = getProjectImages(item);
-    const seen = new Set();
-    const unique = [];
-    raw.forEach((img) => {
-      if (!img || !img.src || seen.has(img.src)) return;
-      seen.add(img.src);
-      unique.push(img);
-    });
-    return unique;
-  }
-
-  function preloadAround(idx) {
-    if (!galleryImages.length) return;
-    const next = galleryImages[(idx + 1) % galleryImages.length];
-    const prev = galleryImages[(idx - 1 + galleryImages.length) % galleryImages.length];
-    [next, prev].forEach((imgObj) => {
-      if (imgObj && imgObj.src) {
-        const pre = new Image();
-        pre.src = imgObj.src;
-      }
-    });
-  }
-
-  function updateLightbox() {
-    const imgObj = galleryImages[currentIndex];
-    if (!imgObj || !lightboxImg) return;
-
-    const i18n = document.getElementById('i18n-data');
-    const galleryText = i18n ? i18n.dataset.gallery : 'Gallery Image';
-    lightboxImg.src = imgObj.src;
-    lightboxImg.alt = imgObj.alt || galleryText;
-
-    if (lightboxText) lightboxText.textContent = imgObj.alt;
-    if (lightboxCounter) lightboxCounter.textContent = `${currentIndex + 1} / ${galleryImages.length}`;
-
-    if (prevBtn) prevBtn.disabled = currentIndex === 0;
-    if (nextBtn) nextBtn.disabled = currentIndex === galleryImages.length - 1;
-
-    preloadAround(currentIndex);
-  }
-
-  function syncModalBackdropA11y() {
-    const isLightboxOpen = Boolean(lightbox && lightbox.classList.contains('open'));
-    const isCaseOpen = Boolean(caseModal && !caseModal.hidden && caseModal.classList.contains('open'));
-
-    managedA11yEls.forEach((el) => el.removeAttribute('aria-hidden'));
-    managedA11yEls = [];
-
-    if (isLightboxOpen) {
-      Array.from(document.body.children).forEach((el) => {
-        if (el !== lightbox && !el.hasAttribute('aria-hidden')) {
-          el.setAttribute('aria-hidden', 'true');
-          managedA11yEls.push(el);
-        }
-      });
-      document.body.style.overflow = 'hidden';
-      return;
-    }
-
-    if (isCaseOpen) {
-      caseModal.removeAttribute('aria-hidden');
-      Array.from(document.body.children).forEach((el) => {
-        if (el !== caseModal && !el.hasAttribute('aria-hidden')) {
-          el.setAttribute('aria-hidden', 'true');
-          managedA11yEls.push(el);
-        }
-      });
-      document.body.style.overflow = 'hidden';
-      return;
-    }
-
-    const menuOpen = menu && menu.classList.contains('active');
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
-  }
-
-  function openWithImages(images, startIndex = 0, sourceItem = null, showCaseShortcut = false) {
-    if (!lightbox || !Array.isArray(images) || images.length === 0) return;
-    galleryImages = images;
-    currentIndex = Math.max(0, Math.min(startIndex, images.length - 1));
-    lightboxSourceItem = showCaseShortcut ? sourceItem : null;
-
-    if (lightboxCaseBtn) {
-      lightboxCaseBtn.hidden = !(showCaseShortcut && parseCaseStudyData(sourceItem));
-    }
-
-    updateLightbox();
-    lastFocused = document.activeElement;
-    lightbox.classList.add('open');
-    syncModalBackdropA11y();
-    if (lightboxClose) lightboxClose.focus();
-  }
-
-  function openForItem(item) {
-    const images = getUniqueProjectImages(item);
-    if (images.length === 0) return;
-    openWithImages(images, 0, item, true);
-  }
-
-  function close() {
-    if (!lightbox) return;
-    lightbox.classList.remove('open');
-    lightboxSourceItem = null;
-    if (lightboxCaseBtn) lightboxCaseBtn.hidden = true;
-    syncModalBackdropA11y();
-    if (lastFocused && typeof lastFocused.focus === 'function') {
-      lastFocused.focus();
-    }
-  }
-
-  function nextItem() {
-    if (!galleryImages.length || currentIndex >= galleryImages.length - 1) return;
-    currentIndex++;
-    updateLightbox();
-  }
-
-  function prevItem() {
-    if (!galleryImages.length || currentIndex <= 0) return;
-    currentIndex--;
-    updateLightbox();
-  }
-
-  if (lightboxCaseBtn) {
-    lightboxCaseBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const targetItem = lightboxSourceItem;
-      const returnFocusTarget = lastFocused;
-      if (!targetItem) return;
-      lightbox.classList.remove('open');
-      lightboxSourceItem = null;
-      lightboxCaseBtn.hidden = true;
-      if (caseShortcutHandler) {
-        caseShortcutHandler(targetItem, returnFocusTarget);
-      }
-    });
-  }
-
-  // Cert Gallery Lightbox: click on .cert-btn-gallery triggers lightbox
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('.cert-btn-gallery');
-    if (!btn) return;
-    e.preventDefault();
-    const certItem = btn.closest('.cert-item');
-    if (!certItem) return;
-    const hiddenGallery = qs('.project-gallery', certItem);
-    if (!hiddenGallery) return;
-    const imgs = qsa('img', hiddenGallery);
-    const certImages = Array.from(imgs)
-      .map((img) => ({
-        src: img.getAttribute('data-src'),
-        alt: img.getAttribute('alt') || ''
-      }))
-      .filter((o) => o.src);
-    if (!certImages.length) return;
-    openWithImages(certImages, 0, null, false);
-  });
-
-  if (lightbox) {
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox || e.target === lightboxClose) close();
-    });
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        prevItem();
-      });
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        nextItem();
-      });
-    }
-    if (lightboxImg) {
-      lightboxImg.addEventListener('click', (e) => {
-        e.stopPropagation();
-        nextItem();
-      });
-    }
-
-    // keyboard controls + focus trap
-    document.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('open')) return;
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        close();
-        return;
-      }
-      if (e.key === 'ArrowRight') {
-        document.documentElement.dir === 'rtl' ? prevItem() : nextItem();
-      } else if (e.key === 'ArrowLeft') {
-        document.documentElement.dir === 'rtl' ? nextItem() : prevItem();
-      }
-
-      if (e.key === 'Tab') {
-        const focusables = qsa(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
-          lightbox
-        ).filter((el) => !el.hasAttribute('disabled') && !el.hidden);
-        if (!focusables.length) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    });
-  }
-
-  return {
-    getUniqueProjectImages,
-    parseCaseStudyData,
-    syncModalBackdropA11y,
-    openWithImages,
-    openForItem,
-    setCaseShortcutHandler
-  };
-})();
-
 // === [module: 06-case-study-modal.js] ===
-// ===== Engineering Case Study Modal & Portfolio Card Triggers =====
+// ===== Unified Engineering Case Study & Gallery Modal =====
 (() => {
   'use strict';
   const { qs, qsa } = Utils;
 
   const caseModal = document.getElementById('case-study-modal');
-  const lightboxEl = qs('.lightbox');
+  const menu = qs('.menu');
 
   let caseImages = [];
   let caseSlideIndex = 0;
   let caseTriggerEl = null;
   let currentCaseData = null;
+  let managedA11yEls = [];
+  let isExpanded = false;
 
   const caseDom = caseModal
     ? {
@@ -811,6 +521,7 @@ const PortfolioLightbox = (() => {
         nextBtn: document.getElementById('case-modal-next'),
         counter: document.getElementById('case-modal-counter'),
         zoomBtn: document.getElementById('case-modal-zoom'),
+        zoomLabel: document.getElementById('case-modal-zoom-label'),
         caption: document.getElementById('case-modal-caption'),
         thumbs: document.getElementById('case-modal-thumbs'),
         summary: document.getElementById('case-modal-summary'),
@@ -833,13 +544,119 @@ const PortfolioLightbox = (() => {
 
   const isArabicPage = (document.documentElement.lang || '').toLowerCase().startsWith('ar');
 
+  function getProjectImages(item) {
+    const images = [];
+
+    const coverImg = qs('.portfolio-img img', item);
+    if (coverImg) {
+      images.push({
+        src: coverImg.currentSrc || coverImg.getAttribute('src'),
+        alt: coverImg.getAttribute('alt') || ''
+      });
+    }
+
+    const hiddenGallery = qs('.project-gallery', item);
+    if (hiddenGallery) {
+      qsa('img', hiddenGallery).forEach((img) => {
+        images.push({
+          src: img.getAttribute('data-src'),
+          alt: img.getAttribute('alt') || ''
+        });
+      });
+    }
+
+    return images;
+  }
+
+  function getUniqueProjectImages(item) {
+    const raw = getProjectImages(item);
+    const seen = new Set();
+    const unique = [];
+    raw.forEach((img) => {
+      if (!img || !img.src || seen.has(img.src)) return;
+      seen.add(img.src);
+      unique.push(img);
+    });
+    return unique;
+  }
+
+  function parseCaseStudyData(item) {
+    if (!item) return null;
+    const scriptEl = qs('script.project-case-data', item);
+    if (!scriptEl || !scriptEl.textContent) return null;
+    try {
+      const parsed = JSON.parse(scriptEl.textContent);
+      return parsed && typeof parsed === 'object' ? parsed : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function preloadAround(idx) {
+    if (!caseImages.length) return;
+    const next = caseImages[(idx + 1) % caseImages.length];
+    const prev = caseImages[(idx - 1 + caseImages.length) % caseImages.length];
+    [next, prev].forEach((imgObj) => {
+      if (imgObj && imgObj.src) {
+        const pre = new Image();
+        pre.src = imgObj.src;
+      }
+    });
+  }
+
+  function syncModalBackdropA11y() {
+    const isCaseOpen = Boolean(caseModal && !caseModal.hidden && caseModal.classList.contains('open'));
+
+    managedA11yEls.forEach((el) => el.removeAttribute('aria-hidden'));
+    managedA11yEls = [];
+
+    if (isCaseOpen) {
+      caseModal.removeAttribute('aria-hidden');
+      Array.from(document.body.children).forEach((el) => {
+        if (el !== caseModal && !el.hasAttribute('aria-hidden')) {
+          el.setAttribute('aria-hidden', 'true');
+          managedA11yEls.push(el);
+        }
+      });
+      document.body.style.overflow = 'hidden';
+      return;
+    }
+
+    const menuOpen = menu && menu.classList.contains('active');
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+  }
+
+  function setExpanded(expanded) {
+    isExpanded = Boolean(expanded);
+    if (caseModal) {
+      caseModal.classList.toggle('is-expanded', isExpanded);
+    }
+    if (caseDom && caseDom.zoomBtn) {
+      caseDom.zoomBtn.setAttribute('aria-pressed', String(isExpanded));
+      caseDom.zoomBtn.setAttribute(
+        'aria-label',
+        isArabicPage
+          ? (isExpanded ? 'تصغير اللقطة' : 'توسيع اللقطة')
+          : (isExpanded ? 'Exit fullscreen' : 'Expand screenshot')
+      );
+    }
+    if (caseDom && caseDom.zoomLabel) {
+      caseDom.zoomLabel.textContent = isArabicPage
+        ? (isExpanded ? 'تصغير اللقطة' : 'تكبير اللقطة')
+        : (isExpanded ? 'Exit Fullscreen' : 'Fullscreen');
+    }
+  }
+
   function updateCaseModalSlide() {
     if (!caseDom || !caseImages.length) return;
     const imgObj = caseImages[caseSlideIndex];
     if (!imgObj) return;
 
+    const i18n = document.getElementById('i18n-data');
+    const galleryText = i18n ? i18n.dataset.gallery : 'Gallery Image';
+
     caseDom.stageImg.src = imgObj.src;
-    caseDom.stageImg.alt = imgObj.alt || (currentCaseData ? currentCaseData.title : '');
+    caseDom.stageImg.alt = imgObj.alt || (currentCaseData ? currentCaseData.title : '') || galleryText;
     caseDom.caption.textContent = imgObj.alt || '';
     caseDom.caption.hidden = !imgObj.alt;
     caseDom.counter.textContent = `${caseSlideIndex + 1} / ${caseImages.length}`;
@@ -860,6 +677,8 @@ const PortfolioLightbox = (() => {
         }
       });
     }
+
+    preloadAround(caseSlideIndex);
   }
 
   function renderCaseThumbnails() {
@@ -897,14 +716,49 @@ const PortfolioLightbox = (() => {
     caseDom.thumbs.hidden = false;
   }
 
+  function openGalleryModal({ category, title, images, triggerEl }) {
+    if (!caseModal || !caseDom || !Array.isArray(images) || images.length === 0) return;
+
+    setExpanded(false);
+    caseModal.classList.add('is-gallery-only');
+
+    currentCaseData = { title: title || '' };
+    caseTriggerEl = triggerEl || document.activeElement;
+    caseImages = images;
+    caseSlideIndex = 0;
+
+    caseDom.category.textContent = category || (isArabicPage ? 'معرض الصور' : 'Image Gallery');
+    caseDom.title.textContent = title || (isArabicPage ? 'معرض الصور' : 'Image Gallery');
+
+    caseDom.mediaWrap.hidden = false;
+    renderCaseThumbnails();
+    updateCaseModalSlide();
+
+    caseDom.summary.hidden = true;
+    caseDom.techWrap.hidden = true;
+    caseDom.storyGrid.hidden = true;
+    caseDom.highlightsWrap.hidden = true;
+    caseDom.previewBtn.hidden = true;
+    caseDom.repoBtn.hidden = true;
+
+    caseModal.hidden = false;
+    caseModal.classList.add('open');
+    if (caseDom.body) caseDom.body.scrollTop = 0;
+    syncModalBackdropA11y();
+    if (caseDom.closeBtn) caseDom.closeBtn.focus();
+  }
+
   function openCaseStudyModal(item, triggerEl) {
     if (!caseModal || !caseDom || !item) return;
-    const data = PortfolioLightbox.parseCaseStudyData(item);
+    const data = parseCaseStudyData(item);
     if (!data) return;
+
+    setExpanded(false);
+    caseModal.classList.remove('is-gallery-only');
 
     currentCaseData = data;
     caseTriggerEl = triggerEl || document.activeElement;
-    caseImages = PortfolioLightbox.getUniqueProjectImages(item);
+    caseImages = getUniqueProjectImages(item);
     caseSlideIndex = 0;
 
     PortfolioAnalytics.track('case_study_open', {
@@ -1011,26 +865,39 @@ const PortfolioLightbox = (() => {
     caseModal.hidden = false;
     caseModal.classList.add('open');
     if (caseDom.body) caseDom.body.scrollTop = 0;
-    PortfolioLightbox.syncModalBackdropA11y();
+    syncModalBackdropA11y();
     if (caseDom.closeBtn) caseDom.closeBtn.focus();
   }
 
   function closeCaseStudyModal(restoreFocus = true) {
     if (!caseModal || caseModal.hidden) return;
-    caseModal.classList.remove('open');
+    setExpanded(false);
+    caseModal.classList.remove('open', 'is-gallery-only');
     caseModal.hidden = true;
     currentCaseData = null;
-    PortfolioLightbox.syncModalBackdropA11y();
+    syncModalBackdropA11y();
     if (restoreFocus && caseTriggerEl && typeof caseTriggerEl.focus === 'function') {
       caseTriggerEl.focus();
     }
     caseTriggerEl = null;
   }
 
-  // Register shortcut so Lightbox's "Engineering Case Study" button opens this modal
-  PortfolioLightbox.setCaseShortcutHandler((targetItem, returnFocusTarget) => {
-    openCaseStudyModal(targetItem, returnFocusTarget);
-  });
+  function openProjectCard(item, triggerEl) {
+    if (parseCaseStudyData(item)) {
+      openCaseStudyModal(item, triggerEl);
+      return;
+    }
+    const images = getUniqueProjectImages(item);
+    if (images.length > 0) {
+      const heading = qs('h3', item);
+      openGalleryModal({
+        category: isArabicPage ? 'معرض المشروع' : 'Project Gallery',
+        title: heading && heading.textContent ? heading.textContent.trim() : '',
+        images,
+        triggerEl
+      });
+    }
+  }
 
   if (caseModal && caseDom) {
     caseDom.closeBtn.addEventListener('click', () => closeCaseStudyModal(true));
@@ -1052,12 +919,12 @@ const PortfolioLightbox = (() => {
       }
     });
 
-    const zoomCurrentSlide = () => {
+    const toggleExpand = () => {
       if (!caseImages.length) return;
-      PortfolioLightbox.openWithImages(caseImages, caseSlideIndex, null, false);
+      setExpanded(!isExpanded);
     };
-    caseDom.zoomBtn.addEventListener('click', zoomCurrentSlide);
-    caseDom.stageImg.addEventListener('click', zoomCurrentSlide);
+    caseDom.zoomBtn.addEventListener('click', toggleExpand);
+    caseDom.stageImg.addEventListener('click', toggleExpand);
 
     caseDom.inquireBtn.addEventListener('click', () => {
       const projTitle = currentCaseData ? currentCaseData.title : '';
@@ -1089,10 +956,13 @@ const PortfolioLightbox = (() => {
 
     document.addEventListener('keydown', (e) => {
       if (caseModal.hidden || !caseModal.classList.contains('open')) return;
-      if (lightboxEl && lightboxEl.classList.contains('open')) return;
 
       if (e.key === 'Escape') {
         e.preventDefault();
+        if (isExpanded) {
+          setExpanded(false);
+          return;
+        }
         closeCaseStudyModal(true);
         return;
       }
@@ -1142,9 +1012,8 @@ const PortfolioLightbox = (() => {
       }
 
       if (e.target.closest && e.target.closest('a.project-preview, a.project-repo')) return;
-      if (!qs('.portfolio-img img', item)) return;
 
-      PortfolioLightbox.openForItem(item);
+      openProjectCard(item, qs('.portfolio-item-inner', item) || item);
     });
 
     portfolioContainer.addEventListener('keydown', (e) => {
@@ -1154,11 +1023,36 @@ const PortfolioLightbox = (() => {
       if (e.target.closest && e.target.closest('a.project-preview, a.project-repo, button.project-case-btn')) return;
 
       e.preventDefault();
-      if (!qs('.portfolio-img img', item)) return;
-
-      PortfolioLightbox.openForItem(item);
+      openProjectCard(item, qs('.portfolio-item-inner', item) || item);
     });
   }
+
+  // Event Delegation for Certificate Galleries (.cert-btn-gallery)
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.cert-btn-gallery');
+    if (!btn) return;
+    e.preventDefault();
+    const certItem = btn.closest('.cert-item');
+    if (!certItem) return;
+    const hiddenGallery = qs('.project-gallery', certItem);
+    if (!hiddenGallery) return;
+    const certImages = qsa('img', hiddenGallery)
+      .map((img) => ({
+        src: img.getAttribute('data-src'),
+        alt: img.getAttribute('alt') || ''
+      }))
+      .filter((o) => o.src);
+    if (!certImages.length) return;
+
+    const titleEl = qs('.cert-info h3', certItem);
+    const orgEl = qs('.cert-org', certItem);
+    openGalleryModal({
+      category: (orgEl && orgEl.textContent.trim()) || (isArabicPage ? 'معرض الشهادات' : 'Certificates Gallery'),
+      title: (titleEl && titleEl.textContent.trim()) || (isArabicPage ? 'الشهادات' : 'Certificates'),
+      images: certImages,
+      triggerEl: btn
+    });
+  });
 
   // Add tabindex to items for keyboard accessibility (done once)
   qsa('.portfolio-item').forEach((item) => {

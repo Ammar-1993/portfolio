@@ -1,6 +1,6 @@
 /* =====================================================
    CSS — Theme v4 (Light/Dark + Accessibility polish)
-   - متوافق مع هيكلة المشروع الحالية (HTML/JS/Lightbox/filters)
+   - متوافق مع هيكلة المشروع الحالية (HTML/JS/Case Study Modal/filters)
    - يدعم التبديل اليدوي: <html data-theme="light|dark">
    - وإلا يتبع تفضيل النظام (prefers-color-scheme)
    ===================================================== */
@@ -37,8 +37,6 @@ body{font-family:var(--font-primary);}
   --z-menu-mobile: 1000;
   --z-menu-btn: 1001;
   --z-case-modal: 1950;
-  --z-lightbox: 2000;
-  --z-lightbox-controls: 2010;
 
   /* Typography Scale (Fluid Responsive) */
   --text-xs: 12px;

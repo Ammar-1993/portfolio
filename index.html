@@ -1340,33 +1340,6 @@
   </a>
   <!--===== Floating WhatsApp CTA End =====-->
 
-  <!--===== Lightbox Start =====-->
-  <div class="lightbox" role="dialog" aria-modal="true" aria-label="عارض الصور">
-    <div class="lightbox-content">
-      <button class="lightbox-close" aria-label="إغلاق">&times;</button>
-      <!-- صورة ابتدائية صحيحة الامتداد (.png) لتفادي 404 -->
-      <img src="images/portfolio/portfolio-2.webp" class="lightbox-img" alt="صورة من المعرض" loading="lazy">
-      <div class="lightbox-caption">
-        <div class="caption-text" aria-live="polite"></div>
-        <div class="lightbox-meta">
-          <button type="button" class="lightbox-case-btn" hidden>دراسة الحالة الهندسية</button>
-          <div class="caption-counter"></div>
-        </div>
-      </div>
-    </div>
-    <div class="lightbox-controls">
-      <button class="prev-item" aria-label="السابق"><svg class="ico" aria-hidden="true">
-          <use href="images/icons.svg#chevron-left" />
-        </svg>
-      </button>
-      <button class="next-item" aria-label="التالي"><svg class="ico" aria-hidden="true">
-          <use href="images/icons.svg#chevron-right" />
-        </svg>
-      </button>
-    </div>
-  </div>
-  <!--===== Lightbox End =====-->
-
   <!--===== Case Study Modal Start =====-->
   <div class="case-modal" id="case-study-modal" role="dialog" aria-modal="true" aria-labelledby="case-modal-title"
     hidden>
@@ -1399,12 +1372,12 @@
             </button>
             <div class="case-modal__stage-bar">
               <span id="case-modal-counter" class="case-modal__counter"></span>
-              <button type="button" id="case-modal-zoom" class="case-modal__zoom"
-                aria-label="تكبير اللقطة في عارض الصور">
+              <button type="button" id="case-modal-zoom" class="case-modal__zoom" aria-pressed="false"
+                aria-label="توسيع اللقطة">
                 <svg class="ico" aria-hidden="true">
                   <use href="images/icons.svg#search" />
                 </svg>
-                <span>تكبير اللقطة</span>
+                <span id="case-modal-zoom-label">تكبير اللقطة</span>
               </button>
             </div>
           </div>

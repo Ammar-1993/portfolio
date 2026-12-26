@@ -6,7 +6,7 @@
 /* === [module: 00-tokens-themes.css] === */
 /* =====================================================
    CSS — Theme v4 (Light/Dark + Accessibility polish)
-   - متوافق مع هيكلة المشروع الحالية (HTML/JS/Lightbox/filters)
+   - متوافق مع هيكلة المشروع الحالية (HTML/JS/Case Study Modal/filters)
    - يدعم التبديل اليدوي: <html data-theme="light|dark">
    - وإلا يتبع تفضيل النظام (prefers-color-scheme)
    ===================================================== */
@@ -43,8 +43,6 @@ body{font-family:var(--font-primary);}
   --z-menu-mobile: 1000;
   --z-menu-btn: 1001;
   --z-case-modal: 1950;
-  --z-lightbox: 2000;
-  --z-lightbox-controls: 2010;
 
   /* Typography Scale (Fluid Responsive) */
   --text-xs: 12px;
@@ -799,93 +797,6 @@ footer.footer .row{margin-left:0;margin-right:0;width:100%}
 footer .copyright-text{padding:6px 8px;font-size:16px;font-weight:400;line-height:1.6;margin:0;color:var(--muted);text-align:center;text-wrap:balance}
 @media (max-width:767px){
   [dir="ltr"] footer .copyright-text{font-size:clamp(12.5px,3.4vw,14.5px);padding:6px 6px}
-}
-
-/* === [module: 07-lightbox.css] === */
-/* Lightbox */
-.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;z-index:var(--z-lightbox);justify-content:center;align-items:center;cursor:zoom-out;padding:30px}
-.lightbox.open{display:flex}
-.lightbox .lightbox-content{position:relative}
-.lightbox .lightbox-content img{max-width:100%;max-height:70vh;border-radius:12px;display:block;padding:24px 0 18px;object-fit:contain}
-.lightbox .lightbox-content .lightbox-close{
-  position:absolute; top:-50px; inset-inline-end:0;
-  height:44px; width:44px; border-radius:50%; border:none;
-  background:rgba(255,255,255,0.2); color:#fff;
-  font-size:28px; line-height:44px; text-align:center;
-  display:flex; align-items:center; justify-content:center;
-  transition:all .3s ease; cursor:pointer; z-index:2200;
-}
-.lightbox .lightbox-content .lightbox-close:hover{background:var(--main-color);transform:rotate(90deg)}
-
-.lightbox .lightbox-controls .next-item,
-.lightbox .lightbox-controls .prev-item{
-  position:absolute; top:50%; transform:translateY(-50%);
-  height:50px; width:50px; background:#fff; border-radius:50%; border:none;
-  display:flex; align-items:center; justify-content:center;
-  cursor:pointer; z-index:var(--z-lightbox-controls);
-  box-shadow:0 0 15px rgba(0,0,0,0.3); transition:all .3s ease
-}
-.lightbox .lightbox-controls .prev-item{inset-inline-start:25px}
-.lightbox .lightbox-controls .next-item{inset-inline-end:25px}
-
-.lightbox .lightbox-controls .next-item:hover,
-.lightbox .lightbox-controls .prev-item:hover{
-  background:var(--main-color); transform:translateY(-50%) scale(1.1)
-}
-.lightbox .lightbox-controls .next-item:disabled,
-.lightbox .lightbox-controls .prev-item:disabled{
-  opacity: 0.3; cursor: not-allowed; transform: translateY(-50%);
-}
-.lightbox .lightbox-controls .next-item:disabled:hover,
-.lightbox .lightbox-controls .prev-item:disabled:hover{
-  background: #fff; transform: translateY(-50%) scale(1);
-}
-.lightbox .lightbox-controls .next-item .ico,
-.lightbox .lightbox-controls .prev-item .ico{
-  width:24px; height:24px; color:#0f172a; transition:color .3s ease
-}
-.lightbox .lightbox-controls .next-item:hover .ico,
-.lightbox .lightbox-controls .prev-item:hover .ico{color:#fff}
-
-[dir="rtl"] .lightbox .lightbox-controls .prev-item svg,
-[dir="rtl"] .lightbox .lightbox-controls .next-item svg{transform:scaleX(-1)}
-
-.lightbox .lightbox-caption{
-  display: none;
-}
-.lightbox .caption-text, .lightbox .caption-counter{
-  font-weight:600; font-size:1rem; color:#fff;
-  text-shadow: none;
-}
-
-@media (max-width:991px){
-  .lightbox{padding:24px}
-  .lightbox .lightbox-controls .next-item,
-  .lightbox .lightbox-controls .prev-item{width:46px;height:46px}
-  .lightbox .lightbox-controls .prev-item{inset-inline-start:14px}
-  .lightbox .lightbox-controls .next-item{inset-inline-end:14px}
-}
-
-@media (max-width:767px){
-  .lightbox{padding:16px}
-  .lightbox .lightbox-content img{max-height:66dvh;padding:12px 0}
-  .lightbox .lightbox-content .lightbox-close{top:-46px;inset-inline-end:0;width:42px;height:42px;font-size:26px;line-height:42px}
-  .lightbox .lightbox-controls .next-item,
-  .lightbox .lightbox-controls .prev-item{
-    top:auto;
-    bottom:max(22px,calc(env(safe-area-inset-bottom) + 14px));
-    transform:none;
-    width:46px;
-    height:46px;
-  }
-  .lightbox .lightbox-controls .prev-item{inset-inline-start:calc(50% - 58px)}
-  .lightbox .lightbox-controls .next-item{inset-inline-end:calc(50% - 58px)}
-  .lightbox .lightbox-controls .next-item:hover,
-  .lightbox .lightbox-controls .prev-item:hover{transform:scale(1.06)}
-  .lightbox .lightbox-controls .next-item:disabled,
-  .lightbox .lightbox-controls .prev-item:disabled,
-  .lightbox .lightbox-controls .next-item:disabled:hover,
-  .lightbox .lightbox-controls .prev-item:disabled:hover{transform:none}
 }
 
 /* === [module: 08-utilities-responsive.css] === */
@@ -3157,10 +3068,42 @@ body {
 .case-action-btn--primary .case-action-btn__svg{fill:none}
 [dir="rtl"] .case-action-btn--primary .case-action-btn__svg{transform:scaleX(-1)}
 
+/* Gallery-Only Mode (Certificates & Projects without Case Study JSON) */
+.case-modal.is-gallery-only .case-modal__footer{display:none}
+.case-modal.is-gallery-only .case-modal__stage{
+  aspect-ratio:auto;min-height:260px;max-height:min(62dvh,560px)
+}
+
+/* Inline Expand View (Replaces Legacy Separate Lightbox) */
+.case-modal.is-expanded{padding:clamp(8px,1.5vw,16px)}
+.case-modal.is-expanded .case-modal__dialog{
+  max-width:min(1280px,calc(100vw - 24px));
+  height:calc(100dvh - 24px);
+  max-height:calc(100dvh - 24px)
+}
+.case-modal.is-expanded .case-modal__body{
+  overflow:hidden;padding:clamp(12px,2vw,20px)
+}
+.case-modal.is-expanded .case-modal__media{flex:1;min-height:0}
+.case-modal.is-expanded .case-modal__stage{
+  flex:1;min-height:0;aspect-ratio:auto;max-height:none
+}
+.case-modal.is-expanded .case-modal__img{cursor:zoom-out}
+.case-modal.is-expanded .case-modal__summary,
+.case-modal.is-expanded .case-modal__tech-wrap,
+.case-modal.is-expanded .case-modal__story-grid,
+.case-modal.is-expanded .case-modal__highlights,
+.case-modal.is-expanded .case-modal__footer{display:none}
+
 @media (max-width:767px){
   .case-modal{padding:0;align-items:flex-end}
   .case-modal__dialog{
     max-height:92dvh;border-bottom-left-radius:0;border-bottom-right-radius:0
+  }
+  .case-modal.is-gallery-only .case-modal__stage{min-height:220px;max-height:56dvh}
+  .case-modal.is-expanded{padding:0;align-items:stretch}
+  .case-modal.is-expanded .case-modal__dialog{
+    max-width:100%;height:100dvh;max-height:100dvh;border-radius:0
   }
   .case-modal__story-grid,
   .case-highlights-list{grid-template-columns:minmax(0,1fr)}

@@ -45,7 +45,7 @@ A modern, ultra-fast bilingual (**Arabic RTL** & **English LTR**) personal portf
 - **Bilingual Dual-Entry Architecture:** Native Arabic (`lang="ar" dir="rtl"`) on [`index.html`](index.html) and English (`lang="en" dir="ltr"`) on [`index-en.html`](index-en.html), paired with stateful `#lang-toggle` navigation that preserves query/hash state.
 - **Fluid Responsive Design:** Built with `clamp()` typography/spacing scales, `aspect-ratio: var(--tile-ratio)` cards, a precision radial SDLC orbit diagram, a compact mobile navigation drawer, and **zero inline `style="..."` attributes** in public pages.
 - **Adaptive Light & Dark Theme:** Instant theme switching with `prefers-color-scheme` fallback, `localStorage` persistence, and real-time cross-tab synchronization (`storage` event).
-- **Filterable Portfolio & Accessible Lightboxes:** Category filtering (`All`, `Web Projects`, `Mobile Projects`) powered by [`data/portfolio.json`](data/portfolio.json), synced static/hydrated rendering, and keyboard-trapped Lightboxes for both project screenshots and certificate galleries.
+- **Filterable Portfolio & Unified Case Study Modal:** Category filtering (`All`, `Web Projects`, `Mobile Projects`) powered by [`data/portfolio.json`](data/portfolio.json), synced static/hydrated rendering, and a single keyboard-trapped modal (`#case-study-modal`) handling engineering case studies, certificate galleries, and inline fullscreen expand zoom.
 - **Serverless Contact API + Resend:** [`api/contact.js`](api/contact.js) delivers formatted HTML/plain-text emails with `reply_to`, inline per-field validation below every input, silent honeypot & timing traps, HTML escaping, and per-IP `429` rate limiting.
 - **Git-Backed Headless CMS:** Authenticated CRUD + project reordering + Dry Run preview + JSON backups via [`admin.html`](admin.html), [`api/auth.js`](api/auth.js), [`api/upload-image.js`](api/upload-image.js), and [`api/projects.js`](api/projects.js) with single-commit atomicity through GitHub Git Data API.
 - **Shared Static Builder, Modular CSS/JS Bundlers & CI Test Gate:** [`lib/portfolio-builder.js`](lib/portfolio-builder.js), [`lib/certificates-builder.js`](lib/certificates-builder.js), [`lib/css-minifier.js`](lib/css-minifier.js), and [`lib/js-bundler.js`](lib/js-bundler.js) power [`build.js`](build.js) to bundle modular [`css/src/`](css/src/) -> [`css/style.css`](css/style.css) -> [`css/style.min.css`](css/style.min.css) and [`js/src/`](js/src/) -> [`js/main.js`](js/main.js), sync both HTML entry points, and auto-bump [`sw.js`](sw.js) locally — backed by a zero-dependency `node:test` suite ([`tests/run-tests.js`](tests/run-tests.js)) enforced on every push/PR via [`.github/workflows/verify-build.yml`](.github/workflows/verify-build.yml).
@@ -90,7 +90,7 @@ flowchart TD
         EN["index-en.html - English LTR"]
         CSS["css/style.min.css - Fluid Layout & Themes"]
         RENDER["js/portfolio-render.js - Safe DOM Hydration"]
-        MAIN["js/main.js - Nav, Theme, Lightbox, Contact AJAX"]
+        MAIN["js/main.js - Nav, Theme, Case Study Modal, Contact AJAX"]
         CLI -->|Pre-renders cards| AR
         CLI -->|Pre-renders cards| EN
         ASSETS --> AR
@@ -163,7 +163,7 @@ portfolio/
 │   ├── fonts/cairo/            # Self-hosted Cairo WOFF2 font weights
 │   └── icons/                  # Favicons & maskable PWA icons (32, 180, 192, 512)
 ├── css/
-│   ├── src/                    # 15 cascade-ordered modular CSS source files (tokens, layout, sections, modals)
+│   ├── src/                    # 14 cascade-ordered modular CSS source files (tokens, layout, sections, modal)
 │   ├── style.css               # Auto-generated bundled stylesheet (do not edit directly)
 │   ├── style.min.css           # Production minified stylesheet
 │   └── admin.css               # Admin console styles (Light/Dark RTL)
@@ -177,7 +177,7 @@ portfolio/
 ├── js/
 │   ├── admin/                  # Modular Admin CMS subsystems (core, projects, certificates, cv)
 │   ├── admin.js                # Thin Admin CMS entry orchestrator (auth, theme, tabs)
-│   ├── src/                    # 9 modular frontend JS source files (utils, analytics, theme, nav, modals, form, PWA)
+│   ├── src/                    # 8 modular frontend JS source files (utils, analytics, theme, nav, modal, form, PWA)
 │   ├── main.js                 # Auto-generated bundled frontend script (do not edit directly)
 │   ├── portfolio-render.js     # Client-side escaped portfolio hydration fallback
 │   └── theme-init.js           # Synchronous zero-FOUC theme initializer for admin.html
@@ -323,7 +323,7 @@ Verified on live production (**Nov 28, 2026**) via **Google PageSpeed Insights**
 | ![Home — Dark English](docs/screenshots/portfolio_home_dark_english.webp) |        ![About Section](docs/screenshots/portfolio_about.webp)         |
 |                           **Services Overview**                           |                        **Technologies & Stack**                        |
 |      ![Services Overview](docs/screenshots/portfolio_services.webp)       | ![Technologies & Skills](docs/screenshots/portfolio_technologies.webp) |
-|                     **Portfolio Gallery & Lightbox**                      |                    **Certificates & Achievements**                     |
+|                     **Portfolio Gallery & Case Study Modal**              |                    **Certificates & Achievements**                     |
 |       ![Portfolio Gallery](docs/screenshots/portfolio_gallery.webp)       | ![Certificates Section](docs/screenshots/portfolio_certificates.webp)  |
 
 ### Contact Section & Direct Channels

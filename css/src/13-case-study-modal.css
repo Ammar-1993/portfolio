@@ -215,10 +215,42 @@
 .case-action-btn--primary .case-action-btn__svg{fill:none}
 [dir="rtl"] .case-action-btn--primary .case-action-btn__svg{transform:scaleX(-1)}
 
+/* Gallery-Only Mode (Certificates & Projects without Case Study JSON) */
+.case-modal.is-gallery-only .case-modal__footer{display:none}
+.case-modal.is-gallery-only .case-modal__stage{
+  aspect-ratio:auto;min-height:260px;max-height:min(62dvh,560px)
+}
+
+/* Inline Expand View (Replaces Legacy Separate Lightbox) */
+.case-modal.is-expanded{padding:clamp(8px,1.5vw,16px)}
+.case-modal.is-expanded .case-modal__dialog{
+  max-width:min(1280px,calc(100vw - 24px));
+  height:calc(100dvh - 24px);
+  max-height:calc(100dvh - 24px)
+}
+.case-modal.is-expanded .case-modal__body{
+  overflow:hidden;padding:clamp(12px,2vw,20px)
+}
+.case-modal.is-expanded .case-modal__media{flex:1;min-height:0}
+.case-modal.is-expanded .case-modal__stage{
+  flex:1;min-height:0;aspect-ratio:auto;max-height:none
+}
+.case-modal.is-expanded .case-modal__img{cursor:zoom-out}
+.case-modal.is-expanded .case-modal__summary,
+.case-modal.is-expanded .case-modal__tech-wrap,
+.case-modal.is-expanded .case-modal__story-grid,
+.case-modal.is-expanded .case-modal__highlights,
+.case-modal.is-expanded .case-modal__footer{display:none}
+
 @media (max-width:767px){
   .case-modal{padding:0;align-items:flex-end}
   .case-modal__dialog{
     max-height:92dvh;border-bottom-left-radius:0;border-bottom-right-radius:0
+  }
+  .case-modal.is-gallery-only .case-modal__stage{min-height:220px;max-height:56dvh}
+  .case-modal.is-expanded{padding:0;align-items:stretch}
+  .case-modal.is-expanded .case-modal__dialog{
+    max-width:100%;height:100dvh;max-height:100dvh;border-radius:0
   }
   .case-modal__story-grid,
   .case-highlights-list{grid-template-columns:minmax(0,1fr)}

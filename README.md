@@ -188,7 +188,13 @@ portfolio/
 │   └── portfolio-builder.js    # Shared portfolio HTML/JSON-LD generator, validator & SW bumper
 ├── scripts/                    # Python Pillow image optimization & asset helpers
 ├── tests/
-│   └── run-tests.js            # Zero-dependency node:test suite (builders, Serverless APIs & CSP/DOM integrity)
+│   ├── helpers.js              # Shared mock req/res, env, fetch & GitHub Git Data API fixtures
+│   ├── build-and-syntax.test.js # Syntax checks, CSS/JS bundlers & HTML/JSON-LD builders
+│   ├── api-auth-contact.test.js # Serverless /api/auth, /api/contact & /api/upload-image tests
+│   ├── api-cms.test.js         # Serverless /api/projects, /api/certificates & /api/cv CRUD tests
+│   ├── security-analytics.test.js # Hobby budget, CSP/HSTS/429 hardening & Vercel Analytics VM tests
+│   ├── site-integrity.test.js  # DOM/CSP/JSON-LD integrity, assets, SEO, section order & UI CTAs
+│   └── run-tests.js            # Lightweight runner loading all tests/*.test.js suites
 ├── .github/workflows/
 │   └── verify-build.yml        # CI pipeline running tests + verifying HTML & style.min.css sync
 ├── admin.html                  # Headless Portfolio Admin Console (noindex, nofollow)
@@ -239,12 +245,12 @@ Whenever files under [`css/src/`](css/src/), [`js/src/`](js/src/), [`data/portfo
 # 1. Bundle css/src/*.css -> css/style.css -> css/style.min.css, js/src/*.js -> js/main.js, sync HTML, and auto-bump sw.js
 node build.js
 
-# 2. Run the zero-dependency unit, Serverless API & static integrity test suite
+# 2. Run the zero-dependency modular test suite (or run one file: node --test tests/<suite>.test.js)
 node tests/run-tests.js
 ```
 
 - [`build.js`](build.js) deterministically bundles [`css/src/`](css/src/) into [`css/style.css`](css/style.css) and minifies it into [`css/style.min.css`](css/style.min.css) via [`lib/css-minifier.js`](lib/css-minifier.js), bundles [`js/src/`](js/src/) into [`js/main.js`](js/main.js) via [`lib/js-bundler.js`](lib/js-bundler.js), regenerates `#portfolio-grid`, `CreativeWork` JSON-LD, and `#certifications` inside [`index.html`](index.html) and [`index-en.html`](index-en.html), and automatically increments `VERSION` in [`sw.js`](sw.js) during local builds whenever served public assets change.
-- [`tests/run-tests.js`](tests/run-tests.js) uses Node.js 20's built-in `node:test` runner to verify JS syntax across all modules, CSS/JS module bundling & minification edge cases, HTML/JSON-LD builders, mocked Serverless endpoints (`/api/auth`, `/api/contact`, `/api/upload-image`, `/api/projects`, `/api/certificates`, `/api/cv`), strict zero-inline-style CSP compliance, asset existence, and Vercel Hobby's 12-function ceiling.
+- [`tests/run-tests.js`](tests/run-tests.js) loads all 5 focused `tests/*.test.js` suites (sharing fixtures from [`tests/helpers.js`](tests/helpers.js)) on Node.js 20's built-in `node:test` runner to verify JS syntax, CSS/JS bundling, HTML/JSON-LD builders, mocked Serverless endpoints (`/api/auth`, `/api/contact`, `/api/upload-image`, `/api/projects`, `/api/certificates`, `/api/cv`), strict zero-inline-style CSP compliance, asset existence, and Vercel Hobby's 12-function ceiling. Each suite can also be run standalone via `node --test tests/<suite>.test.js`.
 - [`.github/workflows/verify-build.yml`](.github/workflows/verify-build.yml) runs `node tests/run-tests.js` and `CI=true node build.js` on every push and pull request targeting `main`, failing CI immediately if any test breaks or if `index.html`, `index-en.html`, `css/style.css`, `css/style.min.css`, or `js/main.js` are out of sync.
 
 ### Image Optimization Scripts (Optional)

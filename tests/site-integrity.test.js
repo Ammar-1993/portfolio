@@ -280,3 +280,32 @@ test('Floating WhatsApp CTA (.wa-fab) and hero portfolio button (.hero-cta-btn) 
     assert.ok(styleCss.includes(kf), `Expected @keyframes ${kf} in css/style.css`);
   }
 });
+
+test('Unified Modal UX (Option 2): legacy Lightbox removed and Case Study Modal handles projects, certs & expand zoom', () => {
+  assert.equal(fs.existsSync(path.join(ROOT_DIR, 'css/src/07-lightbox.css')), false);
+  assert.equal(fs.existsSync(path.join(ROOT_DIR, 'js/src/05-lightbox-gallery.js')), false);
+
+  for (const page of ['index.html', 'index-en.html']) {
+    const html = fs.readFileSync(path.join(ROOT_DIR, page), 'utf8');
+    assert.equal(html.includes('class="lightbox"'), false, `Legacy Lightbox markup found in ${page}`);
+    assert.equal(html.includes('lightbox-case-btn'), false, `Leftover lightbox-case-btn found in ${page}`);
+    assert.ok(html.includes('id="case-modal-zoom-label"'), `Expected #case-modal-zoom-label in ${page}`);
+  }
+
+  const styleCss = fs.readFileSync(path.join(ROOT_DIR, 'css/style.css'), 'utf8');
+  assert.equal(styleCss.includes('.lightbox{'), false, 'Legacy .lightbox CSS must be removed');
+  assert.equal(styleCss.includes('--z-lightbox'), false, 'Legacy --z-lightbox tokens must be removed');
+
+  const caseModalCss = fs.readFileSync(path.join(ROOT_DIR, 'css/src/13-case-study-modal.css'), 'utf8');
+  assert.ok(caseModalCss.includes('.case-modal.is-expanded'), 'Expected inline expand styles in 13-case-study-modal.css');
+  assert.ok(caseModalCss.includes('.case-modal.is-gallery-only'), 'Expected gallery-only styles in 13-case-study-modal.css');
+
+  const mainJs = fs.readFileSync(path.join(ROOT_DIR, 'js/main.js'), 'utf8');
+  assert.equal(mainJs.includes('PortfolioLightbox'), false, 'Legacy PortfolioLightbox must be removed from js/main.js');
+  assert.equal(mainJs.includes("qs('.lightbox')"), false, 'Legacy .lightbox query must be removed from js/main.js');
+
+  const caseModalSrc = fs.readFileSync(path.join(ROOT_DIR, 'js/src/06-case-study-modal.js'), 'utf8');
+  for (const marker of ['openProjectCard', 'openGalleryModal', 'setExpanded', '.cert-btn-gallery', 'is-expanded']) {
+    assert.ok(caseModalSrc.includes(marker), `Expected "${marker}" in js/src/06-case-study-modal.js`);
+  }
+});

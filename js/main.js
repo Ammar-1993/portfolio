@@ -1,17 +1,27 @@
+// ============================================================================
+// AUTO-GENERATED FILE — DO NOT EDIT DIRECTLY
+// Source modules: js/src/*.js (run "node build.js" to regenerate)
+// ============================================================================
+
+// === [module: 00-utils.js] ===
 // =====================================================
-// main.js — v4 (Theme + Nav + Filters + Lightbox A11y)
+// Shared DOM & Layout Utilities (js/src/00-utils.js)
 // =====================================================
 
-// ===== Shared Utilities =====
 const Utils = {
   qs: (sel, scope = document) => scope.querySelector(sel),
   qsa: (sel, scope = document) => Array.from(scope.querySelectorAll(sel)),
   on: (target, type, callback, options) => {
     if (!target) return;
     target.addEventListener(type, callback, options);
+  },
+  getHeaderOffset: () => {
+    const nav = document.querySelector('.navbar');
+    return nav ? nav.getBoundingClientRect().height : 60;
   }
 };
 
+// === [module: 01-analytics.js] ===
 // ===== Cookie-Free Vercel Web Analytics (Zero Render-Blocking) =====
 const PortfolioAnalytics = (() => {
   'use strict';
@@ -158,6 +168,7 @@ const PortfolioAnalytics = (() => {
 })();
 window.PortfolioAnalytics = PortfolioAnalytics;
 
+// === [module: 02-theme-lang.js] ===
 // ===== Theme (light/dark) =====
 (function () {
   'use strict';
@@ -253,18 +264,19 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
+// === [module: 03-navigation.js] ===
+// ===== Sticky Navbar, Active Section Scrollspy & Mobile Menu =====
 (() => {
   'use strict';
-  // ===== Helpers (Using Shared Utils) =====
-  const { qs, qsa, on } = Utils;
+  const { qs, qsa } = Utils;
 
   // ===== Navbar sticky + active link on scroll =====
   const navbar = qs('.navbar');
   const linksContainer = qs('.links');
   const sections = qsa('section[id]');
-  let HEADER_OFFSET = navbar ? navbar.offsetHeight : 60;
+  let HEADER_OFFSET = Utils.getHeaderOffset();
   function recalcHeaderOffset() {
-    HEADER_OFFSET = navbar ? navbar.getBoundingClientRect().height : 60;
+    HEADER_OFFSET = Utils.getHeaderOffset();
   }
 
   const setSticky = () => {
@@ -330,7 +342,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // smooth internal anchors (respects reduced-motion)
   function bindSmartAnchors() {
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.body.addEventListener('click', function(e) {
+    document.body.addEventListener('click', function (e) {
       const a = e.target.closest('a[href^="#"]:not([href="#"])');
       if (!a) return;
       const hash = a.getAttribute('href');
@@ -426,11 +438,19 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!menu.classList.contains('active')) return;
       if (!menu.contains(e.target) && !menuBtn.contains(e.target)) closeMenu();
     });
-    // Close on Escape
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+    // Close on Escape (only when menu is open)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.classList.contains('active')) closeMenu();
+    });
   }
+})();
 
-  // ===== Portfolio filter =====
+// === [module: 04-portfolio-filter.js] ===
+// ===== Portfolio Category Filter =====
+(() => {
+  'use strict';
+  const { qs, qsa } = Utils;
+
   const filterContainer = qs('.portfolio-filter');
   let portfolioItems = qsa('.portfolio-item');
 
@@ -470,8 +490,14 @@ document.addEventListener('DOMContentLoaded', () => {
       updateVisibleItems(btn.getAttribute('data-filter'));
     });
   }
+})();
 
-  // ===== Lightbox (Project Gallery Mode) =====
+// === [module: 05-lightbox-gallery.js] ===
+// ===== Lightbox (Project & Certificate Gallery Mode) =====
+const PortfolioLightbox = (() => {
+  'use strict';
+  const { qs, qsa } = Utils;
+
   const lightbox = qs('.lightbox');
   const lightboxImg = lightbox ? qs('.lightbox-img', lightbox) : null;
   const lightboxClose = lightbox ? qs('.lightbox-close', lightbox) : null;
@@ -480,19 +506,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightboxCaseBtn = lightbox ? qs('.lightbox-case-btn', lightbox) : null;
   const prevBtn = lightbox ? qs('.prev-item', lightbox) : null;
   const nextBtn = lightbox ? qs('.next-item', lightbox) : null;
-
   const caseModal = document.getElementById('case-study-modal');
+  const menu = qs('.menu');
 
-  let galleryImages = []; // Stores {src, alt} for the current project
+  let galleryImages = [];
   let currentIndex = 0;
   let lastFocused = null;
   let lightboxSourceItem = null;
   let managedA11yEls = [];
+  let caseShortcutHandler = null;
 
-  // Helper to extract images from a project item
+  function setCaseShortcutHandler(handler) {
+    caseShortcutHandler = typeof handler === 'function' ? handler : null;
+  }
+
   function getProjectImages(item) {
     const images = [];
-    
+
     // 1. Main Cover Image (portfolio items)
     const coverImg = qs('.portfolio-img img', item);
     if (coverImg) {
@@ -506,43 +536,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const hiddenGallery = qs('.project-gallery', item);
     if (hiddenGallery) {
       const hiddenImgs = qsa('img', hiddenGallery);
-      hiddenImgs.forEach(img => {
+      hiddenImgs.forEach((img) => {
         images.push({
-          src: img.getAttribute('data-src'), // Use getAttribute for lazy-loaded/hidden images
+          src: img.getAttribute('data-src'),
           alt: img.getAttribute('alt') || ''
         });
       });
     }
 
     return images;
-  }
-
-  function preloadAround(idx) {
-    if (!galleryImages.length) return;
-    const next = galleryImages[(idx + 1) % galleryImages.length];
-    const prev = galleryImages[(idx - 1 + galleryImages.length) % galleryImages.length];
-    [next, prev].forEach((imgObj) => {
-      if (imgObj && imgObj.src) { const pre = new Image(); pre.src = imgObj.src; }
-    });
-  }
-
-  function updateLightbox() {
-    const imgObj = galleryImages[currentIndex];
-    if (!imgObj || !lightboxImg) return;
-    
-    const i18n = document.getElementById('i18n-data');
-    const galleryText = i18n ? i18n.dataset.gallery : 'Gallery Image';
-    lightboxImg.src = imgObj.src;
-    lightboxImg.alt = imgObj.alt || galleryText;
-    
-    if (lightboxText) lightboxText.textContent = imgObj.alt;
-    if (lightboxCounter) lightboxCounter.textContent = `${currentIndex + 1} / ${galleryImages.length}`;
-    
-    // Disable buttons at boundaries
-    if (prevBtn) prevBtn.disabled = currentIndex === 0;
-    if (nextBtn) nextBtn.disabled = currentIndex === galleryImages.length - 1;
-    
-    preloadAround(currentIndex);
   }
 
   function parseCaseStudyData(item) {
@@ -569,6 +571,36 @@ document.addEventListener('DOMContentLoaded', () => {
     return unique;
   }
 
+  function preloadAround(idx) {
+    if (!galleryImages.length) return;
+    const next = galleryImages[(idx + 1) % galleryImages.length];
+    const prev = galleryImages[(idx - 1 + galleryImages.length) % galleryImages.length];
+    [next, prev].forEach((imgObj) => {
+      if (imgObj && imgObj.src) {
+        const pre = new Image();
+        pre.src = imgObj.src;
+      }
+    });
+  }
+
+  function updateLightbox() {
+    const imgObj = galleryImages[currentIndex];
+    if (!imgObj || !lightboxImg) return;
+
+    const i18n = document.getElementById('i18n-data');
+    const galleryText = i18n ? i18n.dataset.gallery : 'Gallery Image';
+    lightboxImg.src = imgObj.src;
+    lightboxImg.alt = imgObj.alt || galleryText;
+
+    if (lightboxText) lightboxText.textContent = imgObj.alt;
+    if (lightboxCounter) lightboxCounter.textContent = `${currentIndex + 1} / ${galleryImages.length}`;
+
+    if (prevBtn) prevBtn.disabled = currentIndex === 0;
+    if (nextBtn) nextBtn.disabled = currentIndex === galleryImages.length - 1;
+
+    preloadAround(currentIndex);
+  }
+
   function syncModalBackdropA11y() {
     const isLightboxOpen = Boolean(lightbox && lightbox.classList.contains('open'));
     const isCaseOpen = Boolean(caseModal && !caseModal.hidden && caseModal.classList.contains('open'));
@@ -577,9 +609,8 @@ document.addEventListener('DOMContentLoaded', () => {
     managedA11yEls = [];
 
     if (isLightboxOpen) {
-      const activeOverlay = lightbox;
       Array.from(document.body.children).forEach((el) => {
-        if (el !== activeOverlay && !el.hasAttribute('aria-hidden')) {
+        if (el !== lightbox && !el.hasAttribute('aria-hidden')) {
           el.setAttribute('aria-hidden', 'true');
           managedA11yEls.push(el);
         }
@@ -604,7 +635,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
   }
 
-  function openLightboxWithImages(images, startIndex = 0, sourceItem = null, showCaseShortcut = false) {
+  function openWithImages(images, startIndex = 0, sourceItem = null, showCaseShortcut = false) {
     if (!lightbox || !Array.isArray(images) || images.length === 0) return;
     galleryImages = images;
     currentIndex = Math.max(0, Math.min(startIndex, images.length - 1));
@@ -621,13 +652,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (lightboxClose) lightboxClose.focus();
   }
 
-  function openLightbox(item) {
+  function openForItem(item) {
     const images = getUniqueProjectImages(item);
     if (images.length === 0) return;
-    openLightboxWithImages(images, 0, item, true);
+    openWithImages(images, 0, item, true);
   }
 
-  function closeLightbox() {
+  function close() {
     if (!lightbox) return;
     lightbox.classList.remove('open');
     lightboxSourceItem = null;
@@ -650,7 +681,118 @@ document.addEventListener('DOMContentLoaded', () => {
     updateLightbox();
   }
 
-  // ===== Case Study Modal Controller =====
+  if (lightboxCaseBtn) {
+    lightboxCaseBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const targetItem = lightboxSourceItem;
+      const returnFocusTarget = lastFocused;
+      if (!targetItem) return;
+      lightbox.classList.remove('open');
+      lightboxSourceItem = null;
+      lightboxCaseBtn.hidden = true;
+      if (caseShortcutHandler) {
+        caseShortcutHandler(targetItem, returnFocusTarget);
+      }
+    });
+  }
+
+  // Cert Gallery Lightbox: click on .cert-btn-gallery triggers lightbox
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.cert-btn-gallery');
+    if (!btn) return;
+    e.preventDefault();
+    const certItem = btn.closest('.cert-item');
+    if (!certItem) return;
+    const hiddenGallery = qs('.project-gallery', certItem);
+    if (!hiddenGallery) return;
+    const imgs = qsa('img', hiddenGallery);
+    const certImages = Array.from(imgs)
+      .map((img) => ({
+        src: img.getAttribute('data-src'),
+        alt: img.getAttribute('alt') || ''
+      }))
+      .filter((o) => o.src);
+    if (!certImages.length) return;
+    openWithImages(certImages, 0, null, false);
+  });
+
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target === lightboxClose) close();
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        prevItem();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        nextItem();
+      });
+    }
+    if (lightboxImg) {
+      lightboxImg.addEventListener('click', (e) => {
+        e.stopPropagation();
+        nextItem();
+      });
+    }
+
+    // keyboard controls + focus trap
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        close();
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        document.documentElement.dir === 'rtl' ? prevItem() : nextItem();
+      } else if (e.key === 'ArrowLeft') {
+        document.documentElement.dir === 'rtl' ? nextItem() : prevItem();
+      }
+
+      if (e.key === 'Tab') {
+        const focusables = qsa(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+          lightbox
+        ).filter((el) => !el.hasAttribute('disabled') && !el.hidden);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
+  return {
+    getUniqueProjectImages,
+    parseCaseStudyData,
+    syncModalBackdropA11y,
+    openWithImages,
+    openForItem,
+    setCaseShortcutHandler
+  };
+})();
+
+// === [module: 06-case-study-modal.js] ===
+// ===== Engineering Case Study Modal & Portfolio Card Triggers =====
+(() => {
+  'use strict';
+  const { qs, qsa } = Utils;
+
+  const caseModal = document.getElementById('case-study-modal');
+  const lightboxEl = qs('.lightbox');
+
   let caseImages = [];
   let caseSlideIndex = 0;
   let caseTriggerEl = null;
@@ -757,12 +899,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openCaseStudyModal(item, triggerEl) {
     if (!caseModal || !caseDom || !item) return;
-    const data = parseCaseStudyData(item);
+    const data = PortfolioLightbox.parseCaseStudyData(item);
     if (!data) return;
 
     currentCaseData = data;
     caseTriggerEl = triggerEl || document.activeElement;
-    caseImages = getUniqueProjectImages(item);
+    caseImages = PortfolioLightbox.getUniqueProjectImages(item);
     caseSlideIndex = 0;
 
     PortfolioAnalytics.track('case_study_open', {
@@ -869,7 +1011,7 @@ document.addEventListener('DOMContentLoaded', () => {
     caseModal.hidden = false;
     caseModal.classList.add('open');
     if (caseDom.body) caseDom.body.scrollTop = 0;
-    syncModalBackdropA11y();
+    PortfolioLightbox.syncModalBackdropA11y();
     if (caseDom.closeBtn) caseDom.closeBtn.focus();
   }
 
@@ -878,25 +1020,17 @@ document.addEventListener('DOMContentLoaded', () => {
     caseModal.classList.remove('open');
     caseModal.hidden = true;
     currentCaseData = null;
-    syncModalBackdropA11y();
+    PortfolioLightbox.syncModalBackdropA11y();
     if (restoreFocus && caseTriggerEl && typeof caseTriggerEl.focus === 'function') {
       caseTriggerEl.focus();
     }
     caseTriggerEl = null;
   }
 
-  if (lightboxCaseBtn) {
-    lightboxCaseBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const targetItem = lightboxSourceItem;
-      const returnFocusTarget = lastFocused;
-      if (!targetItem) return;
-      lightbox.classList.remove('open');
-      lightboxSourceItem = null;
-      lightboxCaseBtn.hidden = true;
-      openCaseStudyModal(targetItem, returnFocusTarget);
-    });
-  }
+  // Register shortcut so Lightbox's "Engineering Case Study" button opens this modal
+  PortfolioLightbox.setCaseShortcutHandler((targetItem, returnFocusTarget) => {
+    openCaseStudyModal(targetItem, returnFocusTarget);
+  });
 
   if (caseModal && caseDom) {
     caseDom.closeBtn.addEventListener('click', () => closeCaseStudyModal(true));
@@ -920,7 +1054,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const zoomCurrentSlide = () => {
       if (!caseImages.length) return;
-      openLightboxWithImages(caseImages, caseSlideIndex, null, false);
+      PortfolioLightbox.openWithImages(caseImages, caseSlideIndex, null, false);
     };
     caseDom.zoomBtn.addEventListener('click', zoomCurrentSlide);
     caseDom.stageImg.addEventListener('click', zoomCurrentSlide);
@@ -942,8 +1076,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (contactSection) {
         const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        recalcHeaderOffset();
-        const top = Math.max(0, window.pageYOffset + contactSection.getBoundingClientRect().top - HEADER_OFFSET);
+        const headerOffset = Utils.getHeaderOffset();
+        const top = Math.max(0, window.pageYOffset + contactSection.getBoundingClientRect().top - headerOffset);
         window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
       }
 
@@ -955,7 +1089,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.addEventListener('keydown', (e) => {
       if (caseModal.hidden || !caseModal.classList.contains('open')) return;
-      if (lightbox && lightbox.classList.contains('open')) return;
+      if (lightboxEl && lightboxEl.classList.contains('open')) return;
 
       if (e.key === 'Escape') {
         e.preventDefault();
@@ -992,7 +1126,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // open only when clicking image cards (not videos)
   // Event Delegation for Portfolio Items
   const portfolioContainer = document.getElementById('portfolio-grid') || qs('.portfolio .container');
   if (portfolioContainer) {
@@ -1000,7 +1133,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const item = e.target.closest('.portfolio-item');
       if (!item) return;
 
-      // Case Study button opens the Engineering Case Study Modal
       const caseBtn = e.target.closest && e.target.closest('button.project-case-btn');
       if (caseBtn) {
         e.preventDefault();
@@ -1009,28 +1141,22 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // External preview or GitHub repo links behave normally
       if (e.target.closest && e.target.closest('a.project-preview, a.project-repo')) return;
-
-      // Check if there's an image in the card
       if (!qs('.portfolio-img img', item)) return;
 
-      openLightbox(item);
+      PortfolioLightbox.openForItem(item);
     });
 
-    // Keyboard support for items (Enter/Space)
     portfolioContainer.addEventListener('keydown', (e) => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
       const item = e.target.closest('.portfolio-item');
       if (!item) return;
-      // Don't hijack Enter/Space on interactive buttons/links inside the card
       if (e.target.closest && e.target.closest('a.project-preview, a.project-repo, button.project-case-btn')) return;
 
       e.preventDefault();
-      // Check if there's an image in the card
       if (!qs('.portfolio-img img', item)) return;
 
-      openLightbox(item);
+      PortfolioLightbox.openForItem(item);
     });
   }
 
@@ -1039,151 +1165,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const clickable = qs('.portfolio-item-inner', item) || item;
     clickable.setAttribute('tabindex', '0');
   });
-
-  // Cert Gallery Lightbox: click on .cert-btn-gallery triggers lightbox
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('.cert-btn-gallery');
-    if (!btn) return;
-    e.preventDefault();
-    const certItem = btn.closest('.cert-item');
-    if (!certItem) return;
-    const hiddenGallery = qs('.project-gallery', certItem);
-    if (!hiddenGallery) return;
-    const imgs = qsa('img', hiddenGallery);
-    const certImages = Array.from(imgs).map(img => ({
-      src: img.getAttribute('data-src'),
-      alt: img.getAttribute('alt') || ''
-    })).filter(o => o.src);
-    if (!certImages.length) return;
-    openLightboxWithImages(certImages, 0, null, false);
-  });
-
-  if (lightbox) {
-    // close by clicking backdrop or close button
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox || e.target === lightboxClose) closeLightbox();
-    });
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        prevItem();
-      });
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        nextItem();
-      });
-    }
-    if (lightboxImg) {
-      lightboxImg.addEventListener('click', (e) => {
-        e.stopPropagation();
-        nextItem();
-      });
-    }
-
-    // keyboard controls + focus trap
-    document.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('open')) return;
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        closeLightbox();
-        return;
-      }
-      if (e.key === 'ArrowRight') { document.documentElement.dir === 'rtl' ? prevItem() : nextItem(); }
-      else if (e.key === 'ArrowLeft') { document.documentElement.dir === 'rtl' ? nextItem() : prevItem(); }
-
-      if (e.key === 'Tab') {
-        const focusables = qsa(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
-          lightbox
-        ).filter((el) => !el.hasAttribute('disabled') && !el.hidden);
-        if (!focusables.length) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
-    });
-  }
 })();
 
-
-
-// مثال تسجيل SW (تأكد من المسار)
-(() => {
-  const BASE = './';
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register(`${BASE}sw.js`).catch(console.error);
-    });
-  }
-})();
-
-
-
-// زر تثبيت تطبيق أنيق + تبديل النص بعد التثبيت
-(() => {
-  const installBtns = document.querySelectorAll('.install-btn-trigger');
-  if (installBtns.length === 0) return;
-
-  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-  if (isStandalone) { installBtns.forEach(btn => btn.hidden = true); return; }
-
-  let deferredPrompt = null;
-
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-    installBtns.forEach(btn => btn.hidden = false);
-  });
-
-  installBtns.forEach(installBtn => {
-    installBtn.addEventListener('click', async () => {
-      if (!deferredPrompt) return;
-      installBtn.disabled = true;
-      try {
-        await deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        
-        if (outcome === 'accepted') {
-          const i18n = document.getElementById('i18n-data');
-          const installedText = i18n ? i18n.dataset.installed : 'Installed ✅';
-          installBtns.forEach(btn => {
-            const label = btn.querySelector('.btn-install__label');
-            if(label) label.textContent = installedText;
-            setTimeout(() => btn.hidden = true, 1600);
-          });
-          deferredPrompt = null;
-        } else {
-          installBtns.forEach(btn => {
-            btn.hidden = true;
-            btn.disabled = false;
-          });
-        }
-      } catch (err) {
-        console.error('Install prompt failed:', err);
-        installBtns.forEach(btn => btn.disabled = false);
-      } finally {
-        deferredPrompt = null;
-      }
-    });
-  });
-
-  window.addEventListener('appinstalled', () => {
-    deferredPrompt = null;
-    const i18n = document.getElementById('i18n-data');
-    const installedText = i18n ? i18n.dataset.installed : 'Installed ✅';
-    installBtns.forEach(btn => {
-      const label = btn.querySelector('.btn-install__label');
-      if (label) label.textContent = installedText;
-      setTimeout(() => btn.hidden = true, 1200);
-    });
-  });
-})();
-
+// === [module: 07-contact-form.js] ===
 // ===== Contact Form (AJAX via /api/contact) =====
 (() => {
   'use strict';
@@ -1428,15 +1412,89 @@ document.addEventListener('DOMContentLoaded', () => {
       showStatus('success', (data && data.message) || UI_TEXT.success, false);
     } catch (_) {
       showStatus('error', UI_TEXT.networkError, true);
-      } finally {
-        form.removeAttribute('aria-busy');
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = defaultBtnText;
+    } finally {
+      form.removeAttribute('aria-busy');
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = defaultBtnText;
+      }
+    }
+  });
+})();
+
+// === [module: 08-pwa-tracking.js] ===
+// ===== Service Worker Registration =====
+(() => {
+  const BASE = './';
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register(`${BASE}sw.js`).catch(console.error);
+    });
+  }
+})();
+
+// ===== PWA Install Button & App Installed Handler =====
+(() => {
+  const installBtns = document.querySelectorAll('.install-btn-trigger');
+  if (installBtns.length === 0) return;
+
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  if (isStandalone) {
+    installBtns.forEach((btn) => { btn.hidden = true; });
+    return;
+  }
+
+  let deferredPrompt = null;
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtns.forEach((btn) => { btn.hidden = false; });
+  });
+
+  installBtns.forEach((installBtn) => {
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      installBtn.disabled = true;
+      try {
+        await deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+
+        if (outcome === 'accepted') {
+          const i18n = document.getElementById('i18n-data');
+          const installedText = i18n ? i18n.dataset.installed : 'Installed ✅';
+          installBtns.forEach((btn) => {
+            const label = btn.querySelector('.btn-install__label');
+            if (label) label.textContent = installedText;
+            setTimeout(() => { btn.hidden = true; }, 1600);
+          });
+          deferredPrompt = null;
+        } else {
+          installBtns.forEach((btn) => {
+            btn.hidden = true;
+            btn.disabled = false;
+          });
         }
+      } catch (err) {
+        console.error('Install prompt failed:', err);
+        installBtns.forEach((btn) => { btn.disabled = false; });
+      } finally {
+        deferredPrompt = null;
       }
     });
-  })();
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    const i18n = document.getElementById('i18n-data');
+    const installedText = i18n ? i18n.dataset.installed : 'Installed ✅';
+    installBtns.forEach((btn) => {
+      const label = btn.querySelector('.btn-install__label');
+      if (label) label.textContent = installedText;
+      setTimeout(() => { btn.hidden = true; }, 1200);
+    });
+  });
+})();
 
 // ===== Delegated Visitor Interaction Tracking (Passive, Zero Latency) =====
 (() => {
@@ -1532,5 +1590,3 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 })();
-
-

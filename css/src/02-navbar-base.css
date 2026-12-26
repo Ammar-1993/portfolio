@@ -1,0 +1,166 @@
+/* شريط التنقل */
+.navbar{
+  padding: 14px 20px;
+  padding-block-start: calc(14px + env(safe-area-inset-top));
+  position: fixed; inset: 0 0 auto 0; z-index: var(--z-navbar);
+  backdrop-filter: saturate(160%) blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.navbar.sticky{
+  padding: 10px 20px;
+  padding-block-start: calc(10px + env(safe-area-inset-top));
+  background: var(--navbar-bg); 
+  box-shadow: var(--shadow-black-100);
+}
+.logo a {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(8px, 0.9vw, 12px);
+  font-size: clamp(17px, 1.65vw, 22px);
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+  transition: color 0.3s ease, transform 0.25s ease;
+  text-decoration: none;
+}
+.logo a .logo-icon {
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  border-radius: 10px;
+  color: var(--text-brand);
+  background: color-mix(in oklab, var(--main-color), transparent 88%);
+  border: 1px solid color-mix(in oklab, var(--main-color), transparent 72%);
+  box-shadow: 0 4px 12px rgba(0, 167, 142, 0.14);
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+[data-theme="dark"] .logo a .logo-icon {
+  background: color-mix(in oklab, var(--main-color), transparent 84%);
+  border-color: color-mix(in oklab, var(--main-color), transparent 65%);
+  box-shadow: 0 4px 14px rgba(0, 167, 142, 0.22);
+}
+.logo a:hover .logo-icon {
+  transform: translateY(-1px) rotate(-6deg) scale(1.04);
+  background: var(--text-brand);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(0, 167, 142, 0.32);
+}
+.logo a span {
+  font-weight: 800;
+  color: var(--text-brand);
+}
+.logo a .logo-text-full {
+  color: var(--ink);
+  font-weight: 700;
+}
+.logo a .logo-text-full span {
+  color: var(--text-brand);
+  font-weight: 800;
+}
+.logo-text-short {
+  display: none;
+}
+@media (max-width: 600px) {
+  .logo-text-full {
+    display: none;
+  }
+  .logo-text-short {
+    display: inline;
+  }
+}
+@media (min-width: 768px) {
+  .logo a .logo-icon {
+    width: 38px;
+    height: 38px;
+    padding: 7px;
+  }
+}
+.links{flex:1;display:flex;justify-content:center;padding-inline:clamp(8px,1.5vw,20px)}
+.links .menu{list-style:none;display:flex;align-items:center;gap:clamp(14px,1.8vw,28px);margin:0;padding:0}
+.navbar .menu .nav-item{display:inline-block;position:relative;margin:0}
+.navbar .menu .nav-item .nav-link{position:relative;color:var(--ink);font-size:clamp(14.5px,1.1vw,16px);font-weight:600;white-space:nowrap;display:block;padding:10px 0;transition:color 0.3s ease, transform 0.2s ease}
+.navbar .menu .nav-item .nav-link::after{content:"";position:absolute;bottom:2px;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--text-brand),var(--main-color));border-radius:999px;box-shadow:0 2px 8px rgba(0,167,142,.38);transform:scaleX(0);transform-origin:center;transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.navbar .menu .nav-item .nav-link:hover::after,
+.navbar .menu .nav-item .nav-link.active::after{transform:scaleX(1)}
+.navbar .menu .nav-item .nav-link:hover,
+.navbar .menu .nav-item .nav-link.active{color:var(--text-brand);transform:translateY(-1px)}
+.navbar .menu .nav-item .nav-link:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.navbar .menu .nav-item .nav-link span{display:none}
+
+/* زر قائمة الموبايل */
+.menu-btn{
+  display:none; width:46px; min-width:44px; height:44px; padding:0; border-radius:8px;
+  line-height:44px; text-align:center; font-size:18px; color:#fff; background:var(--main-color);
+  box-shadow:var(--shadow-black-100); touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  transition: all 0.3s ease;
+}
+.menu-btn:hover{
+  background:#fff;color:var(--main-color);
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(0,167,142,0.4);
+}
+@media (max-width:991px){
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center;z-index:var(--z-menu-btn);}
+}
+
+/* Header Controls (Language & Theme) */
+.header-controls {
+  display: flex; align-items: center; gap: 10px;
+}
+.header-controls .lang-toggle{
+  display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;border:1px solid var(--border);
+  background:transparent;font-weight:700;color:var(--ink);cursor:pointer;transition:all 0.3s ease;
+  font-size:15px;text-decoration:none;
+}
+.header-controls .lang-toggle:hover{
+  background:color-mix(in oklab,var(--main-color),transparent 92%);
+  border-color:var(--main-color);color:var(--main-color);
+  transform:translateY(-1px);
+}
+.header-controls .lang-toggle:focus-visible{outline:3px solid color-mix(in oklab,var(--main-color),white 20%);outline-offset:3px}
+
+.header-controls .theme-toggle{
+  display:flex;align-items:center;justify-content:center;width:36px;height:36px;
+  border-radius:8px;border:1px solid var(--border);background:transparent;
+  cursor:pointer;transition:all 0.3s ease;color:var(--ink);
+  position:relative;overflow:hidden;
+}
+.header-controls .theme-toggle:hover{
+  background:color-mix(in oklab,var(--main-color),transparent 92%);
+  border-color:var(--main-color);color:var(--main-color);
+  transform:translateY(-1px);
+}
+.header-controls .theme-toggle:focus-visible{outline:3px solid color-mix(in oklab,var(--main-color),white 20%);outline-offset:3px}
+
+
+/* موبايل/تابلت — القائمة المنسدلة الثابتة (منع التغطية عند الإغلاق) */
+@media (max-width:991px){
+  .navbar{ z-index:var(--z-menu-mobile); }
+  .navbar .menu{
+    position:fixed;
+    inset:72px 0 auto 0;                 /* أسفل الهيدر مباشرة */
+    max-height:calc(100dvh - 72px);
+    overflow:auto;
+    display:flex; flex-direction:column; gap:6px;
+    padding:16px 20px;
+    background:var(--surface); border-top:1px solid var(--border);
+    box-shadow:0 18px 40px rgba(0,0,0,.35);
+
+    /* الإخفاء الحقيقي */
+    transform:translateX(110%);
+    visibility:hidden;
+    pointer-events:none;
+    transition:transform .25s ease, visibility .25s step-end;
+  }
+  .navbar .menu.active{
+    transform:none;
+    visibility:visible;
+    pointer-events:auto;
+    transition:transform .25s ease, visibility 0s;
+  }
+  .navbar .menu .nav-item{margin:0}
+  .navbar .menu .nav-item .nav-link{color:var(--ink)}
+}

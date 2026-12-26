@@ -1689,4 +1689,13 @@ test('Floating WhatsApp CTA (.wa-fab) and hero portfolio button (.hero-cta-btn) 
   assert.ok(styleCss.includes('--z-fab: 980;'), 'Expected --z-fab layer below navbar/modals in css/style.css');
   assert.ok(styleCss.includes('.wa-fab{'), 'Expected .wa-fab styles in css/style.css');
   assert.ok(styleCss.includes('prefers-reduced-motion:reduce'), 'Expected reduced-motion guard for .wa-fab pulse');
+
+  // Verify Hero CTA copy ("استكشف أعمالي" / "Explore My Work") and dual-layer luminous glow keyframes
+  const indexAr = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+  const indexEn = fs.readFileSync(path.join(ROOT_DIR, 'index-en.html'), 'utf8');
+  assert.ok(indexAr.includes('استكشف أعمالي') && indexAr.includes('hero-cta-btn__sheen'), 'Expected AR hero CTA copy and sheen layer in index.html');
+  assert.ok(indexEn.includes('Explore My Work') && indexEn.includes('hero-cta-btn__sheen'), 'Expected EN hero CTA copy and sheen layer in index-en.html');
+  for (const kf of ['heroCtaAuraLight', 'heroCtaAuraDark', 'heroCtaShimmerLtr', 'heroCtaShimmerRtl']) {
+    assert.ok(styleCss.includes(kf), `Expected @keyframes ${kf} in css/style.css`);
+  }
 });

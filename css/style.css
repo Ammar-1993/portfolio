@@ -3304,3 +3304,139 @@ body {
   .wa-fab__tooltip{transition:none}
   .wa-fab::before{animation:none;display:none}
 }
+
+/* ===== Hero Primary CTA Luminous Polish (AR/RTL + EN/LTR, Light + Dark) ===== */
+.hero-cta-btn{
+  position:relative;
+  isolation:isolate;
+  background:linear-gradient(135deg,#007a68 0%,#00826f 50%,#006c5c 100%);
+  color:#ffffff;
+  border:1px solid rgba(255,255,255,0.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.22),0 8px 20px rgba(0,122,104,0.24);
+  transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s ease,border-color .24s ease,background .24s ease;
+}
+:root[data-theme="dark"] .hero-cta-btn{
+  border-color:rgba(45,212,191,0.32);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.22),0 8px 24px rgba(0,167,142,0.28);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]) .hero-cta-btn{
+    border-color:rgba(45,212,191,0.32);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.22),0 8px 24px rgba(0,167,142,0.28);
+  }
+}
+.hero-cta-btn::after{
+  content:"";
+  position:absolute;
+  inset:-3px;
+  border-radius:inherit;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(135deg,rgba(0,167,142,0.5),rgba(0,196,167,0.34));
+  filter:blur(12px);
+  animation:heroCtaAuraLight 3.8s ease-in-out infinite;
+}
+:root[data-theme="dark"] .hero-cta-btn::after{
+  background:linear-gradient(135deg,rgba(0,212,180,0.55),rgba(0,167,142,0.38));
+  filter:blur(14px);
+  animation-name:heroCtaAuraDark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]) .hero-cta-btn::after{
+    background:linear-gradient(135deg,rgba(0,212,180,0.55),rgba(0,167,142,0.38));
+    filter:blur(14px);
+    animation-name:heroCtaAuraDark;
+  }
+}
+@keyframes heroCtaAuraLight{
+  0%,100%{opacity:0.26;transform:scale(0.985)}
+  50%{opacity:0.5;transform:scale(1.02)}
+}
+@keyframes heroCtaAuraDark{
+  0%,100%{opacity:0.32;transform:scale(0.985)}
+  50%{opacity:0.62;transform:scale(1.025)}
+}
+.hero-cta-btn__sheen{
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+.hero-cta-btn__sheen::before{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:0;
+  width:52%;
+  background:linear-gradient(115deg,transparent 0%,rgba(255,255,255,0.24) 48%,rgba(255,255,255,0.06) 66%,transparent 100%);
+  transform:translateX(-160%) skewX(-18deg);
+  animation:heroCtaShimmerLtr 5.2s cubic-bezier(.4,0,.2,1) infinite;
+}
+[dir="rtl"] .hero-cta-btn__sheen::before{
+  left:auto;
+  right:0;
+  background:linear-gradient(245deg,transparent 0%,rgba(255,255,255,0.24) 48%,rgba(255,255,255,0.06) 66%,transparent 100%);
+  transform:translateX(160%) skewX(18deg);
+  animation-name:heroCtaShimmerRtl;
+}
+@keyframes heroCtaShimmerLtr{
+  0%{transform:translateX(-160%) skewX(-18deg);opacity:0}
+  6%{opacity:1}
+  24%{opacity:1}
+  30%,100%{transform:translateX(300%) skewX(-18deg);opacity:0}
+}
+@keyframes heroCtaShimmerRtl{
+  0%{transform:translateX(160%) skewX(18deg);opacity:0}
+  6%{opacity:1}
+  24%{opacity:1}
+  30%,100%{transform:translateX(-300%) skewX(18deg);opacity:0}
+}
+.hero-cta-btn__label{
+  position:relative;
+  z-index:1;
+}
+.hero-cta-btn:hover,
+.hero-cta-btn:focus-visible{
+  background:linear-gradient(135deg,#007261 0%,#00806d 50%,#006455 100%);
+  color:#ffffff;
+  transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),0 12px 28px rgba(0,122,104,0.34);
+}
+:root[data-theme="dark"] .hero-cta-btn:hover,
+:root[data-theme="dark"] .hero-cta-btn:focus-visible{
+  border-color:rgba(45,212,191,0.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),0 12px 30px rgba(0,184,156,0.36);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]) .hero-cta-btn:hover,
+  :root:not([data-theme]) .hero-cta-btn:focus-visible{
+    border-color:rgba(45,212,191,0.5);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),0 12px 30px rgba(0,184,156,0.36);
+  }
+}
+.hero-cta-btn:hover::after,
+.hero-cta-btn:focus-visible::after{
+  animation:none;
+  opacity:0.64;
+  transform:scale(1.02);
+}
+:root[data-theme="dark"] .hero-cta-btn:hover::after,
+:root[data-theme="dark"] .hero-cta-btn:focus-visible::after{
+  opacity:0.76;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]) .hero-cta-btn:hover::after,
+  :root:not([data-theme]) .hero-cta-btn:focus-visible::after{
+    opacity:0.76;
+  }
+}
+.hero-cta-btn:active{
+  transform:translateY(0) scale(0.99);
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-cta-btn::after{animation:none;opacity:0.3;transform:none}
+  .hero-cta-btn__sheen::before{animation:none;display:none}
+}

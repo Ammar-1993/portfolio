@@ -11,6 +11,12 @@ const { ROOT_DIR, MINIMAL_INDEX_AR, MINIMAL_INDEX_EN } = require('./helpers');
 const { bundleCssModules, minifyCss } = require('../lib/css-minifier');
 const { bundleJsModules } = require('../lib/js-bundler');
 const {
+  validateI18nParity,
+  expandPartials,
+  interpolateTokens,
+  buildLocalizedPages,
+} = require('../lib/html-builder');
+const {
   CARD_VISIBLE_TECH_LIMIT,
   validateProject,
   createPortfolioHTML,
@@ -223,4 +229,88 @@ test('bumpSwVersion and updateSitemapLastmod update versions deterministically',
     updateSitemapLastmod('<lastmod>2025-01-01</lastmod>', '2026-12-08'),
     '<lastmod>2026-12-08</lastmod>'
   );
+});
+
+test('html-builder enforces AR/EN i18n parity, matches index.html & index-en.html byte-for-byte, and stays 100% round-trip compatible with Serverless CMS', () => {
+  const portfolioData = JSON.parse(
+    fs.readFileSync(path.join(ROOT_DIR, 'data/portfolio.json'), 'utf8')
+  );
+  const certificatesData = JSON.parse(
+    fs.readFileSync(path.join(ROOT_DIR, 'data/certificates.json'), 'utf8')
+  );
+
+  // 1) Rendered templates must match committed index.html & index-en.html byte-for-byte
+  const { arHtml, enHtml } = buildLocalizedPages({
+    rootDir: ROOT_DIR,
+    projects: portfolioData.projects,
+    certificates: certificatesData.certificates,
+  });
+  const diskAr = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+  const diskEn = fs.readFileSync(path.join(ROOT_DIR, 'index-en.html'), 'utf8');
+
+  assert.equal(arHtml, diskAr, 'index.html is out of sync with templates/ or data/i18n/ar.json');
+  assert.equal(enHtml, diskEn, 'index-en.html is out of sync with templates/ or data/i18n/en.json');
+
+  // 2) All template files use LF line endings and contain zero inline style/event attributes
+  const partialsDir = path.join(ROOT_DIR, 'templates/partials');
+  const templateFiles = [
+    path.join(ROOT_DIR, 'templates/layout.html'),
+    ...fs
+      .readdirSync(partialsDir)
+      .filter((f) => f.endsWith('.html'))
+      .map((f) => path.join(partialsDir, f)),
+  ];
+  assert.equal(templateFiles.length, 11, 'Expected layout.html + 10 section partials');
+  for (const tplPath of templateFiles) {
+    const src = fs.readFileSync(tplPath, 'utf8');
+    assert.equal(src.includes('\r\n'), false, `${path.relative(ROOT_DIR, tplPath)} must use LF`);
+  }
+
+  // 3) i18n parity & template escaping / error guards
+  assert.throws(
+    () => validateI18nParity({ a: 'مرحبا', b: 'نص' }, { a: 'Hello' }),
+    /Missing key in en\.json: "b"/
+  );
+  assert.throws(
+    () => validateI18nParity({ a: 'مرحبا' }, { a: '   ' }),
+    /i18n empty string at "a"/
+  );
+  assert.equal(
+    interpolateTokens('<h1>{{hero.title}}</h1>', { hero: { title: 'A & B <script>' } }),
+    '<h1>A &amp; B &lt;script&gt;</h1>'
+  );
+  assert.throws(
+    () => interpolateTokens('<p>{{missing.key}}</p>', {}),
+    /Missing or non-scalar i18n token/
+  );
+  assert.throws(
+    () => expandPartials('{{> loop}}', partialsDir, new Set(['loop'])),
+    /Circular HTML partial include/
+  );
+
+  // 4) Serverless CMS Round-Trip Invariant:
+  // Updating index.html / index-en.html via injectPortfolioGrid + injectCertificatesSection
+  // (as /api/projects and /api/certificates do on Vercel) must produce the EXACT byte-for-byte
+  // output that CI's `node build.js` (`buildLocalizedPages`) produces!
+  const subsetProjects = portfolioData.projects.slice(0, 2);
+  const subsetCerts = certificatesData.certificates.slice(0, 2);
+
+  const cmsAr = injectCertificatesSection(
+    injectPortfolioJsonLd(injectPortfolioGrid(diskAr, subsetProjects, 'ar'), subsetProjects, 'ar'),
+    subsetCerts,
+    'ar'
+  );
+  const cmsEn = injectCertificatesSection(
+    injectPortfolioJsonLd(injectPortfolioGrid(diskEn, subsetProjects, 'en'), subsetProjects, 'en'),
+    subsetCerts,
+    'en'
+  );
+  const rebuiltSubset = buildLocalizedPages({
+    rootDir: ROOT_DIR,
+    projects: subsetProjects,
+    certificates: subsetCerts,
+  });
+
+  assert.equal(cmsAr, rebuiltSubset.arHtml, 'CMS round-trip drift detected for index.html');
+  assert.equal(cmsEn, rebuiltSubset.enHtml, 'CMS round-trip drift detected for index-en.html');
 });

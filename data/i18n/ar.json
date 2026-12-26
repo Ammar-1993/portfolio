@@ -1,0 +1,192 @@
+{
+  "lang": "ar",
+  "dir": "rtl",
+  "meta": {
+    "title": "المهندس عمار النجار | خبير هندسة وتطوير البرمجيات (Full-Stack)",
+    "description": "أنا المهندس عمار النجار، خبير في هندسة وتطوير البرمجيات (Full-Stack). أقدم حلولاً تقنية متكاملة لبناء مواقع الويب وتطبيقات الموبايل بأعلى معايير الجودة.",
+    "keywords": "عمار النجار, مهندس برمجيات, مطور ويب, مطور تطبيقات, Full-Stack Developer, تصميم مواقع, تطوير مواقع, مبرمج يمني, Laravel, React, portfolio",
+    "author": "م. عمار النجار",
+    "canonicalUrl": "https://ammar1993.vercel.app/",
+    "ogTitle": "المهندس عمار النجار | خبير هندسة وتطوير البرمجيات (Full-Stack)",
+    "ogDescription": "أنا المهندس عمار النجار، خبير في هندسة وتطوير البرمجيات (Full-Stack). أقدم حلولاً تقنية متكاملة لبناء مواقع وتطبيقات الموبايل.",
+    "ogUrl": "https://ammar1993.vercel.app/"
+  },
+  "personSchema": {
+    "name": "المهندس عمار النجار",
+    "alternateName": ["عمار النجار", "Ammar Al-Najjar", "عمار علي عبد مرشد"],
+    "description": "مهندس برمجيات ومطور واجهات أمامية وخلفية (Full-Stack Developer) متخصص في هندسة وبناء تطبيقات الويب والموبايل للشركات والأفراد.",
+    "jobTitle": "Software Engineer",
+    "url": "https://ammar1993.vercel.app/",
+    "email": "mailto:ammaralnggar@gmail.com",
+    "telephone": "+967774344625",
+    "country": "Yemen",
+    "university": "Taiz University",
+    "knowsAbout": [
+      "Software Engineering",
+      "Web Development",
+      "Mobile App Development",
+      "Laravel",
+      "React",
+      "Python",
+      "Full-Stack Development"
+    ],
+    "sameAs": [
+      "https://github.com/Ammar-1993",
+      "https://www.linkedin.com/in/ammar1993/",
+      "https://mostaql.com/u/ammar_alnaggar/portfolio"
+    ]
+  },
+  "i18nDataset": {
+    "gallery": "صورة من المعرض",
+    "installed": "تم التثبيت ✅"
+  },
+  "a11y": {
+    "skipToContent": "تخطي إلى المحتوى"
+  },
+  "nav": {
+    "ariaLabel": "الرئيسية",
+    "logoFull": "م. عمار النجار",
+    "logoShort": "م. عمار",
+    "home": "الرئيسية",
+    "about": "نبذة",
+    "services": "الخدمات",
+    "portfolio": "الأعمال",
+    "technologies": "التقنيات",
+    "certifications": "الشهادات",
+    "contact": "اتصل بنا",
+    "langSwitchHref": "index-en.html",
+    "langSwitchAria": "EN - التبديل إلى الإنجليزية",
+    "langSwitchLabel": "EN",
+    "themeToggleAria": "تبديل الثيم",
+    "menuOpenAria": "فتح القائمة"
+  },
+  "hero": {
+    "roleBadge": "هندسة الأنظمة الموزعة والذكاء الاصطناعي",
+    "name": "م. عمار النجار",
+    "subtitle": "مهندس برمجيات متكامل (Full-Stack)",
+    "lead": "متخصص في بناء أنظمة الويب المعقدة والموزعة (Microservices)، ودمج تقنيات الذكاء الاصطناعي (AI) لرفع كفاءة الأعمال.",
+    "body": "خبرة عميقة في بيئات Laravel و Next.js و Python، مع التزام تام بالجودة وأفضل الممارسات الهندسية.",
+    "social": {
+      "githubAria": "زيارة ملف GitHub",
+      "githubTitle": "جيت هب",
+      "linkedinAria": "زيارة ملف LinkedIn",
+      "linkedinTitle": "لينكد إن",
+      "mostaqlAria": "زيارة ملف Mostaql",
+      "mostaqlTitle": "مستقل",
+      "baaeedAria": "زيارة ملف Baaeed",
+      "baaeedTitle": "بعيد",
+      "resumeAria": "عرض السيرة الذاتية",
+      "resumeTitle": "السيرة الذاتية"
+    },
+    "primaryCta": "استكشف أعمالي",
+    "installAria": "تثبيت كتطبيق",
+    "imageAlt": "صورة تعبيرية للمهندس وواجهة برمجية",
+    "stats": {
+      "expDesktop": "سنوات خبرة",
+      "expMobile": "خبرة",
+      "projDesktop": "مشروع مكتمل",
+      "projMobile": "مشاريع",
+      "satDesktop": "رضا العملاء",
+      "satMobile": "رضا",
+      "supDesktop": "دعم فني",
+      "supMobile": "دعم"
+    }
+  },
+  "about": {
+    "subTitle": "نبذة عني",
+    "mainTitle": "من أنا؟",
+    "bio": "أنا مهندس برمجيات (Full-Stack) أمتلك خبرة تتجاوز 5 سنوات في هندسة وبناء الأنظمة المعقدة. أركز على بناء وتطوير منصات ويب متكاملة (Microservices)، ودمج تقنيات الذكاء الاصطناعي لحل المشكلات التقنية الصعبة. هدفي هو كتابة كود نظيف، آمن، وقابل للتوسع لضمان استمرارية وكفاءة الأعمال التقنية للشركات.",
+    "pillars": {
+      "archTitle": "البنية المعمارية",
+      "archDesc": "أنظمة موزعة قابلة للتوسع (Microservices & RESTful APIs)",
+      "secTitle": "الأمان والاعتمادية",
+      "secDesc": "حماية البيانات، مصادقة محكمة، واستقرار عالٍ في الإنتاج",
+      "aiTitle": "الذكاء الاصطناعي",
+      "aiDesc": "دمج نماذج الذكاء الاصطناعي وأتمتة العمليات التشغيلية"
+    },
+    "sdlc": {
+      "ariaLabel": "دورة حياة تطوير البرمجيات",
+      "centerLine1": "دورة حياة",
+      "centerLine2": "البرمجيات",
+      "step1": "التحليل",
+      "step2": "التصميم",
+      "step3": "التطوير",
+      "step4": "الاختبار",
+      "step5": "النشر",
+      "step6": "الصيانة"
+    }
+  },
+  "services": {
+    "subTitle": "الخدمات",
+    "mainTitle": "ما الذي نقدّمه؟",
+    "webTitle": "تطوير الويب المتكامل",
+    "webDesc": "بناء تطبيقات ويب سريعة وقابلة للتوسع (Full-Stack) باستخدام أحدث التقنيات لتقديم تجربة مستخدم استثنائية.",
+    "apiTitle": "تطوير الواجهات الخلفية و APIs",
+    "apiDesc": "بناء واجهات خلفية قوية وآمنة وتطوير خدمات مصغرة (Microservices) تدعم الأنظمة المعقدة بكفاءة عالية.",
+    "dbTitle": "هندسة قواعد البيانات",
+    "dbDesc": "تصميم قواعد البيانات (SQL/NoSQL) بذكاء مع تحسين أداء الاستعلامات لضمان تكامل وسرعة استرجاع البيانات.",
+    "cloudTitle": "الحلول السحابية و DevOps",
+    "cloudDesc": "إدارة الاستضافة السحابية وأتمتة عمليات النشر (CI/CD Pipelines) لضمان استقرار المشاريع وتسليمها بسلاسة.",
+    "supportTitle": "صيانة الأنظمة والدعم التقني",
+    "supportDesc": "تقديم دعم تقني متقدم واستكشاف الأخطاء المعقدة وإصلاحها لضمان استمرارية عمل الأنظمة بكفاءة.",
+    "aiTitle": "دمج الذكاء الاصطناعي والأتمتة",
+    "aiDesc": "ربط الأنظمة بتقنيات الذكاء الاصطناعي (مثل OpenAI) وأتمتة العمليات المعقدة لرفع الكفاءة التشغيلية."
+  },
+  "portfolio": {
+    "subTitle": "المعرض",
+    "mainTitle": "نماذج من الأعمال",
+    "filterAria": "تصفية المشاريع",
+    "filterAll": "كل المشاريع",
+    "filterWeb": "مشاريع الويب",
+    "filterMobile": "مشاريع الموبايل"
+  },
+  "technologies": {
+    "subTitle": "التقنيات",
+    "mainTitle": "التقنيات المستخدمة",
+    "frontendTitle": "تطوير الواجهات الأمامية",
+    "backendTitle": "الواجهات الخلفية و APIs",
+    "devopsTitle": "قواعد البيانات والـ DevOps"
+  },
+  "certifications": {
+    "subTitle": "التعليم والشهادات",
+    "mainTitle": "مسيرتي الأكاديمية والمهنية"
+  },
+  "contact": {
+    "subTitle": "اتصل بنا",
+    "mainTitle": "ابقَ على تواصل",
+    "whatsappLabel": "الواتساب",
+    "emailLabel": "البريد الإلكتروني",
+    "phoneLabel": "الهاتف",
+    "companyHoneypot": "الشركة",
+    "namePlaceholder": "الاسم",
+    "emailPlaceholder": "البريد الإلكتروني",
+    "subjectPlaceholder": "الموضوع",
+    "messagePlaceholder": "الرسالة",
+    "submitBtn": "أرسل رسالتك"
+  },
+  "footer": {
+    "copyrightPrefix": "صمم الموقع بواسطة م. عمار النجار © 2020–"
+  },
+  "whatsappFab": {
+    "href": "https://wa.me/967714294340?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85.%20%D8%B9%D9%85%D8%A7%D8%B1%D8%8C%20%D8%B2%D8%B1%D8%AA%20%D9%85%D8%B9%D8%B1%D8%B6%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9.",
+    "label": "تواصل عبر واتساب"
+  },
+  "caseModal": {
+    "defaultTitle": "تفاصيل المشروع",
+    "closeAria": "إغلاق نافذة دراسة الحالة",
+    "prevAria": "اللقطة السابقة",
+    "prevIcon": "chevron-right",
+    "nextAria": "اللقطة التالية",
+    "nextIcon": "chevron-left",
+    "zoomAria": "توسيع اللقطة",
+    "zoomLabel": "تكبير اللقطة",
+    "thumbsAria": "مصغرات لقطات المشروع",
+    "techHeading": "التقنيات والأدوات الهندسية",
+    "problemHeading": "المشكلة والتحدي",
+    "solutionHeading": "الحل الهندسي والمعماري",
+    "highlightsHeading": "أبرز المميزات والنتائج الهندسية",
+    "previewLabel": "معاينة المشروع الحي",
+    "repoLabel": "مستودع GitHub",
+    "inquireLabel": "اطلب مشروعاً مشابهاً"
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "lang": "en",
+  "dir": "ltr",
+  "meta": {
+    "title": "Eng. Ammar Al-Najjar | Full-Stack Software Engineer",
+    "description": "Eng. Ammar Al-Najjar is an expert Full-Stack Software Engineer specializing in scalable web, mobile, and desktop applications. View my software engineering portfolio.",
+    "keywords": "Ammar Al-Najjar, Software Engineer, Full-Stack Developer, Web Developer, Mobile Developer, Laravel, React, PHP, Python, Portfolio, Freelance Developer, Yemen",
+    "author": "Eng. Ammar Al-Najjar",
+    "canonicalUrl": "https://ammar1993.vercel.app/index-en.html",
+    "ogTitle": "Eng. Ammar Al-Najjar | Full-Stack Software Engineer",
+    "ogDescription": "Eng. Ammar Al-Najjar is an expert Full-Stack Software Engineer specializing in scalable web and mobile applications.",
+    "ogUrl": "https://ammar1993.vercel.app/index-en.html"
+  },
+  "personSchema": {
+    "name": "Eng. Ammar Al-Najjar",
+    "alternateName": ["Ammar Al-Najjar", "عمار النجار", "Ammar Ali Abdo Morshed"],
+    "description": "Full-Stack Software Engineer specialized in architecting and developing scalable web, mobile, and desktop applications.",
+    "jobTitle": "Software Engineer",
+    "url": "https://ammar1993.vercel.app/index-en.html",
+    "email": "mailto:ammaralnggar@gmail.com",
+    "telephone": "+967774344625",
+    "country": "Yemen",
+    "university": "Taiz University",
+    "knowsAbout": [
+      "Software Engineering",
+      "Web Development",
+      "Mobile App Development",
+      "Laravel",
+      "React",
+      "Python",
+      "Full-Stack Development"
+    ],
+    "sameAs": [
+      "https://github.com/Ammar-1993",
+      "https://www.linkedin.com/in/ammar1993/",
+      "https://mostaql.com/u/ammar_alnaggar/portfolio"
+    ]
+  },
+  "i18nDataset": {
+    "gallery": "Gallery Image",
+    "installed": "Installed ✅"
+  },
+  "a11y": {
+    "skipToContent": "Skip to content"
+  },
+  "nav": {
+    "ariaLabel": "Main Navigation",
+    "logoFull": "Eng. Ammar Al-Najjar",
+    "logoShort": "Ammar",
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "portfolio": "Portfolio",
+    "technologies": "Technologies",
+    "certifications": "Certificates",
+    "contact": "Contact",
+    "langSwitchHref": "index.html",
+    "langSwitchAria": "AR - Switch to Arabic",
+    "langSwitchLabel": "AR",
+    "themeToggleAria": "Toggle Theme",
+    "menuOpenAria": "Open Menu"
+  },
+  "hero": {
+    "roleBadge": "Distributed Systems & AI Engineering",
+    "name": "Eng. Ammar Al-Najjar",
+    "subtitle": "Full-Stack Software Engineer",
+    "lead": "Specializing in building complex distributed web systems (Microservices) and integrating AI technologies to boost business efficiency.",
+    "body": "Deep expertise in Laravel, Next.js, and Python, with a strong commitment to quality and engineering best practices.",
+    "social": {
+      "githubAria": "Visit GitHub profile",
+      "githubTitle": "GitHub",
+      "linkedinAria": "Visit LinkedIn profile",
+      "linkedinTitle": "LinkedIn",
+      "mostaqlAria": "Visit Mostaql profile",
+      "mostaqlTitle": "Mostaql",
+      "baaeedAria": "Visit Baaeed profile",
+      "baaeedTitle": "Baaeed",
+      "resumeAria": "Open résumé PDF",
+      "resumeTitle": "Resume"
+    },
+    "primaryCta": "Explore My Work",
+    "installAria": "Install as App",
+    "imageAlt": "Expressive image of engineer and software interface",
+    "stats": {
+      "expDesktop": "Years Experience",
+      "expMobile": "Experience",
+      "projDesktop": "Completed Projects",
+      "projMobile": "Projects",
+      "satDesktop": "Client Satisfaction",
+      "satMobile": "Satisfaction",
+      "supDesktop": "Technical Support",
+      "supMobile": "Support"
+    }
+  },
+  "about": {
+    "subTitle": "About Me",
+    "mainTitle": "Who Am I?",
+    "bio": "I am a Full-Stack Software Engineer with over 5 years of experience in architecting and building complex systems. I focus on developing scalable web platforms (Microservices) and integrating AI technologies to solve challenging technical problems. My ultimate goal is to write clean, secure, and maintainable code that ensures business continuity and efficiency.",
+    "pillars": {
+      "archTitle": "System Architecture",
+      "archDesc": "Scalable distributed backends, Microservices & RESTful APIs",
+      "secTitle": "Security & Reliability",
+      "secDesc": "Hardened authentication, data integrity, and production stability",
+      "aiTitle": "AI Integration",
+      "aiDesc": "Embedding intelligent models and workflow automation into apps"
+    },
+    "sdlc": {
+      "ariaLabel": "Software Development Life Cycle",
+      "centerLine1": "Software",
+      "centerLine2": "Lifecycle",
+      "step1": "Analysis",
+      "step2": "Design",
+      "step3": "Development",
+      "step4": "Testing",
+      "step5": "Deployment",
+      "step6": "Maintenance"
+    }
+  },
+  "services": {
+    "subTitle": "Services",
+    "mainTitle": "What do we offer?",
+    "webTitle": "Full-Stack Web Development",
+    "webDesc": "Building fast, scalable full-stack web applications using modern technologies to deliver exceptional user experiences.",
+    "apiTitle": "Backend & API Development",
+    "apiDesc": "Developing robust, secure RESTful APIs and backend microservices that efficiently power complex enterprise systems.",
+    "dbTitle": "Database Architecture",
+    "dbDesc": "Designing intelligent SQL/NoSQL database schemas and optimizing queries to ensure data integrity and fast retrieval.",
+    "cloudTitle": "Cloud Solutions & DevOps",
+    "cloudDesc": "Managing cloud deployments and automating CI/CD pipelines for seamless delivery and maximum project stability.",
+    "supportTitle": "System Maintenance & Support",
+    "supportDesc": "Providing advanced technical support, troubleshooting complex issues, and ensuring system reliability and uptime.",
+    "aiTitle": "AI Integration & Automation",
+    "aiDesc": "Integrating systems with AI technologies (e.g., OpenAI API) and automating complex workflows to boost operational efficiency."
+  },
+  "portfolio": {
+    "subTitle": "Portfolio",
+    "mainTitle": "Featured Works",
+    "filterAria": "Filter Projects",
+    "filterAll": "All Projects",
+    "filterWeb": "Web Projects",
+    "filterMobile": "Mobile Projects"
+  },
+  "technologies": {
+    "subTitle": "Technologies",
+    "mainTitle": "Technologies Used",
+    "frontendTitle": "Frontend Development",
+    "backendTitle": "Backend & APIs",
+    "devopsTitle": "Databases & DevOps"
+  },
+  "certifications": {
+    "subTitle": "Education & Certifications",
+    "mainTitle": "My Academic & Professional Journey"
+  },
+  "contact": {
+    "subTitle": "Contact Us",
+    "mainTitle": "Get in Touch",
+    "whatsappLabel": "WhatsApp",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone",
+    "companyHoneypot": "Company",
+    "namePlaceholder": "Name",
+    "emailPlaceholder": "Email",
+    "subjectPlaceholder": "Subject",
+    "messagePlaceholder": "Message",
+    "submitBtn": "Send Message"
+  },
+  "footer": {
+    "copyrightPrefix": "Designed by Eng. Ammar Al-Najjar © 2020–"
+  },
+  "whatsappFab": {
+    "href": "https://wa.me/967714294340?text=Hello%20Eng.%20Ammar%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.",
+    "label": "Chat on WhatsApp"
+  },
+  "caseModal": {
+    "defaultTitle": "Project Case Study",
+    "closeAria": "Close case study dialog",
+    "prevAria": "Previous screenshot",
+    "prevIcon": "chevron-left",
+    "nextAria": "Next screenshot",
+    "nextIcon": "chevron-right",
+    "zoomAria": "Expand screenshot",
+    "zoomLabel": "Fullscreen",
+    "thumbsAria": "Project screenshot thumbnails",
+    "techHeading": "Tech Stack & Architecture",
+    "problemHeading": "The Problem & Challenge",
+    "solutionHeading": "Engineering Solution",
+    "highlightsHeading": "Key Highlights & Engineering Impact",
+    "previewLabel": "Live Preview",
+    "repoLabel": "GitHub Repo",
+    "inquireLabel": "Request a Similar Project"
+  }
+}

@@ -1,0 +1,52 @@
+<!--===== Navbar Start =====-->
+<nav class="navbar" role="navigation" aria-label="{{nav.ariaLabel}}">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="logo">
+        <a href="#home">
+          <svg class="logo-icon" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+              d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+          </svg>
+          <span class="logo-text-full">{{nav.logoFull}}</span>
+          <span class="logo-text-short">{{nav.logoShort}}</span>
+        </a>
+      </div>
+
+      <div class="links">
+        <ul class="menu" id="main-menu">
+          <li class="nav-item"><a href="#home" class="nav-link active" aria-current="page">{{nav.home}}</a></li>
+          <li class="nav-item"><a href="#about" class="nav-link">{{nav.about}}</a></li>
+          <li class="nav-item"><a href="#services" class="nav-link">{{nav.services}}</a></li>
+          <li class="nav-item"><a href="#portfolio" class="nav-link">{{nav.portfolio}}</a></li>
+          <li class="nav-item"><a href="#technologies" class="nav-link">{{nav.technologies}}</a></li>
+          <li class="nav-item"><a href="#certifications" class="nav-link">{{nav.certifications}}</a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link">{{nav.contact}}</a></li>
+        </ul>
+      </div>
+
+      <div class="header-controls">
+        <a id="lang-toggle" class="lang-toggle" href="{{nav.langSwitchHref}}" aria-label="{{nav.langSwitchAria}}">
+          <svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+            </path>
+          </svg>
+          {{nav.langSwitchLabel}}
+        </a>
+
+        <button id="theme-toggle" class="theme-toggle" aria-label="{{nav.themeToggleAria}}" title="{{nav.themeToggleAria}}">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">☀️</span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">🌙</span>
+        </button>
+
+        <button class="menu-btn" aria-label="{{nav.menuOpenAria}}" aria-expanded="false" aria-controls="main-menu">
+          <span class="menu-icon-bar"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+<!--===== Navbar End =====-->

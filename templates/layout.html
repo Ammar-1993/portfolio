@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+
+{{> head}}
+
+<body>
+  <div id="i18n-data" hidden data-gallery="{{i18nDataset.gallery}}" data-installed="{{i18nDataset.installed}}">
+  </div>
+  <!-- Improved skip link for accessibility -->
+  <a class="skip-link" href="#home">{{a11y.skipToContent}}</a>
+
+  {{> navbar}}
+
+  <main>
+    {{> hero}}
+
+    {{> about}}
+
+    {{> services}}
+
+    {{> portfolio}}
+
+    {{> technologies}}
+
+    {{> certifications}}
+
+    {{> contact}}
+  </main>
+
+  {{> footer-modals}}
+
+  <!--===== Scripts =====-->
+  <script src="js/portfolio-render.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+
+</html>

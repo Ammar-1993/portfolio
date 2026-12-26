@@ -3,8 +3,8 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const { injectPortfolioGrid, injectPortfolioJsonLd, bumpSwVersion } = require('./lib/portfolio-builder');
-const { injectCertificatesSection } = require('./lib/certificates-builder');
+const { bumpSwVersion } = require('./lib/portfolio-builder');
+const { buildLocalizedPages } = require('./lib/html-builder');
 const { bundleCssModules, minifyCss } = require('./lib/css-minifier');
 const { bundleJsModules } = require('./lib/js-bundler');
 
@@ -112,7 +112,7 @@ function syncModularJs(srcDirRel, bundledRelPath) {
 
 syncModularJs('js/src', 'js/main.js');
 
-// 2. Sync index.html & index-en.html with data/portfolio.json and data/certificates.json
+// 2. Render index.html & index-en.html from templates/ + data/i18n/*.json + data/*.json
 const portfolioDataStr = fs.readFileSync(path.join(__dirname, 'data/portfolio.json'), 'utf8');
 const portfolioData = JSON.parse(portfolioDataStr);
 
@@ -121,28 +121,28 @@ const certificatesData = fs.existsSync(certificatesPath)
   ? JSON.parse(fs.readFileSync(certificatesPath, 'utf8'))
   : null;
 
-function processHtml(filePath, lang) {
-  const fullPath = path.join(__dirname, filePath);
-  const html = fs.readFileSync(fullPath, 'utf8');
-  let updatedHtml = injectPortfolioJsonLd(
-    injectPortfolioGrid(html, portfolioData.projects, lang),
-    portfolioData.projects,
-    lang
-  );
-  if (certificatesData && Array.isArray(certificatesData.certificates)) {
-    updatedHtml = injectCertificatesSection(updatedHtml, certificatesData.certificates, lang);
-  }
+const { arHtml, enHtml } = buildLocalizedPages({
+  rootDir: __dirname,
+  projects: portfolioData.projects,
+  certificates:
+    certificatesData && Array.isArray(certificatesData.certificates)
+      ? certificatesData.certificates
+      : null,
+});
 
-  if (updatedHtml !== html) {
-    fs.writeFileSync(fullPath, updatedHtml, 'utf8');
-    console.log(`Updated ${filePath}`);
+function syncGeneratedHtml(filePath, renderedHtml) {
+  const fullPath = path.join(__dirname, filePath);
+  const existingHtml = fs.existsSync(fullPath) ? fs.readFileSync(fullPath, 'utf8') : null;
+  if (renderedHtml !== existingHtml) {
+    fs.writeFileSync(fullPath, renderedHtml, 'utf8');
+    console.log(`Updated ${filePath} (${Buffer.byteLength(renderedHtml, 'utf8')} bytes)`);
   } else {
-    console.log(`Synced ${filePath} (no grid changes)`);
+    console.log(`Synced ${filePath} (no HTML changes)`);
   }
 }
 
-processHtml('index.html', 'ar');
-processHtml('index-en.html', 'en');
+syncGeneratedHtml('index.html', arHtml);
+syncGeneratedHtml('index-en.html', enHtml);
 
 // 3. Smart Service Worker VERSION bump (local builds only; skipped in CI or non-public edits)
 if (!process.env.CI) {

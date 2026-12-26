@@ -1,0 +1,109 @@
+<!--===== About Section Start =====-->
+<section class="about-section section-padding" id="about">
+  <div class="container">
+    <div class="row">
+      <div class="section-title text-align">
+        <span class="sub-title">{{about.subTitle}}</span>
+        <h2 class="main-title">{{about.mainTitle}}</h2>
+        <ul class="line" aria-hidden="true">
+          <li></li>
+          <li></li>
+          <li></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row align-items-center about-grid">
+      <div class="about-content">
+        <p class="about-bio">{{about.bio}}</p>
+
+        <dl class="about-pillars">
+          <div class="pillar-item">
+            <dt>{{about.pillars.archTitle}}</dt>
+            <dd>{{about.pillars.archDesc}}</dd>
+          </div>
+          <div class="pillar-item">
+            <dt>{{about.pillars.secTitle}}</dt>
+            <dd>{{about.pillars.secDesc}}</dd>
+          </div>
+          <div class="pillar-item">
+            <dt>{{about.pillars.aiTitle}}</dt>
+            <dd>{{about.pillars.aiDesc}}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="about-image">
+        <div class="img-box">
+          <!-- Circular SDLC Diagram (Refined Polar Orbit) -->
+          <div class="sdlc-container" role="group" aria-label="{{about.sdlc.ariaLabel}}">
+            <div class="sdlc-ring" aria-hidden="true"></div>
+            <div class="sdlc-center">{{about.sdlc.centerLine1}}<br>{{about.sdlc.centerLine2}}</div>
+
+            <!-- 01. Analysis -->
+            <div class="sdlc-item">
+              <span class="sdlc-node" aria-hidden="true">
+                <span class="sdlc-step-badge">01</span>
+                <svg class="ico" aria-hidden="true">
+                  <use href="images/icons.svg#search" />
+                </svg>
+              </span>
+              <span class="sdlc-label">{{about.sdlc.step1}}</span>
+            </div>
+            <!-- 02. Design -->
+            <div class="sdlc-item">
+              <span class="sdlc-node" aria-hidden="true">
+                <span class="sdlc-step-badge">02</span>
+                <svg class="ico" aria-hidden="true">
+                  <use href="images/icons.svg#file-text" />
+                </svg>
+              </span>
+              <span class="sdlc-label">{{about.sdlc.step2}}</span>
+            </div>
+            <!-- 03. Development -->
+            <div class="sdlc-item">
+              <span class="sdlc-node" aria-hidden="true">
+                <span class="sdlc-step-badge">03</span>
+                <svg class="ico" aria-hidden="true">
+                  <use href="images/icons.svg#laptop-code" />
+                </svg>
+              </span>
+              <span class="sdlc-label">{{about.sdlc.step3}}</span>
+            </div>
+            <!-- 04. Testing -->
+            <div class="sdlc-item">
+              <span class="sdlc-node" aria-hidden="true">
+                <span class="sdlc-step-badge">04</span>
+                <svg class="ico" aria-hidden="true">
+                  <use href="images/icons.svg#check" />
+                </svg>
+              </span>
+              <span class="sdlc-label">{{about.sdlc.step4}}</span>
+            </div>
+            <!-- 05. Deployment -->
+            <div class="sdlc-item">
+              <span class="sdlc-node" aria-hidden="true">
+                <span class="sdlc-step-badge">05</span>
+                <svg class="ico" aria-hidden="true">
+                  <use href="images/icons.svg#cloud" />
+                </svg>
+              </span>
+              <span class="sdlc-label">{{about.sdlc.step5}}</span>
+            </div>
+            <!-- 06. Maintenance -->
+            <div class="sdlc-item">
+              <span class="sdlc-node" aria-hidden="true">
+                <span class="sdlc-step-badge">06</span>
+                <svg class="ico" aria-hidden="true">
+                  <use href="images/icons.svg#settings" />
+                </svg>
+              </span>
+              <span class="sdlc-label">{{about.sdlc.step6}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!--===== About Section End =====-->

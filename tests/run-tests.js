@@ -11,6 +11,7 @@ const { execFileSync } = require('node:child_process');
 const ROOT_DIR = path.resolve(__dirname, '..');
 
 const { bundleCssModules, minifyCss } = require('../lib/css-minifier');
+const { bundleJsModules } = require('../lib/js-bundler');
 const {
   CARD_VISIBLE_TECH_LIMIT,
   validateProject,
@@ -329,7 +330,7 @@ const MINIMAL_SITEMAP = '<urlset><url><lastmod>2026-01-01</lastmod></url></urlse
 // ---------------------------------------------------------------------------
 
 test('JavaScript syntax check passes for all repository scripts', () => {
-  const dirs = ['', 'lib', 'api', 'api/_lib', 'js', 'js/admin', 'tests'];
+  const dirs = ['', 'lib', 'api', 'api/_lib', 'js', 'js/src', 'js/admin', 'tests'];
   const checked = [];
 
   for (const relDir of dirs) {
@@ -350,6 +351,31 @@ test('JavaScript syntax check passes for all repository scripts', () => {
 // ---------------------------------------------------------------------------
 // 2. CSS Minifier Unit Tests
 // ---------------------------------------------------------------------------
+
+test('JS bundler matches js/main.js byte-for-byte, validates js/src modules, and leaks no extra globals', () => {
+  const jsSrcDir = path.join(ROOT_DIR, 'js/src');
+  const { bundledJs, files } = bundleJsModules(jsSrcDir);
+  assert.ok(files.length >= 8, `Expected modular JS files in js/src/, found ${files.length}`);
+
+  for (const file of files) {
+    const modContent = fs.readFileSync(path.join(jsSrcDir, file), 'utf8');
+    assert.equal(modContent.includes('\r\n'), false, `js/src/${file} must use LF line endings`);
+    assert.equal(modContent.includes('window.PortfolioLightbox'), false, `js/src/${file} must not leak window.PortfolioLightbox`);
+    assert.equal(modContent.includes('window.nextItem'), false, `js/src/${file} must not leak window.nextItem`);
+    assert.equal(modContent.includes('window.prevItem'), false, `js/src/${file} must not leak window.prevItem`);
+  }
+
+  const mainJs = fs.readFileSync(path.join(ROOT_DIR, 'js/main.js'), 'utf8');
+  assert.equal(
+    bundledJs,
+    mainJs,
+    'js/main.js is out of sync with js/src/*.js — run "node build.js"'
+  );
+  for (const file of files) {
+    assert.ok(mainJs.includes(`// === [module: ${file}] ===`), `Missing module marker for ${file} in js/main.js`);
+  }
+  assert.doesNotThrow(() => new vm.Script(mainJs, { filename: 'js/main.js' }));
+});
 
 test('CSS minifier matches css/style.min.css byte-for-byte and preserves modern CSS constructs', () => {
   const cssSrcDir = path.join(ROOT_DIR, 'css/src');

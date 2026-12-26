@@ -6,6 +6,7 @@ const { execFileSync } = require('child_process');
 const { injectPortfolioGrid, injectPortfolioJsonLd, bumpSwVersion } = require('./lib/portfolio-builder');
 const { injectCertificatesSection } = require('./lib/certificates-builder');
 const { bundleCssModules, minifyCss } = require('./lib/css-minifier');
+const { bundleJsModules } = require('./lib/js-bundler');
 
 const PUBLIC_ASSET_PATTERNS = [
   /^index\.html$/,
@@ -16,7 +17,7 @@ const PUBLIC_ASSET_PATTERNS = [
   /^data\/portfolio\.json$/,
   /^data\/certificates\.json$/,
   /^css\/style\.min\.css$/,
-  /^js\/(?!admin\.js$|theme-init\.js$|admin\/).+/,
+  /^js\/(?!admin\.js$|theme-init\.js$|admin\/|src\/).+/,
   /^assets\/.+/,
   /^images\/.+/,
   /^docs\/(?!screenshots\/).+/,
@@ -91,6 +92,25 @@ function syncModularCss(srcDirRel, bundledRelPath, minRelPath) {
 }
 
 syncModularCss('css/src', 'css/style.css', 'css/style.min.css');
+
+// 1b. Bundle js/src/*.js -> js/main.js deterministically
+function syncModularJs(srcDirRel, bundledRelPath) {
+  const srcDirPath = path.join(__dirname, srcDirRel);
+  const bundledPath = path.join(__dirname, bundledRelPath);
+
+  const { bundledJs, files } = bundleJsModules(srcDirPath);
+  const existingBundled = fs.existsSync(bundledPath) ? fs.readFileSync(bundledPath, 'utf8') : null;
+  if (bundledJs !== existingBundled) {
+    fs.writeFileSync(bundledPath, bundledJs, 'utf8');
+    console.log(
+      `Updated ${bundledRelPath} (${files.length} modules, ${Buffer.byteLength(bundledJs, 'utf8')} bytes)`
+    );
+  } else {
+    console.log(`Synced ${bundledRelPath} (no JS changes)`);
+  }
+}
+
+syncModularJs('js/src', 'js/main.js');
 
 // 2. Sync index.html & index-en.html with data/portfolio.json and data/certificates.json
 const portfolioDataStr = fs.readFileSync(path.join(__dirname, 'data/portfolio.json'), 'utf8');

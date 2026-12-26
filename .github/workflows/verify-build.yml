@@ -27,9 +27,9 @@ jobs:
           CI: 'true'
         run: node build.js
 
-      - name: Check for uncommitted HTML or CSS build diffs
+      - name: Check for uncommitted HTML, CSS, or JS build diffs
         run: |
-          if ! git diff --exit-code index.html index-en.html css/style.css css/style.min.css; then
-            echo "::error::index.html, index-en.html, css/style.css, or css/style.min.css are out of sync with data/*.json or css/src/*.css. Please run 'node build.js' locally and commit the result."
+          if ! git diff --exit-code index.html index-en.html css/style.css css/style.min.css js/main.js; then
+            echo "::error::Generated build files (index.html, index-en.html, css/style.css, css/style.min.css, or js/main.js) are out of sync with data/*.json, css/src/*.css, or js/src/*.js. Please run 'node build.js' locally and commit the result."
             exit 1
           fi

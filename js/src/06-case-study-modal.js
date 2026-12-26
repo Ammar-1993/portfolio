@@ -240,11 +240,6 @@
     caseTriggerEl = null;
   }
 
-  // Register shortcut so Lightbox's "Engineering Case Study" button opens this modal
-  PortfolioLightbox.setCaseShortcutHandler((targetItem, returnFocusTarget) => {
-    openCaseStudyModal(targetItem, returnFocusTarget);
-  });
-
   if (caseModal && caseDom) {
     caseDom.closeBtn.addEventListener('click', () => closeCaseStudyModal(true));
     caseModal.addEventListener('click', (e) => {
@@ -267,7 +262,7 @@
 
     const zoomCurrentSlide = () => {
       if (!caseImages.length) return;
-      PortfolioLightbox.openWithImages(caseImages, caseSlideIndex, null, false);
+      PortfolioLightbox.openWithImages(caseImages, caseSlideIndex);
     };
     caseDom.zoomBtn.addEventListener('click', zoomCurrentSlide);
     caseDom.stageImg.addEventListener('click', zoomCurrentSlide);
@@ -339,6 +334,16 @@
     });
   }
 
+  function openProjectCard(item, triggerEl) {
+    if (PortfolioLightbox.parseCaseStudyData(item)) {
+      openCaseStudyModal(item, triggerEl);
+      return;
+    }
+    if (qs('.portfolio-img img', item)) {
+      PortfolioLightbox.openForItem(item);
+    }
+  }
+
   // Event Delegation for Portfolio Items
   const portfolioContainer = document.getElementById('portfolio-grid') || qs('.portfolio .container');
   if (portfolioContainer) {
@@ -355,9 +360,8 @@
       }
 
       if (e.target.closest && e.target.closest('a.project-preview, a.project-repo')) return;
-      if (!qs('.portfolio-img img', item)) return;
 
-      PortfolioLightbox.openForItem(item);
+      openProjectCard(item, qs('.portfolio-item-inner', item) || item);
     });
 
     portfolioContainer.addEventListener('keydown', (e) => {
@@ -367,9 +371,7 @@
       if (e.target.closest && e.target.closest('a.project-preview, a.project-repo, button.project-case-btn')) return;
 
       e.preventDefault();
-      if (!qs('.portfolio-img img', item)) return;
-
-      PortfolioLightbox.openForItem(item);
+      openProjectCard(item, qs('.portfolio-item-inner', item) || item);
     });
   }
 

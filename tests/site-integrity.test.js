@@ -280,3 +280,36 @@ test('Floating WhatsApp CTA (.wa-fab) and hero portfolio button (.hero-cta-btn) 
     assert.ok(styleCss.includes(kf), `Expected @keyframes ${kf} in css/style.css`);
   }
 });
+
+test('Unified Case Study UX: portfolio cards open Case Study Modal directly and Lightbox serves only zoom/cert galleries', () => {
+  for (const page of ['index.html', 'index-en.html']) {
+    const html = fs.readFileSync(path.join(ROOT_DIR, page), 'utf8');
+    assert.equal(html.includes('lightbox-case-btn'), false, `Leftover lightbox-case-btn found in ${page}`);
+  }
+
+  const lightboxSrc = fs.readFileSync(path.join(ROOT_DIR, 'js/src/05-lightbox-gallery.js'), 'utf8');
+  const caseModalSrc = fs.readFileSync(path.join(ROOT_DIR, 'js/src/06-case-study-modal.js'), 'utf8');
+  const mainJs = fs.readFileSync(path.join(ROOT_DIR, 'js/main.js'), 'utf8');
+
+  for (const [label, src] of [
+    ['js/src/05-lightbox-gallery.js', lightboxSrc],
+    ['js/src/06-case-study-modal.js', caseModalSrc],
+    ['js/main.js', mainJs],
+  ]) {
+    assert.equal(src.includes('lightbox-case-btn'), false, `Leftover lightbox-case-btn in ${label}`);
+    assert.equal(src.includes('setCaseShortcutHandler'), false, `Leftover setCaseShortcutHandler in ${label}`);
+  }
+
+  assert.ok(
+    caseModalSrc.includes('function openProjectCard('),
+    'Expected openProjectCard helper in js/src/06-case-study-modal.js'
+  );
+  assert.ok(
+    lightboxSrc.includes('.cert-btn-gallery'),
+    'Expected Lightbox to retain certificate gallery support (.cert-btn-gallery)'
+  );
+  assert.ok(
+    caseModalSrc.includes('PortfolioLightbox.openWithImages(caseImages, caseSlideIndex)'),
+    'Expected Case Study Modal zoom to invoke PortfolioLightbox.openWithImages'
+  );
+});

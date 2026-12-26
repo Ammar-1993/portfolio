@@ -503,7 +503,6 @@ const PortfolioLightbox = (() => {
   const lightboxClose = lightbox ? qs('.lightbox-close', lightbox) : null;
   const lightboxText = lightbox ? qs('.caption-text', lightbox) : null;
   const lightboxCounter = lightbox ? qs('.caption-counter', lightbox) : null;
-  const lightboxCaseBtn = lightbox ? qs('.lightbox-case-btn', lightbox) : null;
   const prevBtn = lightbox ? qs('.prev-item', lightbox) : null;
   const nextBtn = lightbox ? qs('.next-item', lightbox) : null;
   const caseModal = document.getElementById('case-study-modal');
@@ -512,13 +511,7 @@ const PortfolioLightbox = (() => {
   let galleryImages = [];
   let currentIndex = 0;
   let lastFocused = null;
-  let lightboxSourceItem = null;
   let managedA11yEls = [];
-  let caseShortcutHandler = null;
-
-  function setCaseShortcutHandler(handler) {
-    caseShortcutHandler = typeof handler === 'function' ? handler : null;
-  }
 
   function getProjectImages(item) {
     const images = [];
@@ -635,15 +628,10 @@ const PortfolioLightbox = (() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
   }
 
-  function openWithImages(images, startIndex = 0, sourceItem = null, showCaseShortcut = false) {
+  function openWithImages(images, startIndex = 0) {
     if (!lightbox || !Array.isArray(images) || images.length === 0) return;
     galleryImages = images;
     currentIndex = Math.max(0, Math.min(startIndex, images.length - 1));
-    lightboxSourceItem = showCaseShortcut ? sourceItem : null;
-
-    if (lightboxCaseBtn) {
-      lightboxCaseBtn.hidden = !(showCaseShortcut && parseCaseStudyData(sourceItem));
-    }
 
     updateLightbox();
     lastFocused = document.activeElement;
@@ -655,14 +643,12 @@ const PortfolioLightbox = (() => {
   function openForItem(item) {
     const images = getUniqueProjectImages(item);
     if (images.length === 0) return;
-    openWithImages(images, 0, item, true);
+    openWithImages(images, 0);
   }
 
   function close() {
     if (!lightbox) return;
     lightbox.classList.remove('open');
-    lightboxSourceItem = null;
-    if (lightboxCaseBtn) lightboxCaseBtn.hidden = true;
     syncModalBackdropA11y();
     if (lastFocused && typeof lastFocused.focus === 'function') {
       lastFocused.focus();
@@ -679,21 +665,6 @@ const PortfolioLightbox = (() => {
     if (!galleryImages.length || currentIndex <= 0) return;
     currentIndex--;
     updateLightbox();
-  }
-
-  if (lightboxCaseBtn) {
-    lightboxCaseBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const targetItem = lightboxSourceItem;
-      const returnFocusTarget = lastFocused;
-      if (!targetItem) return;
-      lightbox.classList.remove('open');
-      lightboxSourceItem = null;
-      lightboxCaseBtn.hidden = true;
-      if (caseShortcutHandler) {
-        caseShortcutHandler(targetItem, returnFocusTarget);
-      }
-    });
   }
 
   // Cert Gallery Lightbox: click on .cert-btn-gallery triggers lightbox
@@ -713,7 +684,7 @@ const PortfolioLightbox = (() => {
       }))
       .filter((o) => o.src);
     if (!certImages.length) return;
-    openWithImages(certImages, 0, null, false);
+    openWithImages(certImages, 0);
   });
 
   if (lightbox) {
@@ -779,8 +750,7 @@ const PortfolioLightbox = (() => {
     parseCaseStudyData,
     syncModalBackdropA11y,
     openWithImages,
-    openForItem,
-    setCaseShortcutHandler
+    openForItem
   };
 })();
 
@@ -1027,11 +997,6 @@ const PortfolioLightbox = (() => {
     caseTriggerEl = null;
   }
 
-  // Register shortcut so Lightbox's "Engineering Case Study" button opens this modal
-  PortfolioLightbox.setCaseShortcutHandler((targetItem, returnFocusTarget) => {
-    openCaseStudyModal(targetItem, returnFocusTarget);
-  });
-
   if (caseModal && caseDom) {
     caseDom.closeBtn.addEventListener('click', () => closeCaseStudyModal(true));
     caseModal.addEventListener('click', (e) => {
@@ -1054,7 +1019,7 @@ const PortfolioLightbox = (() => {
 
     const zoomCurrentSlide = () => {
       if (!caseImages.length) return;
-      PortfolioLightbox.openWithImages(caseImages, caseSlideIndex, null, false);
+      PortfolioLightbox.openWithImages(caseImages, caseSlideIndex);
     };
     caseDom.zoomBtn.addEventListener('click', zoomCurrentSlide);
     caseDom.stageImg.addEventListener('click', zoomCurrentSlide);
@@ -1126,6 +1091,16 @@ const PortfolioLightbox = (() => {
     });
   }
 
+  function openProjectCard(item, triggerEl) {
+    if (PortfolioLightbox.parseCaseStudyData(item)) {
+      openCaseStudyModal(item, triggerEl);
+      return;
+    }
+    if (qs('.portfolio-img img', item)) {
+      PortfolioLightbox.openForItem(item);
+    }
+  }
+
   // Event Delegation for Portfolio Items
   const portfolioContainer = document.getElementById('portfolio-grid') || qs('.portfolio .container');
   if (portfolioContainer) {
@@ -1142,9 +1117,8 @@ const PortfolioLightbox = (() => {
       }
 
       if (e.target.closest && e.target.closest('a.project-preview, a.project-repo')) return;
-      if (!qs('.portfolio-img img', item)) return;
 
-      PortfolioLightbox.openForItem(item);
+      openProjectCard(item, qs('.portfolio-item-inner', item) || item);
     });
 
     portfolioContainer.addEventListener('keydown', (e) => {
@@ -1154,9 +1128,7 @@ const PortfolioLightbox = (() => {
       if (e.target.closest && e.target.closest('a.project-preview, a.project-repo, button.project-case-btn')) return;
 
       e.preventDefault();
-      if (!qs('.portfolio-img img', item)) return;
-
-      PortfolioLightbox.openForItem(item);
+      openProjectCard(item, qs('.portfolio-item-inner', item) || item);
     });
   }
 

@@ -5,7 +5,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const { injectPortfolioGrid, injectPortfolioJsonLd, bumpSwVersion } = require('./lib/portfolio-builder');
 const { injectCertificatesSection } = require('./lib/certificates-builder');
-const { minifyCss } = require('./lib/css-minifier');
+const { bundleCssModules, minifyCss } = require('./lib/css-minifier');
 
 const PUBLIC_ASSET_PATTERNS = [
   /^index\.html$/,
@@ -15,7 +15,7 @@ const PUBLIC_ASSET_PATTERNS = [
   /^favicon\.ico$/,
   /^data\/portfolio\.json$/,
   /^data\/certificates\.json$/,
-  /^css\/(?!admin\.css$).+/,
+  /^css\/style\.min\.css$/,
   /^js\/(?!admin\.js$|theme-init\.js$|admin\/).+/,
   /^assets\/.+/,
   /^images\/.+/,
@@ -63,14 +63,25 @@ function isSwAlreadyBumpedRelativeToHead() {
   }
 }
 
-// 1. Minify css/style.css -> css/style.min.css deterministically
-function syncMinifiedCss(srcRelPath, minRelPath) {
-  const srcPath = path.join(__dirname, srcRelPath);
+// 1. Bundle css/src/*.css -> css/style.css and minify -> css/style.min.css deterministically
+function syncModularCss(srcDirRel, bundledRelPath, minRelPath) {
+  const srcDirPath = path.join(__dirname, srcDirRel);
+  const bundledPath = path.join(__dirname, bundledRelPath);
   const minPath = path.join(__dirname, minRelPath);
-  const cssSource = fs.readFileSync(srcPath, 'utf8');
-  const minifiedCss = minifyCss(cssSource);
-  const existingMin = fs.existsSync(minPath) ? fs.readFileSync(minPath, 'utf8') : null;
 
+  const { bundledCss, files } = bundleCssModules(srcDirPath);
+  const existingBundled = fs.existsSync(bundledPath) ? fs.readFileSync(bundledPath, 'utf8') : null;
+  if (bundledCss !== existingBundled) {
+    fs.writeFileSync(bundledPath, bundledCss, 'utf8');
+    console.log(
+      `Updated ${bundledRelPath} (${files.length} modules, ${Buffer.byteLength(bundledCss, 'utf8')} bytes)`
+    );
+  } else {
+    console.log(`Synced ${bundledRelPath} (no CSS changes)`);
+  }
+
+  const minifiedCss = minifyCss(bundledCss);
+  const existingMin = fs.existsSync(minPath) ? fs.readFileSync(minPath, 'utf8') : null;
   if (minifiedCss !== existingMin) {
     fs.writeFileSync(minPath, minifiedCss, 'utf8');
     console.log(`Updated ${minRelPath} (${Buffer.byteLength(minifiedCss, 'utf8')} bytes)`);
@@ -79,7 +90,7 @@ function syncMinifiedCss(srcRelPath, minRelPath) {
   }
 }
 
-syncMinifiedCss('css/style.css', 'css/style.min.css');
+syncModularCss('css/src', 'css/style.css', 'css/style.min.css');
 
 // 2. Sync index.html & index-en.html with data/portfolio.json and data/certificates.json
 const portfolioDataStr = fs.readFileSync(path.join(__dirname, 'data/portfolio.json'), 'utf8');

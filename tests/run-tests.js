@@ -10,7 +10,7 @@ const { execFileSync } = require('node:child_process');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 
-const { minifyCss } = require('../lib/css-minifier');
+const { bundleCssModules, minifyCss } = require('../lib/css-minifier');
 const {
   CARD_VISIBLE_TECH_LIMIT,
   validateProject,
@@ -352,9 +352,24 @@ test('JavaScript syntax check passes for all repository scripts', () => {
 // ---------------------------------------------------------------------------
 
 test('CSS minifier matches css/style.min.css byte-for-byte and preserves modern CSS constructs', () => {
+  const cssSrcDir = path.join(ROOT_DIR, 'css/src');
+  const { bundledCss, files } = bundleCssModules(cssSrcDir);
+  assert.ok(files.length >= 10, `Expected modular CSS files in css/src/, found ${files.length}`);
+
+  for (const file of files) {
+    const modContent = fs.readFileSync(path.join(cssSrcDir, file), 'utf8');
+    assert.equal(modContent.includes('\r\n'), false, `css/src/${file} must use LF line endings`);
+    assert.equal(modContent.includes('?????'), false, `css/src/${file} contains garbled comment text`);
+  }
+
   const styleCss = fs.readFileSync(path.join(ROOT_DIR, 'css/style.css'), 'utf8');
   const styleMinCss = fs.readFileSync(path.join(ROOT_DIR, 'css/style.min.css'), 'utf8');
 
+  assert.equal(
+    bundledCss,
+    styleCss,
+    'css/style.css is out of sync with css/src/*.css — run "node build.js"'
+  );
   assert.equal(
     minifyCss(styleCss),
     styleMinCss,

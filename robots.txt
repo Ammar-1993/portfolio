@@ -4,6 +4,11 @@ Allow: /
 Disallow: /admin.html
 Disallow: /api/
 Disallow: /tests/
+Disallow: /templates/
+Disallow: /lib/
+Disallow: /css/src/
+Disallow: /js/src/
+Disallow: /data/i18n/
 
 # Allow all AI crawlers explicitly on public pages
 User-agent: GPTBot
@@ -11,24 +16,44 @@ Allow: /
 Disallow: /admin.html
 Disallow: /api/
 Disallow: /tests/
+Disallow: /templates/
+Disallow: /lib/
+Disallow: /css/src/
+Disallow: /js/src/
+Disallow: /data/i18n/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /admin.html
 Disallow: /api/
 Disallow: /tests/
+Disallow: /templates/
+Disallow: /lib/
+Disallow: /css/src/
+Disallow: /js/src/
+Disallow: /data/i18n/
 
 User-agent: CCBot
 Allow: /
 Disallow: /admin.html
 Disallow: /api/
 Disallow: /tests/
+Disallow: /templates/
+Disallow: /lib/
+Disallow: /css/src/
+Disallow: /js/src/
+Disallow: /data/i18n/
 
 User-agent: anthropic-ai
 Allow: /
 Disallow: /admin.html
 Disallow: /api/
 Disallow: /tests/
+Disallow: /templates/
+Disallow: /lib/
+Disallow: /css/src/
+Disallow: /js/src/
+Disallow: /data/i18n/
 
 # Sitemap location
 Sitemap: https://ammar1993.vercel.app/sitemap.xml

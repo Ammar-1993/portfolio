@@ -322,4 +322,15 @@ test('Unified Modal UX (Option 2): legacy Lightbox removed and Case Study Modal 
   for (const marker of ['openProjectCard', 'openGalleryModal', 'setExpanded', '.cert-btn-gallery', 'is-expanded']) {
     assert.ok(caseModalSrc.includes(marker), `Expected "${marker}" in js/src/06-case-study-modal.js`);
   }
+
+  // Verify build-source folders (/templates/, /lib/, /css/src/, /js/src/, /data/i18n/) are blocked from search indexing
+  const robotsTxt = fs.readFileSync(path.join(ROOT_DIR, 'robots.txt'), 'utf8');
+  for (const disallowed of ['/templates/', '/lib/', '/css/src/', '/js/src/', '/data/i18n/']) {
+    assert.ok(robotsTxt.includes(`Disallow: ${disallowed}`), `Expected Disallow: ${disallowed} in robots.txt`);
+  }
+  const vercelJson = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'vercel.json'), 'utf8'));
+  const headerSources = new Set((vercelJson.headers || []).map((h) => h.source));
+  assert.ok(headerSources.has('/(templates|lib)/(.*)'), 'Expected noindex header block for /(templates|lib)/(.*) in vercel.json');
+  assert.ok(headerSources.has('/(css|js)/src/(.*)'), 'Expected noindex header block for /(css|js)/src/(.*) in vercel.json');
+  assert.ok(headerSources.has('/data/i18n/(.*)'), 'Expected noindex header block for /data/i18n/(.*) in vercel.json');
 });
